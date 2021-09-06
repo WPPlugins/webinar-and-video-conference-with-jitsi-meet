@@ -1,10 +1,10 @@
 === Webinar and Video Conference with Jitsi Meet ===
 Contributors: wppool, azizultex, foysalremon
-Tags: meet, conference, jitsi, video, webinar
+Tags: video conference, meeting, video chat, conference. jitsi meet, webinar, video, zoom
 Requires at least: 5.0
-Tested up to: 5.7
+Tested up to: 5.8
 Requires PHP: 5.4
-Stable Tag: 1.0.5
+Stable Tag: 1.0.6
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -84,6 +84,10 @@ Yes, with the shortcode `[jitsi-meet-wp/]` you can easily add jitsi meet confere
 = 1.0.5 - 12/04/2021 =
 - Updated: Appsero client
 - Added: Diactivation reasons
+
+= 1.0.6 - 06/09/2021 =
+- Updated: Setting page
+- Added: Elementor Widget
 
 == 🔥 More Awesome Plugins ==
 If you like Webinar and Video Conference with Jitsi Meet, then consider checking out our other awesome projects:

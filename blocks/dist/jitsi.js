@@ -1,8 +1,17 @@
-jQuery(document).ready(function(){
+jQuery(window).on("elementor/frontend/init", function() {
+    'use strict';
+    elementorFrontend.hooks.addAction(
+        "frontend/element_ready/jitsi_elementor.default",
+        function() {
+            initJitsi('.jitsi-wrapper-elementor')
+        }
+    );
+});
+
+function initJitsi(elem){
     const domain = 'meet.jit.si';
     const api = [];
-
-    jQuery('.jitsi-wrapper').each(function(index, element) {
+    jQuery(elem).each(function(index, element) {
         var roomName = jQuery(element).data('name'),
             width = jQuery(element).data('width'),
             height = jQuery(element).data('height'),
@@ -18,9 +27,19 @@ jQuery(document).ready(function(){
             configOverwrite: { 
                 startWithAudioMuted: muted,
                 startWithVideoMuted: videoMuted,
-                startScreenSharing: screenSharing
+                startScreenSharing: screenSharing,
+                enableWelcomePage: false,
+                enableCLosePage : false
+            },
+            interfaceConfigOverwrite: {
+                SHOW_CHROME_EXTENSION_BANNER: false,
+                SHOW_PROMOTIONAL_CLOSE_PAGE: false
             }
         };
         api[index] = new JitsiMeetExternalAPI(domain, options); 
     });
+}
+jQuery(document).ready(function() {
+    'use strict';
+    initJitsi('.jitsi-wrapper');
 });

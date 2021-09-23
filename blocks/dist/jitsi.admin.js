@@ -62,3 +62,9 @@ jQuery(document).ready(function(){
     }
     
 });
+
+// @see https://docs.headwayapp.co/widget for more configuration options.
+var HW_config = {
+    selector: "#toplevel_page_jitsi-meet .wp-menu-name", 
+    account:  "xD9jj7"
+}

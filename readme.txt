@@ -4,7 +4,7 @@ Tags: video conference, meeting, video chat, conference. jitsi meet, webinar, vi
 Requires at least: 5.0
 Tested up to: 5.8.1
 Requires PHP: 5.4
-Stable Tag: 1.0.8
+Stable Tag: 1.0.9
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -21,6 +21,8 @@ Configure your video frame height, width that suits your need.
 
 Enjoy meeting, webinar, and conference in the fastest and most easiest way ;) 
 
+🚀  [Get The PRO Version](https://go.wppool.dev/gnH)
+
 == How to Install? ==
 
 1. Go to your Dashboard
@@ -35,6 +37,8 @@ Enjoy meeting, webinar, and conference in the fastest and most easiest way ;)
 3. Set width and height and you are done
 
 [youtube https://www.youtube.com/watch?v=747LSskWDac]
+
+🚀  [Get The PRO Version](https://go.wppool.dev/vmT)
 
 == How to use as shortcode? ==
 
@@ -63,6 +67,10 @@ Yes, with the shortcode `[jitsi-meet-wp/]` you can easily add jitsi meet confere
 
 == Changelog ==
 
+= 1.0.9 - 23/09/2021 =
+- Modified: Link to pro version 
+- Added: Headway changelog viewer on admin menu 
+
 = 1.0.8 - 15/09/2021 =
 - Improvement: Randomize the meeting name on shortcode
 
@@ -76,7 +84,7 @@ Yes, with the shortcode `[jitsi-meet-wp/]` you can easily add jitsi meet confere
 
 = 1.0.5 - 12/04/2021 =
 - Updated: Appsero client
-- Added: Diactivation reasons
+- Added: Deactivation reasons
 
 = 1.0.4 - 08/11/2020 =
 - Added: Start with audio muted option
@@ -107,7 +115,7 @@ If you like Webinar and Video Conference with Jitsi Meet, then consider checking
 
 💬 **[Chat Widgets for Multivendor Marketplaces](https://wordpress.org/plugins/chat-widgets-for-multivendor-marketplaces/)**  - This chat widget plugin makes it very easy for you to connect with your potential customers via their favorite social media channels like Facebook, Messenger, WhatsApp, Viber, Telegram, Slack, TikTok, and more.
 
-## Privacy Policy 
+== Privacy Policy  ==
 Webinar and Video Conference with Jitsi Meet uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
 
 Appsero SDK **does not gather any data by default.** The SDK only starts gathering basic telemetry data **when a user allows it via the admin notice**. We collect the data to ensure a great user experience for all our users. 

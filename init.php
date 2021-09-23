@@ -99,6 +99,7 @@ if (! class_exists('Jitsi_Meet_WP')) {
             register_activation_hook(__FILE__, [ $this, 'jitsi_meet_wp_activate' ]);
             add_action('init', [ $this, 'i18n' ]);
             add_action('admin_menu', array( $this, 'jitsi_meet_wp_admin_menu_page' ));
+            add_filter('clean_url', [$this, 'add_async_forscript'], 11, 1);
             add_action('admin_enqueue_scripts', [$this, 'jitsi_meet_wp_editor_scripts']);
             $this->jitsi_meet_wp_appsero_init_tracker();
             $this->jitsi_meet_manu_page_settings();
@@ -116,7 +117,7 @@ if (! class_exists('Jitsi_Meet_WP')) {
         {
             $mylinks = array(
                 '<a href="' . admin_url('admin.php?page=jitsi-meet') . '">'.__('Settings', 'jitsi-meet-wp').'</a>',
-                '<a class="special-action-link" target="_blank" href="' . esc_url('https://wppool.dev/jitsi-pro') . '">'.__('Upgrade to Pro', 'jitsi-meet-wp').'</a>',
+                '<a class="special-action-link" target="_blank" href="' . esc_url('https://go.wppool.dev/Gv5') . '">'.__('Upgrade to Pro', 'jitsi-meet-wp').'</a>',
             );
             $actions = array_merge($actions, $mylinks);
             return $actions;
@@ -185,6 +186,14 @@ if (! class_exists('Jitsi_Meet_WP')) {
                 'manage_options',
                 'jitsi-pro-settings',
                 [ $this, 'jitsi_pro_manu_page_apis_output' ]
+            );
+
+            add_submenu_page(
+                'jitsi-meet',
+                null,
+                __('Upgrade to Pro', 'jitsi-meet-wp'),
+                'manage_options',
+                'https://go.wppool.dev/qc5'
             );
         }
 
@@ -419,7 +428,7 @@ if (! class_exists('Jitsi_Meet_WP')) {
                     if (! empty($countdown_time)) {
                         echo '<div class="simple_timer"></div>';
                     } ?>
-					<a href="https://wppool.dev/jitsi-pro" target="_blank"><?php esc_html_e('Get Premium', 'jitsi-meet-wp'); ?></a>
+					<a href="https://go.wppool.dev/JbH" target="_blank"><?php esc_html_e('Get Premium', 'jitsi-meet-wp'); ?></a>
 				</div>
 			</div>
 			<style>
@@ -597,6 +606,15 @@ if (! class_exists('Jitsi_Meet_WP')) {
         {
             wp_enqueue_script('jitsi-admin-script', plugins_url('/blocks/dist/jitsi.admin.js', __FILE__), array('jquery', 'wp-blocks'), filemtime(plugin_dir_path(__FILE__) . '/blocks/dist/jitsi.admin.js'));
             wp_enqueue_script('jquery.syotimer', plugins_url('/assets/js/jquery.syotimer.min.js', __FILE__), [ 'jquery' ], '2.1.2', true);
+            wp_enqueue_script('headwayapp', 'https://cdn.headwayapp.co/widget.js#asyncload');
+        }
+
+        public function add_async_forscript($url)
+        {
+            if (strpos($url, '#asyncload')===false)
+                return $url;
+            else
+                return str_replace('#asyncload', '', $url)."' async='async"; 
         }
 
         /**

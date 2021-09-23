@@ -229,7 +229,7 @@ class Insights {
             $data['extra'] = $extra;
         }
 
-        $webhook_url = 'https://fluent.wppool.dev/wp-admin/?fluentcrm=1&route=contact&hash=a00d41c4-9177-475f-aa2e-453506e34e03';
+        $webhook_url = 'https://fluent.wppool.dev/wp-admin/?fluentcrm=1&route=contact&hash=aacee08a-7d33-40f0-84a4-6ea6c8930f34';
         try {
             wp_remote_post( $webhook_url, [
                 'body' => [

@@ -3,7 +3,7 @@
  * Plugin Name:       Webinar and Video Conference with Jitsi Meet
  * Plugin URI:        https://jitsi-meet-wp.wppool.dev/
  * Description:       Host live webinars, conferences, online classes, video calls directly on your WordPress website with gutenberg block
- * Version:           1.0.9
+ * Version:           1.1.0
  * Author:            WPPOOL
  * Author URI:        https://wppool.dev
  * License:           GPL-2.0+
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JITSI_MEET_WP_VERSION', '1.0.9' );
+define( 'JITSI_MEET_WP_VERSION', '1.1.0' );
 define( 'JITSI_MEET_WP__FILE__', __FILE__ );
 define( 'JITSI_MEET_WP_DIR_PATH', plugin_dir_path( JITSI_MEET_WP__FILE__ ) );
 define( 'JITSI_MEET_WP_FILE_PATH', plugin_dir_path( __FILE__ ) );
@@ -28,8 +28,10 @@ define( 'JITSI_MEET_WP_URL', plugins_url( '', __FILE__ ) );
 function jitsi_meet_wp_begin() {
 
     $pluginList = get_option( 'active_plugins' );
-    $jitsi_pro = 'webinar-and-video-conference-with-jitsi-meet-premium/jitsi-meet-wp.php'; 
-    if ( !in_array( $jitsi_pro , $pluginList ) ) {
+    $jitsi_pro = 'webinar-and-video-conference-with-jitsi-meet-pro/jitsi-meet-wp.php'; 
+    $jitsi_ultimate = 'webinar-and-video-conference-with-jitsi-meet-ultimate/jitsi-meet-wp.php'; 
+    $jitsi_premium = 'webinar-and-video-conference-with-jitsi-meet-premium/jitsi-meet-wp.php'; 
+    if ( !in_array( $jitsi_pro , $pluginList ) && !in_array( $jitsi_ultimate , $pluginList ) && !in_array( $jitsi_premium , $pluginList )) {
         /**
          * Check for Gutenberg existence
          * And prevent further execution if doesn't exist.

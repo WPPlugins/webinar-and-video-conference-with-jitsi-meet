@@ -4,7 +4,7 @@ Tags: video conference, meeting, video chat, conference. jitsi meet, webinar, vi
 Requires at least: 5.0
 Tested up to: 5.8.1
 Requires PHP: 5.4
-Stable Tag: 1.0.9
+Stable Tag: 1.1.0
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -66,6 +66,9 @@ Yes, with the shortcode `[jitsi-meet-wp/]` you can easily add jitsi meet confere
 4. screenshot-4.jpg
 
 == Changelog ==
+
+= 1.1.0 - 29/09/2021 =
+- Modified: Integration with Jitsi Pro and Jitsi Ultimate
 
 = 1.0.9 - 23/09/2021 =
 - Modified: Link to pro version 

@@ -4,24 +4,70 @@ Tags: video conference, meeting, video chat, conference. jitsi meet, webinar, vi
 Requires at least: 5.0
 Tested up to: 5.8.1
 Requires PHP: 5.4
-Stable Tag: 1.1.0
+Stable Tag: 1.1.1
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
 Webinar and Video Conference with Jitsi Meet
 
 == Description ==
-Host live webinars, conferences, online classes, video calls directly on your WordPress website with attendee experience without any technical skills.
+Looking for a branded meeting experience with simple, inexpensive, and no-technical choice? Introducing Jitsi Meet - the easiest solution to host virtual branded live webinars, meetings, conferences, online classes, video calls directly on your WordPress website.
 
-Jitsi meet wp plugin has built-in Gutenberg block that allows you to create as many conferences and video calls as you want with the easiest way. 
+[youtube https://youtu.be/eANgixqxe84]
 
-You can install the plugin on your WordPress site and start meeting right from your website without any email, pass, or verification hassles. 
+👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The PRO Version](https://go.wppool.dev/qc5) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
 
-Configure your video frame height, width that suits your need. 
+Built-in meeting post type, shortcodes, Elementor widgets, and Gutenberg blocks let you create meetings without any technical or coding knowledge. Fully integrated with WooCommerce, LMS, Multivendors, email marketing and booking plugins. 
 
-Enjoy meeting, webinar, and conference in the fastest and most easiest way ;) 
+You can turn your video meeting created as an individual post on your website. Not only that, you can also embed the meeting on your website.
 
-🚀  [Get The PRO Version](https://go.wppool.dev/gnH)
+Jitsi Meet Pro provides the jaas integration for branded meeting experience with custom domain. Create a unique branded name on the URL which identifies your website and business.
+
+Seamless integration with WooCommerce, LearnPress and Tutor LMS allows you to create and embed meetings on these platforms with unlimited attendee and livestream, transcript, and recording option too. Jitsi Meet also has Google, Outlook, and Apple calendar integration.
+
+You can install the plugin on your WordPress site and start meeting right from your website without any email, pass, or verification hassles. Configure your video frame height, width that suits your needs.
+
+Maintain productivity with HD video, screen sharing, and tons of collaboration features from any device for businesses of all sizes with the best video conference plugin in WordPress - Jitsi Meet.
+
+==🎁Free Features==
+
+**Meeting Gutenberg block** - Jitsi Meet WP plugin has built-in Gutenberg block that allows you to create as many conferences and video calls as you want with the easiest way.
+
+**Meeting Elementor widget** - You can create meetings from Elementor using shortcode very easily.
+
+**Meeting Shortcode** - Shortcode available for various purposes in Jitsi Meet such ase - create and embed video meeting on website, create meeting from Elementor widget and more.
+
+**Mute meeting** - You can mute the video conference or webinar as per wish while hosting vis Jitsi Meet.
+
+**Screen sharing** - The host and participants can share their screens for better communication in virtual meetings of Jitsi Meet.
+
+**Unlimited meetings** - You can host as many live webinars and video conferences you want using the Jitsi Meet plugin from your WordPress website.
+
+==🔥PRO Features==
+
+**Custom domain** - Create a unique branded name on the URL which identifies your website.
+
+**Meeting post type** - You can turn the meeting created as a post on your website.
+
+**Livestream, recording, and transcript** - Automatically transcribes the audio of a meeting that you can record too.
+
+**Calendar integration** - Schedule meetings from Google, Outlook, and Apple calendar, send invitations to participants as well.
+
+**Meeting registration** - Allow only registered participants and keep your meeting secured.
+
+**Recurring meeting** - Set a recurring meeting with a unique ID to be used at any time.
+
+**WooCommerce integration** - Automate your meetings directly from the WordPress dashboard by linking them to your WooCommerce products automatically.
+
+**LMS integration** - Integrate with LearnPress using shortcode from the classic editor on your website.
+
+**Integration with Multi Vendor Marketplace** (upcoming) - Create branded video meeting and schedule them from your Multi Vendor Marketplace like Dokan and provide prompt customer support.
+
+**Integration with email marketing tools** (upcoming) - Integration with email marketing tools will automatically add the registrants as new subscribers directly to your Zapier, MailChimp, etc. accounts.
+
+**Integration with booking plugin** (upcoming) - Automate bookings online 24/7, turn those into virtual appointments, and send video links for seamless business communications.
+
+👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The PRO Version](https://go.wppool.dev/qc5) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
 
 == How to Install? ==
 
@@ -36,13 +82,20 @@ Enjoy meeting, webinar, and conference in the fastest and most easiest way ;)
 2. Add "Jitsi Meet" from "Embeds" category
 3. Set width and height and you are done
 
-[youtube https://www.youtube.com/watch?v=747LSskWDac]
-
-🚀  [Get The PRO Version](https://go.wppool.dev/vmT)
-
 == How to use as shortcode? ==
 
 Write down the shortcode '[jitsi-meet-wp/]' and set width, height and name of conference with attribute. Ex. `[jitsi-meet-wp name="YourWebinerName" width="700" height="640"/]`
+
+== 🔥 More Awesome Plugins ==
+If you like Webinar and Video Conference with Jitsi Meet, then consider checking out our other awesome projects:
+
+🌓 **[WP Dark Mode](https://wordpress.org/plugins/wp-dark-mode/)**  - Use WP Dark Mode plugin to create a stunning dark version for your WordPress website. WP Dark Mode works automatically without going into any complicated settings.
+
+🔄 **[Sheets To WP Table Live Sync](https://wordpress.org/plugins/sheets-to-wp-table-live-sync/)**  - Quick. Easy. Simple. Keep your Google Spreadsheet data always synced LIVE with the WordPress table. Responsive data tables with as many data you want to display - Sheets to WP Table Live Sync plugin got it all!
+
+🎥 **[Easy Video Reviews](https://wordpress.org/plugins/easy-video-reviews/)**  - Easy Video Reviews is the best and easiest video review plugin for WordPress. Your customers can record and send video testimonials right from their browser, and you can manage and showcase anywhere on your WordPress website.
+
+💬 **[Chat Widgets for Multivendor Marketplaces](https://wordpress.org/plugins/chat-widgets-for-multivendor-marketplaces/)**  - This chat widget plugin makes it very easy for you to connect with your potential customers via their favorite social media channels like Facebook, Messenger, WhatsApp, Viber, Telegram, Slack, TikTok, and more.
 
 == Frequently Asked Questions ==
 
@@ -60,12 +113,22 @@ Yes, with the shortcode `[jitsi-meet-wp/]` you can easily add jitsi meet confere
 
 == ScreenShots ==
 
-1. screenshot-1.jpg
-2. screenshot-2.jpg
-3. screenshot-3.jpg
-4. screenshot-4.jpg
+1. Admin Dashboard
+2. API Settings
+3. Audio Settings
+4. Configurations
+5. Video Settings
+6. Create Meeting
+7. Meeting Registration 
+8. LMS Integration 
+9. WooCommerce Integration 1
+10. WooCommerce Integration 2
 
 == Changelog ==
+= 1.1.1 - 25/10/2021 =
+- Updated: Description on plugin page
+- Updated: Screenshots on plugin page 
+- Added: Screenshots on plugin page 
 
 = 1.1.0 - 29/09/2021 =
 - Modified: Integration with Jitsi Pro and Jitsi Ultimate
@@ -106,17 +169,6 @@ Yes, with the shortcode `[jitsi-meet-wp/]` you can easily add jitsi meet confere
 
 = 1.0.0 - 22/07/2020 =
 - Initial stable realese
-
-== 🔥 More Awesome Plugins ==
-If you like Webinar and Video Conference with Jitsi Meet, then consider checking out our other awesome projects:
-
-🌓 **[WP Dark Mode](https://wordpress.org/plugins/wp-dark-mode/)**  - Use WP Dark Mode plugin to create a stunning dark version for your WordPress website. WP Dark Mode works automatically without going into any complicated settings.
-
-🔄 **[Sheets To WP Table Live Sync](https://wordpress.org/plugins/sheets-to-wp-table-live-sync/)**  - Quick. Easy. Simple. Keep your Google Spreadsheet data always synced LIVE with the WordPress table. Responsive data tables with as many data you want to display - Sheets to WP Table Live Sync plugin got it all!
-
-🎥 **[Easy Video Reviews](https://wordpress.org/plugins/easy-video-reviews/)**  - Easy Video Reviews is the best and easiest video review plugin for WordPress. Your customers can record and send video testimonials right from their browser, and you can manage and showcase anywhere on your WordPress website.
-
-💬 **[Chat Widgets for Multivendor Marketplaces](https://wordpress.org/plugins/chat-widgets-for-multivendor-marketplaces/)**  - This chat widget plugin makes it very easy for you to connect with your potential customers via their favorite social media channels like Facebook, Messenger, WhatsApp, Viber, Telegram, Slack, TikTok, and more.
 
 == Privacy Policy  ==
 Webinar and Video Conference with Jitsi Meet uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.

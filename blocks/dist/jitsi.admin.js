@@ -68,3 +68,79 @@ var HW_config = {
     selector: "#toplevel_page_jitsi-meet .wp-menu-name", 
     account:  "xD9jj7"
 }
+
+;(function ($) {
+    $(document).ready(function () {
+
+        /**--------------Review Notice----------------**/
+        //handle review notice remind_later
+        $('.jitsi-meet-wp-review-notice .remind_later').on('click', function () {
+            $('.notice-overlay-wrap').css('display', 'flex');
+        });
+
+        //close the review notice
+        $('.jitsi-meet-wp-review-notice .close-notice').on('click', function () {
+            $(this).parents('.notice-overlay-wrap').css('display', 'none');
+        });
+
+
+        $('.jitsi-meet-wp-review-notice .notice-overlay-actions a, .jitsi-meet-wp-review-notice .notice-actions a.hide_notice, .jitsi-meet-wp-review-notice .notice-dismiss').on('click', function (e) {
+  
+            $(this).parents('.jitsi-meet-wp-review-notice').slideUp();
+
+            let value = $(this).data('value');
+
+            if (!value) {
+                value = 7;
+            }
+            
+
+            wp.ajax.send('jitsi_meet_wp_review_notice', {
+                data: {
+                    value,
+                },
+                success: () => {
+                    
+                },
+                error: (error) => console.log(error),
+            });
+
+        });
+
+
+        /*-- Affiliate Notice --*/
+        //close the affiliate notice
+        $('.jitsi-meet-wp-affiliate-notice .close-notice').on('click', function () {
+            $(this).parents('.notice-overlay-wrap').css('display', 'none');
+        });
+
+        $('.jitsi-meet-wp-affiliate-notice .dashicons-dismiss').on('click', function (e) {
+            console.log('a')
+            e.preventDefault();
+            $('.jitsi-meet-wp-affiliate-notice .notice-overlay-wrap').css('display', 'flex');
+        });
+
+        $(`.jitsi-meet-wp-affiliate-notice .notice-overlay-actions a, .jitsi-meet-wp-affiliate-notice .notice-actions a.hide_notice`).on('click', function () {
+
+            $(this).parents('.jitsi-meet-wp-affiliate-notice').slideUp();
+
+            let value = $(this).data('value');
+
+            if (!value) {
+                value = 7;
+            }
+
+
+            wp.ajax.send('jitsi_meet_wp_affiliate_notice', {
+                data: {
+                    value,
+                },
+                success: () => {},
+                error: (error) => console.log(error),
+            });
+
+        });
+
+
+    });
+})(jQuery);

@@ -14,18 +14,24 @@ class Mannage_Callback
         return $input;
     }
 
-    public function adminSectionManager()
-    {
-        echo 'Section Description';
-    }
-
     public function jitsi_general($args)
     {
         $name   = $args['label_for'];
         $value = get_option($name, '');
         $disabled = isset($args['disabled']) ? 'disabled' : '';
+        if($disabled){
+            $value = isset($args['default']) ? $args['default'] : '';
+        }
         printf('<div class="%3$s"><input class="jitsi-admin-field" type="text" name="%1$s" id="%1$s" value="%2$s"/></div>', esc_attr($name), $value, $disabled);
     }
+
+    public function jitsi_general_disable($args){
+		$name   = $args['label_for'];
+		$default = isset($args['default']) ? $args['default'] : '';
+		$value = $default;
+		$dataDepend = isset($args['depend']) ? " data-depend='" . json_encode($args['depend']) . "'" : "";
+        printf('<input class="jitsi-admin-field" disabled type="text" name="%1$s" id="%1$s" value="%2$s"%3$s/>', esc_attr($name), $value, $dataDepend);
+	}
 
     public function jitsi_textrea($args)
     {
@@ -70,6 +76,25 @@ class Mannage_Callback
         $class = $value ? ($disabled ? 'jitsi-field-switch' : 'jitsi-field-switch active') : 'jitsi-field-switch';
         
         printf('<div class="%3$s"><label class="%2$s"><input class="jitsi-admin-field" type="checkbox" name="%1$s" id="%1$s" value="1" '.checked(1, $value, false).'/><span></span></label></div>', esc_attr($name), esc_attr($class), $disabled);
+    }
+
+    public function jitsi_multiswitch($args)
+    {
+		$name   = $args['label_for'];
+		$default = $args['default'];
+		$optionsarr = $args['options'];
+		$value = get_option($name, $default);
+		$options = '';
+		foreach($optionsarr as $key=>$val){
+			$selected = $key ==  $value ? 'checked' : ''; 
+            if (strpos($key, 'disable-') === 0) {
+                $options .= sprintf('<label class="disabled"><input class="jitsi-admin-field" disabled type="radio" name="%4$s" value="%1$s" %3$s/><span>%2$s</span></label>', $key, $val, $selected, esc_attr($name));
+            } else {
+                $options .= sprintf('<label><input class="jitsi-admin-field" type="radio" name="%4$s" value="%1$s" %3$s/><span>%2$s</span></label>', $key, $val, $selected, esc_attr($name));
+            }
+		}
+
+        printf('<div class="jitsi-admin-field jitsi-admin-field-multiswitch">%1$s</div>', $options);
     }
 
     public function jitsi_single_img($args)

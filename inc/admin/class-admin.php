@@ -75,6 +75,12 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
         public function jitsi_meet_wp_settings_files()
         {
             require_once JITSI_MEET_WP_FILE_PATH . 'inc/admin/admin-settings.php';
+			if(false == ($jitsi_select_api = get_option('jitsi_opt_select_api_free', false)) && !isset($_POST['jitsi_opt_select_api_free']) ){
+                if(!isset($_GET['page']) || !($_GET['page'] == 'jitsi-pro-settings')){
+                    wp_redirect(admin_url('admin.php?page=jitsi-pro-settings#apis'));
+                    die();
+                }
+            } 
         }
         
         public function jitsi_meet_wp_admin_menu_page()
@@ -292,32 +298,6 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
                     } ?>
 				</div>
 			</div>
-			<script>
-			document.addEventListener("DOMContentLoaded", function() {
-				function regenJitsiPreview(){
-					if(document.getElementById("jitsi_opt_app_id") && !document.getElementById("jitsi_opt_app_id").value){
-						document.getElementById('meeting-ui-preview').className = 'meeting-ui-preview preview-error';
-						document.querySelector('.jitsi-preview-message').innerHTML  = 'App id missing';
-					} else if(document.getElementById("jitsi_opt_api_key") && !document.getElementById("jitsi_opt_api_key").value){
-						document.getElementById('meeting-ui-preview').className = 'meeting-ui-preview preview-error';
-						document.querySelector('.jitsi-preview-message').innerHTML  = 'Api key is missing';
-					} else if(document.getElementById("jitsi_opt_private_key") && !document.getElementById("jitsi_opt_private_key").value){
-						document.getElementById('meeting-ui-preview').className = 'meeting-ui-preview preview-error';
-						document.querySelector('.jitsi-preview-message').innerHTML  = 'Private key is missing';
-					} else {
-						document.getElementById('meeting-ui-preview').className = 'meeting-ui-preview preview-success';
-					}
-				}
-	
-				document.querySelectorAll('.jitsi-admin-field').forEach(function(e){
-					e.addEventListener('change', function(){
-						if(document.getElementById("meeting-ui-preview") && document.getElementById("jitsi_opt_app_id")) {
-							regenJitsiPreview();
-						}
-					});
-				});
-			});
-			</script>
 			<?php
         }
 
@@ -337,7 +317,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
                 ];
                 set_transient('jitsi_promo_time', $countdown_time, 14 * HOUR_IN_SECONDS);
             } ?>
-			<div class="jitsi-promo hidden">
+			<div class="jitsi-promo hidden <?php if(false == ($jitsi_select_api = get_option('jitsi_opt_select_api_free', false))) {echo 'jitsi-promo-fullpage'; }?>">
 				<div class="jitsi-promo-inner">
 					<span class="close-promo">&times;</span>
 					<img src="<?php echo JITSI_MEET_WP_URL . '/assets/img/gift-box.svg'; ?>" class="promo-img">
@@ -457,14 +437,55 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 					<?php $this->jitsi_pro_menu_page_tab_link(); ?>
 					<div class="jitsi-setting-tabs">
 						<div class="jitsi-setting-tabs-wrapper active" id="jitsi-setting-tab-apis">
-							<form method="post" action="options.php#apis" class="jitsi-pro-option-form" id="jaasOptionFormApi">
+							<?php if(false == ($jitsi_select_api = get_option('jitsi_opt_select_api_free', false))){
+								echo '<div class="jitsi-meet-welcome" id="jitsi-meet-welcome"><div class="jitsi-meet-welcome-content">';
+								?>
+								<svg xmlns="http://www.w3.org/2000/svg" width="312" height="56" viewBox="0 0 156 28" fill="none">
+									<g clip-path="url(#clip0_1262_13)">
+									<path fill-rule="evenodd" clip-rule="evenodd" d="M34.4757 22.2613V17.4941L43.0323 23.606C43.5361 23.9658 44.1987 24.0139 44.7491 23.7306C45.2996 23.4474 45.6455 22.8802 45.6455 22.2612V5.73487C45.6455 5.11582 45.2996 4.54868 44.7491 4.26541C44.1987 3.98214 43.5361 4.03025 43.0323 4.39007L34.4757 10.502V5.73499C34.4757 2.81736 31.8784 0.7771 29.0998 0.7771H8.62239C5.84387 0.7771 3.24658 2.81736 3.24658 5.73499V22.2613C3.24658 25.1789 5.84387 27.2192 8.62239 27.2192H29.0998C31.8784 27.2192 34.4757 25.1789 34.4757 22.2613ZM20.3316 18.3758C17.8232 17.0905 15.7668 15.0431 14.4904 12.5347L16.4404 10.5846C16.6886 10.3364 16.7596 9.99076 16.6621 9.68054C16.3341 8.68779 16.1568 7.62416 16.1568 6.51622C16.1568 6.02871 15.758 5.62985 15.2704 5.62985H12.1681C11.6807 5.62985 11.2818 6.02871 11.2818 6.51622C11.2818 14.8392 18.027 21.5845 26.35 21.5845C26.8375 21.5845 27.2364 21.1856 27.2364 20.6981V17.6047C27.2364 17.1172 26.8375 16.7183 26.35 16.7183C25.2509 16.7183 24.1784 16.541 23.1857 16.2131C22.8755 16.1067 22.5209 16.1865 22.2816 16.4258L20.3316 18.3758ZM25.8625 5.62099L26.4918 6.24144L20.8989 11.8344H24.5773V12.7208H19.2591V7.40259H20.1455V11.2051L25.8625 5.62099Z" fill="#407BFF"/>
+									<path d="M63.8221 8.05792V17.2932C63.8221 17.8697 63.7238 18.3909 63.5277 18.8569C63.3438 19.323 63.0742 19.7216 62.7183 20.0527C62.3751 20.3839 61.9519 20.6414 61.4489 20.8254C60.9459 21.0094 60.3818 21.1014 59.7563 21.1014C58.5666 21.1014 57.6407 20.7948 56.9784 20.1815C56.3161 19.556 55.893 18.7282 55.709 17.6979L57.9534 17.238C58.0638 17.7899 58.26 18.2192 58.5421 18.5258C58.8365 18.8201 59.2351 18.9673 59.7379 18.9673C60.2162 18.9673 60.6087 18.8201 60.9154 18.5258C61.2345 18.2192 61.3937 17.7531 61.3937 17.1276V10.0448H57.3463V8.05792H63.8221ZM66.5178 20.899V18.9489H68.2104V10.008H66.5178V8.05792H72.3497V10.008H70.6388V18.9489H72.3497V20.899H66.5178ZM80.0689 10.2104V20.899H77.6405V10.2104H73.9979V8.05792H83.7115V10.2104H80.0689ZM89.7641 21.1198C88.6603 21.1198 87.7221 20.9236 86.9494 20.5311C86.1888 20.1386 85.5328 19.6235 84.9809 18.9857L86.6182 17.4036C87.0598 17.9187 87.5502 18.3112 88.09 18.581C88.6419 18.8508 89.249 18.9857 89.9113 18.9857C90.6592 18.9857 91.2238 18.8263 91.6038 18.5074C91.9838 18.1763 92.1741 17.7347 92.1741 17.1828C92.1741 16.7535 92.0517 16.404 91.8062 16.1342C91.5607 15.8644 91.1008 15.6681 90.4264 15.5455L89.2122 15.3615C86.6487 14.9568 85.3672 13.7119 85.3672 11.6269C85.3672 11.0505 85.4713 10.5293 85.68 10.0632C85.9008 9.59712 86.2135 9.19853 86.6182 8.86739C87.023 8.53624 87.5076 8.28484 88.0716 8.11311C88.6482 7.92914 89.2979 7.83716 90.0217 7.83716C90.9904 7.83716 91.8367 7.99658 92.5605 8.31548C93.2843 8.63438 93.9034 9.10655 94.4186 9.73205L92.7628 11.2958C92.4438 10.9033 92.0574 10.5845 91.6038 10.3391C91.1502 10.0938 90.5799 9.97121 89.8929 9.97121C89.1938 9.97121 88.6666 10.1061 88.3108 10.3759C87.9675 10.6335 87.7956 11.0014 87.7956 11.4798C87.7956 11.9703 87.9365 12.3322 88.2188 12.5652C88.5011 12.7982 88.9547 12.9699 89.5802 13.0803L90.776 13.3011C92.0758 13.5341 93.0325 13.9511 93.6459 14.552C94.2714 15.1408 94.5841 15.9686 94.5841 17.0356C94.5841 17.6489 94.4737 18.2069 94.253 18.7098C94.0443 19.2003 93.7315 19.6296 93.3147 19.9976C92.91 20.3532 92.407 20.6292 91.8062 20.8254C91.2175 21.0216 90.5368 21.1198 89.7641 21.1198ZM96.7722 20.899V18.9489H98.4647V10.008H96.7722V8.05792H102.604V10.008H100.893V18.9489H102.604V20.899H96.7722ZM115.068 11.6821H114.994L114.001 13.7242L111.37 18.581L108.739 13.7242L107.746 11.6821H107.672V20.899H105.373V8.05792H108.114L111.407 14.3313H111.481L114.737 8.05792H117.368V20.899H115.068V11.6821ZM120.68 20.899V8.05792H129.142V10.2104H123.108V13.3195H128.443V15.4719H123.108V18.7466H129.142V20.899H120.68ZM131.998 20.899V8.05792H140.46V10.2104H134.426V13.3195H139.761V15.4719H134.426V18.7466H140.46V20.899H131.998ZM148.357 10.2104V20.899H145.929V10.2104H142.286V8.05792H152V10.2104H148.357Z" fill="#407BFF"/>
+									</g>
+									<defs>
+									<clipPath id="clip0_1262_13">
+									<rect width="156" height="27.6" fill="white" transform="translate(0 0.199951)"/>
+									</clipPath>
+									</defs>
+								</svg>
+								<?php 
+							} ?>
+							<form method="post" action="options.php#apis" class="jitsi-pro-option-form jitsi-welcome-option-form" id="jaasOptionFormApi">
+								<?php if(false == ($jitsi_select_api = get_option('jitsi_opt_select_api_free', false))){
+									printf(
+										'<p class="wc-title">%1$s</p><p class="wc-text">%2$s</p>',
+										__('Welcome to Jitsi Meet WP', 'jitsi-pro'),
+										__('Select for which kind of api you want to use with our plugin and give credential accordingly.', 'jitsi-pro')
+									);
+								}?>
                                 <div class="jitsi-setting-tab active">
                                 <?php
                                     settings_fields('jitsi-pro-api');
-            do_settings_sections('jitsi-pro-api');
-            submit_button('Save Changes'); ?>
+									do_settings_sections('jitsi-pro-api');
+									if(false == ($jitsi_select_api = get_option('jitsi_opt_select_api_free', false))){
+										submit_button('Continue'); 
+									} else {
+										submit_button('Save Changes'); 
+									}
+								?>
                                 </div>
+								<?php 
+									if(false == ($jitsi_select_api = get_option('jitsi_opt_select_api_free', false))){
+										?>
+										<div class="jitsi-welcome-video">
+											<p class="jitsi-welcome-video-title"><?php _e('How to select Jitsi Meet server?', 'jitsi-pro'); ?></p>
+											<iframe style="max-width: 100%" width="778" height="438" src="https://www.youtube.com/embed/FGu8GR_0_Ks" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+										</div>
+										<?php
+									}
+									?>
                             </form>
+							<?php if(false == ($jitsi_select_api = get_option('jitsi_opt_select_api_free', false))){
+								echo '</div></div>';
+							} ?>
 							<?php $this->jitsi_pro_preview_gen(); ?>
 						</div>
 						<div class="jitsi-setting-tabs-wrapper" id="jitsi-setting-tab-admin">

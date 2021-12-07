@@ -4,7 +4,7 @@ Tags: video conference, meeting, video chat, conference. jitsi meet, webinar, vi
 Requires at least: 5.0
 Tested up to: 5.8.2
 Requires PHP: 5.4
-Stable Tag: 1.1.2
+Stable Tag: 1.1.3
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -113,7 +113,7 @@ Yes, with the shortcode `[jitsi-meet-wp/]` you can easily add jitsi meet confere
 
 == ScreenShots ==
 
-1. Admin Dashboard
+1. Branding Settings
 2. API Settings
 3. Audio Settings
 4. Configurations
@@ -123,8 +123,13 @@ Yes, with the shortcode `[jitsi-meet-wp/]` you can easily add jitsi meet confere
 8. LMS Integration 
 9. WooCommerce Integration 1
 10. WooCommerce Integration 2
+11. Self Hosted
 
 == Changelog ==
+= 1.1.3 - 06/12/2021 =
+- Added: Enable using your own hosted jitsi 
+- Added: Welcome screen on activation to setup jitsi api source
+
 = 1.1.2 - 15/11/2021 =
 - Improved: Tested and make compitable with WordPress 5.8.2
 - Added: Review & Affiliate banner on admin 

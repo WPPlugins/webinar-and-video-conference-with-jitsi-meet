@@ -4,7 +4,7 @@ Tags: video conference, meeting, video chat, conference. jitsi meet, webinar, vi
 Requires at least: 5.0
 Tested up to: 5.8.2
 Requires PHP: 5.4
-Stable Tag: 1.1.4
+Stable Tag: 1.1.5
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -99,17 +99,52 @@ If you like Webinar and Video Conference with Jitsi Meet, then consider checking
 
 == Frequently Asked Questions ==
 
-= What is Jitsi Meet and why would I need it? =
-Jitsi meet is a secure, fully featured, and completely free video conferencing system 
+= How quickly can I get started? =
+Just activate the plugin on your website and get started within minutes. Watch this [Video](https://www.youtube.com/watch?v=MckVL389lpc).
 
-= What is this plugin for? =
-It's a plugin to quickly and very easily add a video conference room on your post or page
+= Does the plugin support Gutenberg and Elementor? =
+Yes, you can create meetings as Gutenberg block and Elementor widget using the Jitsi Meet plugin.
 
-= Does it support gutenberg? =
-Yes, it's having a gutenberg block 'Jitsi Meet' listed on Embeds category of gutenberg block listed
+= Is there any shortcode? =
+Yes, with the shortcode [jitsi-meet-wp/], you can easily add the Jitsi Meet conference room where there is no Gutenberg support.
 
-= Does it have shortcode? = 
-Yes, with the shortcode `[jitsi-meet-wp/]` you can easily add jitsi meet conference room where there is no gutenberg support 
+= Can I create a custom domain? = 
+You can create branded meeting URL for your website with the custom domain feature of Jitsi Meet.
+
+= Is Jitsi Meet safe? =
+Yes, it's absolutely secure. We're committed to protecting your privacy and your data while you conduct online meetings.
+
+= I want a refund for my purchase of the plugin. What is the procedure? = 
+We have a 14 days refund policy. Please email us at support@wppool.dev explaining why you would like to get a refund.
+
+= Whom do I contact for any kind of support? = 
+For instant support, please send us a message on our Facebook page, or you can also contact us through [Support](https://wppool.dev/contact/).
+
+= Can I use self-hosted Jitsi Meet with this plugin? = 
+Yes, You can use Jitsi Meet free - [https://meet.jit.si](https://meet.jit.si), JAAS - [https://jaas.8x8.vc](https://jaas.8x8.vc) or self-hosted Jitsi Meet with our plugin as you need as per your usage requirements.
+
+= Can I use my own Branded logo and domain? =
+Yes, You can use your own branded logo and domain when using JASS - [https://jaas.8x8.vc](https://jaas.8x8.vc) or self hosted Jitsi Meet.
+
+= Can I record the meeting? = 
+Yes you can record your meetings. However, if you want, you can turn off the recording meeting in the premium version.
+
+= How many Active users do we have? =
+On the free version you have unlimited active users, But the participants are limited to 100/ meeting.
+
+When you have a JASS subscription then 25 monthly active users are free, 300 on basic, 1500 on JASS Standard and 3000 on Business package.
+
+Participants are limited to JAAS 500/meetings, to increase the limit you will need to change your plan according to your need.
+
+You can have as many meetings as you want for self-hosting. It depends on where you host the Jitsi Meet server and how much resources you allocate.
+
+Although Jitsi suggested 75 participants can attend for flawless meetings. But you can manage thousands of meetings based on the resources allocated to your server.
+
+= Where will my meeting recordings be stored? =
+On the free version users have only Dropbox to store the recording But JASS has Dropbox with Google cloud.
+
+= Can I do Live Streaming? = 
+Yes, You can do live streaming on YouTube from the Meeting.
 
 == ScreenShots ==
 
@@ -126,6 +161,11 @@ Yes, with the shortcode `[jitsi-meet-wp/]` you can easily add jitsi meet confere
 11. Self Hosted
 
 == Changelog ==
+
+= 1.1.5 - 23/12/2021 =
+- Updated: Frequently asked questions
+- Modifid: Change Headway position
+
 = 1.1.4 - 19/12/2021 =
 - Fixed: Force welcome screen issue
 - Added: Skip button on welcome screen

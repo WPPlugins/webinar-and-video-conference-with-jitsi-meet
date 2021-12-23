@@ -306,27 +306,53 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 
         public function jitsi_pro_offer()
         {
-            $countdown_time = get_transient('jitsi_promo_time');
 
-            if (!$countdown_time) {
-                $date = date('Y-m-d-H-i', strtotime('+ 14 hours'));
-                $date_parts = explode('-', $date);
-                $countdown_time = [
-                    'year'   => $date_parts[0],
-                    'month'  => $date_parts[1],
-                    'day'    => $date_parts[2],
-                    'hour'   => $date_parts[3],
-                    'minute' => $date_parts[4],
-                ];
-                set_transient('jitsi_promo_time', $countdown_time, 14 * HOUR_IN_SECONDS);
-            } ?>
+			$request = wp_remote_get( esc_url('https://wppool.dev/wp-json/wppool/plugin_offers') );
+			
+			function load_request($response) {
+				try {
+					$json = json_decode( $response['body'] );
+				} catch ( Exception $ex ) {
+					$json = null;
+				}
+				return $json;
+			}
+
+			$response = load_request($request);
+
+			$countdown_time = get_transient('jitsi_promo_time');
+
+			if (!$countdown_time) {
+				if($response->counter_time){
+					$date = date('Y-m-d-H-i', strtotime($response->counter_time));
+				} else {
+					$date = date('Y-m-d-H-i', strtotime('+ 14 hours'));
+				}
+				$date_parts = explode('-', $date);
+				$countdown_time = [
+					'year'   => $date_parts[0],
+					'month'  => $date_parts[1],
+					'day'    => $date_parts[2],
+					'hour'   => $date_parts[3],
+					'minute' => $date_parts[4],
+				];
+				set_transient('jitsi_promo_time', $countdown_time, 14 * HOUR_IN_SECONDS);
+			}
+			?>
 			<div class="jitsi-promo hidden <?php if(false == ($jitsi_select_api = get_option('jitsi_opt_select_api_free', false))) {echo 'jitsi-promo-fullpage'; }?>">
 				<div class="jitsi-promo-inner">
 					<span class="close-promo">&times;</span>
 					<img src="<?php echo JITSI_MEET_WP_URL . '/assets/img/gift-box.svg'; ?>" class="promo-img">
 					<h3 class="promo-title"><?php esc_html_e('Unlock all the features', 'jitsi-meet-wp'); ?></h3>
-					<div class="discount"><span class="discount-special"><?php esc_html_e('SPECIAL', 'jitsi-meet-wp'); ?></span><span class="discount-text"><?php esc_html_e('50% OFF', 'jitsi-meet-wp'); ?></span></div>
-					<?php
+					<?php 
+					if(isset($response->jitsi_meet->discount_image) && $response->jitsi_meet->discount_image){
+						printf('<img class="discount" src="%1$s" alt="Special Offer"/>', esc_url($response->jitsi_meet->discount_image));
+					} else {
+						?>
+						<div class="discount"><span class="discount-special"><?php esc_html_e('SPECIAL', 'jitsi-meet-wp'); ?></span><span class="discount-text"><?php esc_html_e('50% OFF', 'jitsi-meet-wp'); ?></span></div>
+						<?php 
+					}
+					?><?php
                     if (! empty($countdown_time)) {
                         echo '<div class="simple_timer"></div>';
                     } ?>
@@ -344,7 +370,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 					margin: 0 14px;
 
 					width: 50px;
-					background: url(<?php echo JITSI_MEET_WP_ASSETS.'/images/timer.svg'; ?>) no-repeat 0 0;
+					background: url(<?php echo JITSI_MEET_WP_ASSETS.'/img/timer.svg'; ?>) no-repeat 0 0;
 					background-size: contain;
 				}
 
@@ -457,7 +483,9 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 						<iframe style="max-width: 100%" width="778" height="438" src="https://www.youtube.com/embed/FGu8GR_0_Ks" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 					</div>
 				</form>
-				</div></div>
+				</div>
+				<?php $this->jitsi_pro_offer(); ?>
+				</div>
 			</div>
 			<?php 
 		}

@@ -114,9 +114,10 @@ if (! class_exists('Jitsi_Meet_WP_Gutenberg')) {
             wp_localize_script('jitsi-meet-wp-block', 'jitsi', array(
                 'meeting_width'					=> get_option('jitsi_opt_width', 1080),
                 'meeting_height'				=> get_option('jitsi_opt_height', 720),
-                'startwithaudiomuted'			=> get_option('jitsi_opt_start_local_audio_muted', 0) ? '1' : '0',
-                'startwithvideomuted'			=> get_option('jitsi_opt_startWithVideoMuted', 0) ? '1' : '0',
-                'startscreensharing'			=> get_option('jitsi_opt_startScreenSharing', 0) ? '1' : '0',
+                'startwithaudiomuted'			=> get_option('jitsi_opt_start_local_audio_muted', 0) ? 1 : 0,
+                'startwithvideomuted'			=> get_option('jitsi_opt_startWithVideoMuted', 0) ? 1 : 0,
+                'startscreensharing'			=> get_option('jitsi_opt_startScreenSharing', 0) ? 1 : 0,
+                'invite'                        => get_option('jitsi_opt_invite', 1) ? 1 : 0
             ));
             wp_enqueue_script('jitsi-meet-wp-block');
         }

@@ -253,13 +253,14 @@ if (! class_exists('Jitsi_Meet_WP')) {
                 'startwithaudiomuted'			=> get_option('jitsi_opt_start_local_audio_muted', 0) ? '1' : '0',
                 'startwithvideomuted'			=> get_option('jitsi_opt_startWithVideoMuted', 0) ? '1' : '0',
                 'startscreensharing'			=> get_option('jitsi_opt_startScreenSharing', 0) ? '1' : '0',
+                'invite'                        => get_option('jitsi_opt_invite', 1) ? '1' : '0'
             ), $args));
 
             if($name == ''){
                 $name = substr(str_shuffle(str_repeat($x='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ceil(10/strlen($x)) )),1,10);
             }
 
-            $output = sprintf('<div class="jitsi-wrapper" data-name="%1$s" data-width="%2$s" data-height="%3$s" style="width:%2$spx" data-mute="%4$s" data-videomute="%5$s" data-screen="%6$s"></div>', $name, $width, $height, $startwithaudiomuted, $startwithvideomuted, $startscreensharing);
+            $output = sprintf('<div class="jitsi-wrapper" data-name="%1$s" data-width="%2$s" data-height="%3$s" style="width:%2$spx" data-mute="%4$s" data-videomute="%5$s" data-screen="%6$s" data-invite="%7$s"></div>', $name, $width, $height, $startwithaudiomuted, $startwithvideomuted, $startscreensharing, $invite);
             return $output;
         }
 

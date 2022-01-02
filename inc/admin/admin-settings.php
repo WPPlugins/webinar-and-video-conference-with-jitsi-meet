@@ -70,54 +70,54 @@ if (!class_exists('Jitsi_Pro_Admin_Settings')) {
         );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-config',
-            'option_name' 	=> $this->prefix . 'enable_livestream'
-        );
+                'option_group' 	=> 'jitsi-pro-config',
+                'option_name' 	=> $this->prefix . 'enable_livestream'
+            );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-config',
-            'option_name' 	=> $this->prefix . 'enable_recording'
-        );
+                'option_group' 	=> 'jitsi-pro-config',
+                'option_name' 	=> $this->prefix . 'enable_recording'
+            );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-audio',
-            'option_name' 	=> $this->prefix . 'start_audio_only'
-        );
+                'option_group' 	=> 'jitsi-pro-audio',
+                'option_name' 	=> $this->prefix . 'start_audio_only'
+            );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-audio',
-            'option_name' 	=> $this->prefix . 'start_audio_muted'
-        );
+                'option_group' 	=> 'jitsi-pro-audio',
+                'option_name' 	=> $this->prefix . 'start_audio_muted'
+            );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-audio',
-            'option_name' 	=> $this->prefix . 'start_local_audio_muted'
-        );
+                'option_group' 	=> 'jitsi-pro-audio',
+                'option_name' 	=> $this->prefix . 'start_local_audio_muted'
+            );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-audio',
-            'option_name' 	=> $this->prefix . 'start_silent'
-        );
+                'option_group' 	=> 'jitsi-pro-audio',
+                'option_name' 	=> $this->prefix . 'start_silent'
+            );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-video',
-            'option_name' 	=> $this->prefix . 'video_resolution'
-        );
+                'option_group' 	=> 'jitsi-pro-video',
+                'option_name' 	=> $this->prefix . 'video_resolution'
+            );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-video',
-            'option_name' 	=> $this->prefix . 'maxfullresolutionparticipant'
-        );
+                'option_group' 	=> 'jitsi-pro-video',
+                'option_name' 	=> $this->prefix . 'maxfullresolutionparticipant'
+            );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-config',
-            'option_name' 	=> $this->prefix . 'disableSimulcast'
-        );
+                'option_group' 	=> 'jitsi-pro-config',
+                'option_name' 	=> $this->prefix . 'disableSimulcast'
+            );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-video',
-            'option_name' 	=> $this->prefix . 'startVideoMuted'
-        );
+                'option_group' 	=> 'jitsi-pro-video',
+                'option_name' 	=> $this->prefix . 'startVideoMuted'
+            );
 
             $args[] = array(
             'option_group' 	=> 'jitsi-pro-video',
@@ -130,14 +130,19 @@ if (!class_exists('Jitsi_Pro_Admin_Settings')) {
         );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-config',
-            'option_name' 	=> $this->prefix . 'width'
-        );
+                'option_group' 	=> 'jitsi-pro-config',
+                'option_name' 	=> $this->prefix . 'width'
+            );
 
             $args[] = array(
-            'option_group' 	=> 'jitsi-pro-config',
-            'option_name' 	=> $this->prefix . 'height'
-        );
+                'option_group' 	=> 'jitsi-pro-config',
+                'option_name' 	=> $this->prefix . 'height'
+            );
+
+            $args[] = array(
+                'option_group' 	=> 'jitsi-pro-config',
+                'option_name' 	=> $this->prefix . 'invite'
+            );
 
             $this->settings->setSettings($args);
         }
@@ -307,29 +312,41 @@ if (!class_exists('Jitsi_Pro_Admin_Settings')) {
         ];
 
             $args[] = [
-            'id'		=> $this->prefix . 'height',
-            'title'		=> __('Meeting Height', 'jitsti-pro') . '<span class="description">' . __('Height in pixel when not on fullscreen', 'jitsi-pro') . '</span>',
-            'callback'	=> [$this->callbacks, 'jitsi_number'],
-            'page'		=> 'jitsi-pro-config',
-            'section'	=> $this->prefix . 'config_section',
-            'args'		=> [
-                'label_for'	=> $this->prefix . 'height',
-                'default'   => 720
-            ]
-        ];
+                'id'		=> $this->prefix . 'height',
+                'title'		=> __('Meeting Height', 'jitsti-pro') . '<span class="description">' . __('Height in pixel when not on fullscreen', 'jitsi-pro') . '</span>',
+                'callback'	=> [$this->callbacks, 'jitsi_number'],
+                'page'		=> 'jitsi-pro-config',
+                'section'	=> $this->prefix . 'config_section',
+                'args'		=> [
+                    'label_for'	=> $this->prefix . 'height',
+                    'default'   => 720
+                ]
+            ];
 
             $args[] = [
-            'id'		=> $this->prefix . 'enableWelcomePage',
-            'title'		=> __('Welcome Page', 'jitsti-pro') . '<span class="description desc-pro">' . __('Enable/Disable welcome page', 'jitsi-pro') . '</span>',
-            'callback'	=> [$this->callbacks, 'jitsi_switch'],
-            'page'		=> 'jitsi-pro-config',
-            'section'	=> $this->prefix . 'config_section',
-            'args'		=> [
-                'label_for'	=> $this->prefix . 'enableWelcomePage',
-                'default'   => 0,
-                'disabled'  => true
-            ]
-        ];
+                'id'		=> $this->prefix . 'invite',
+                'title'		=> __('Enable Inviting', 'jitsti-pro') . '<span class="description">' . __('Attendee can invite people', 'jitsi-pro') . '</span>',
+                'callback'	=> [$this->callbacks, 'jitsi_switch'],
+                'page'		=> 'jitsi-pro-config',
+                'section'	=> $this->prefix . 'config_section',
+                'args'		=> [
+                    'label_for'	=> $this->prefix . 'invite',
+                    'default'   => 1
+                ]
+            ];
+
+            $args[] = [
+                'id'		=> $this->prefix . 'enableWelcomePage',
+                'title'		=> __('Welcome Page', 'jitsti-pro') . '<span class="description desc-pro">' . __('Enable/Disable welcome page', 'jitsi-pro') . '</span>',
+                'callback'	=> [$this->callbacks, 'jitsi_switch'],
+                'page'		=> 'jitsi-pro-config',
+                'section'	=> $this->prefix . 'config_section',
+                'args'		=> [
+                    'label_for'	=> $this->prefix . 'enableWelcomePage',
+                    'default'   => 0,
+                    'disabled'  => true
+                ]
+            ];
 
             $args[] = [
             'id'		=> $this->prefix . 'start_local_audio_muted',

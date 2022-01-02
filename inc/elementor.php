@@ -137,6 +137,18 @@ class Jitsi_Elementor extends Widget_Base {
 			]
 		);
 
+        $this->add_control(
+			'invite',
+			[
+				'label' => __( 'Enable Inviting', 'jitsi-meet-wp' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'label_on' => __( '', 'jitsi-meet-wp' ),
+				'label_off' => __( '', 'jitsi-meet-wp' ),
+				'return_value' => true,
+				'default' => true,
+			]
+		);
+
         $this->end_controls_section();
     }
 
@@ -153,6 +165,7 @@ class Jitsi_Elementor extends Widget_Base {
             data-mute="<?php echo $settings['audio_muted'] ? $settings['audio_muted'] : 'false'; ?>"
             data-videomute="<?php echo $settings['video_muted'] ? $settings['video_muted'] : 'false'; ?>"
             data-screen="<?php echo $settings['screen_sharing'] ? $settings['screen_sharing'] : 'false'; ?>"
+            data-screen="<?php echo $settings['invite'] ? $settings['invite'] : 'false' ?>"
         ></div>
         <?php 
     }

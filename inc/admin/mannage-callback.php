@@ -71,7 +71,7 @@ class Mannage_Callback
     {
         $name = $args['label_for'];
         $default = $args['default'];
-        $value = get_option($name, $default);
+        $value = get_option($name, $default) ? 1 : 0;
         $disabled = isset($args['disabled']) ? 'disabled' : '';
         $class = $value ? ($disabled ? 'jitsi-field-switch' : 'jitsi-field-switch active') : 'jitsi-field-switch';
         

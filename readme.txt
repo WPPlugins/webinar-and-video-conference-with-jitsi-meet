@@ -4,7 +4,7 @@ Tags: video conference, meeting, video chat, conference. jitsi meet, webinar, vi
 Requires at least: 5.0
 Tested up to: 5.8.2
 Requires PHP: 5.4
-Stable Tag: 1.1.5
+Stable Tag: 1.1.6
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -123,7 +123,7 @@ For instant support, please send us a message on our Facebook page, or you can a
 = Can I use self-hosted Jitsi Meet with this plugin? = 
 Yes, You can use Jitsi Meet free - [https://meet.jit.si](https://meet.jit.si), JAAS - [https://jaas.8x8.vc](https://jaas.8x8.vc) or self-hosted Jitsi Meet with our plugin as you need as per your usage requirements.
 
-= Can I use my own Branded logo and domain? =
+= Can I use my branded logo and domain? =
 Yes, You can use your own branded logo and domain when using JASS - [https://jaas.8x8.vc](https://jaas.8x8.vc) or self hosted Jitsi Meet.
 
 = Can I record the meeting? = 
@@ -162,9 +162,13 @@ Yes, You can do live streaming on YouTube from the Meeting.
 
 == Changelog ==
 
+= 1.1.6 - 02/01/2022 = 
+- Added: Enabling/Disabling inviting
+- Improved: Tested and make compitable with PHP 8.1
+
 = 1.1.5 - 23/12/2021 =
 - Updated: Frequently asked questions
-- Modifid: Change Headway position
+- Modified: Change Headway position
 
 = 1.1.4 - 19/12/2021 =
 - Fixed: Force welcome screen issue

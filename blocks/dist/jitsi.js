@@ -19,6 +19,7 @@ function initJitsi(elem){
 
     const domain = 'meet.jit.si';
     const api = [];
+
     jQuery(elem).each(function(index, element) {
         var roomName = jQuery(element).data('name'),
             width = jQuery(element).data('width'),
@@ -26,6 +27,42 @@ function initJitsi(elem){
             muted = jQuery(element).data('mute'),
             videoMuted = jQuery(element).data('videomute');
             screenSharing = jQuery(element).data('screen');
+
+        let toolbarButtons = [
+            'camera',
+            'chat',
+            'closedcaptions',
+            'desktop',
+            'download',
+            'embedmeeting',
+            'etherpad',
+            'feedback',
+            'filmstrip',
+            'fullscreen',
+            'hangup',
+            'help',
+            'livestreaming',
+            'microphone',
+            'mute-everyone',
+            'mute-video-everyone',
+            'participants-pane',
+            'profile',
+            'raisehand',
+            'recording',
+            'security',
+            'select-background',
+            'settings',
+            'shareaudio',
+            'sharedvideo',
+            'shortcuts',
+            'stats',
+            'tileview',
+            'toggle-camera',
+            'videoquality',
+            '__end'
+        ];
+
+        Boolean(jQuery(element).data('invite')) && toolbarButtons.push('invite');
 
         const options = {
             roomName,
@@ -37,7 +74,8 @@ function initJitsi(elem){
                 startWithVideoMuted: videoMuted,
                 startScreenSharing: screenSharing,
                 enableWelcomePage: false,
-                enableCLosePage : false
+                enableCLosePage: false,
+                toolbarButtons: toolbarButtons 
             },
             interfaceConfigOverwrite: {
                 SHOW_CHROME_EXTENSION_BANNER: false,
@@ -47,8 +85,6 @@ function initJitsi(elem){
         api[index] = new JitsiMeetExternalAPI(domain, options); 
     });
 }
-
-let constraints = {"video":{"height":{"ideal":720,"max":720,"min":180},"width":{"ideal":1280,"max":1280,"min":320},"facingMode":"user"},"audio":true};
 
 jQuery(document).ready(function() {
     'use strict';

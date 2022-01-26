@@ -3,14 +3,14 @@
  * Plugin Name:       Webinar and Video Conference with Jitsi Meet
  * Plugin URI:        https://jitsi-meet-wp.wppool.dev/
  * Description:       Host live webinars, conferences, online classes, video calls directly on your WordPress website with gutenberg block
- * Version:           1.1.6
+ * Version:           1.1.7
  * Author:            WPPOOL
  * Author URI:        https://wppool.dev
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       jitsi-meet-wp
  * Requires at least: 5.0
- * Tested up to: 	  5.8.2
+ * Tested up to: 	  5.9
  */
 
 

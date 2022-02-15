@@ -4,7 +4,7 @@ Tags: video conference, meeting, video chat, conference. jitsi meet, webinar, vi
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 5.4
-Stable Tag: 1.1.7
+Stable Tag: 1.1.8
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -161,6 +161,10 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 1.1.8 - 15/02/2022 =
+- Improved: Elementor 3.5.5 compatibility
+- Improved: New icon on gutenberg block 
 
 = 1.1.7 - 26/01/2022 = 
 - Improved: Tested and make compitable with WordPress 5.9

@@ -320,24 +320,21 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 
 			$response = load_request($request);
 
-			$countdown_time = get_transient('jitsi_promo_time');
+			$countdown_time = strtotime($response->counter_time);
 
-			if (!$countdown_time) {
-				if($response->counter_time){
-					$date = date('Y-m-d-H-i', strtotime($response->counter_time));
-				} else {
-					$date = date('Y-m-d-H-i', strtotime('+ 14 hours'));
-				}
-				$date_parts = explode('-', $date);
-				$countdown_time = [
-					'year'   => $date_parts[0],
-					'month'  => $date_parts[1],
-					'day'    => $date_parts[2],
-					'hour'   => $date_parts[3],
-					'minute' => $date_parts[4],
-				];
-				set_transient('jitsi_promo_time', $countdown_time, 14 * HOUR_IN_SECONDS);
+			if($countdown_time && $countdown_time > strtotime('+ 14 hours')){
+				$date = date('Y-m-d-H-i', $countdown_time);
+			} else {
+				$date = date('Y-m-d-H-i', strtotime('+ 14 hours'));
 			}
+			$date_parts = explode('-', $date);
+			$countdown_time = [
+				'year'   => $date_parts[0],
+				'month'  => $date_parts[1],
+				'day'    => $date_parts[2],
+				'hour'   => $date_parts[3],
+				'minute' => $date_parts[4],
+			];
 			?>
 			<div class="jitsi-promo hidden <?php if(false == ($jitsi_select_api = get_option('jitsi_opt_select_api_free', false))) {echo 'jitsi-promo-fullpage'; }?>">
 				<div class="jitsi-promo-inner">

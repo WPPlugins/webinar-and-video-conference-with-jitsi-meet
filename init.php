@@ -256,8 +256,14 @@ if (! class_exists('Jitsi_Meet_WP')) {
                 'invite'                        => get_option('jitsi_opt_invite', 1) ? '1' : '0'
             ), $args));
 
+            if (is_user_logged_in()){
+                $current_user = wp_get_current_user();
+                $userInfo = $current_user->display_name . ',' . $current_user->user_email;
+                $paramArr['userinfo'] = $userInfo;
+            }
+
             if($name == ''){
-                $name = substr(str_shuffle(str_repeat($x='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ceil(10/strlen($x)) )),1,10);
+                $name = substr(str_shuffle(str_repeat($x='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ceil(10/strlen($x)))),1,10);
             }
 
             $output = sprintf('<div class="jitsi-wrapper" data-name="%1$s" data-width="%2$s" data-height="%3$s" style="width:%2$spx" data-mute="%4$s" data-videomute="%5$s" data-screen="%6$s" data-invite="%7$s"></div>', $name, $width, $height, $startwithaudiomuted, $startwithvideomuted, $startscreensharing, $invite);

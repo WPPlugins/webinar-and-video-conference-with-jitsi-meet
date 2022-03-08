@@ -304,25 +304,63 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 			<?php
         }
 
+		public function get_wppool_offer($plugin_name = 'WP Dark Mode')
+    {
+        # Get transient data if available
+        $data = get_transient('wppool_offer_data');
+
+        if (!$data) {
+
+            # get remote data from wppool
+            $url = "https://docs.google.com/spreadsheets/export?format=csv&id=1D9ULWJj0f1mnXAE2rCwbVsDcKBTBpohPv9CarLOMJbo&gid=0";
+
+            $response = wp_remote_get($url);
+
+            if (!is_wp_error($response)) {
+
+                $response = wp_remote_retrieve_body($response);
+
+                if (!empty($response)) {
+
+                    $csv = array_map('str_getcsv', explode("\n", $response));
+                    $data = [];
+                    for ($i = 1; $i < count($csv); $i++) {
+                        if (!empty($csv[$i][0])) {
+                            $data[$i] = array_combine($csv[0], $csv[$i]);
+                        }
+                    }
+
+                    # updates every hour
+                    set_transient('wppool_offer_data', $data, HOUR_IN_SECONDS);
+                }
+            } else {
+                $data = false;
+            }
+        }
+
+        if ($data && $plugin_name) {
+            $data = array_filter($data, function ($item) use ($plugin_name) {
+                return $item['plugin'] == $plugin_name;
+            });
+
+            if (!empty($data)) {
+                $data = array_values($data)[0];
+            } else {
+                $data = false;
+            }
+        }
+
+        return $data;
+    }
+
         public function jitsi_pro_offer()
         {
 
-			$request = wp_remote_get( esc_url('https://wppool.dev/wp-json/wppool/plugin_offers') );
-			
-			function load_request($response) {
-				try {
-					$json = json_decode( $response['body'] );
-				} catch ( Exception $ex ) {
-					$json = null;
-				}
-				return $json;
-			}
+			$response = $this->get_wppool_offer('Jitsi Meet');
 
-			$response = load_request($request);
+			$countdown_time = strtotime($response['counter_time']);
 
-			$countdown_time = strtotime($response->counter_time);
-
-			if($countdown_time && $countdown_time > strtotime('+ 14 hours')){
+			if($countdown_time && $countdown_time > strtotime('now')){
 				$date = date('Y-m-d-H-i', $countdown_time);
 			} else {
 				$date = date('Y-m-d-H-i', strtotime('+ 14 hours'));
@@ -341,12 +379,15 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 					<span class="close-promo">&times;</span>
 					<img src="<?php echo JITSI_MEET_WP_URL . '/assets/img/gift-box.svg'; ?>" class="promo-img">
 					<h3 class="promo-title"><?php esc_html_e('Unlock all the features', 'jitsi-meet-wp'); ?></h3>
-					<?php 
-					if(isset($response->jitsi_meet->discount_image) && $response->jitsi_meet->discount_image){
-						printf('<img class="discount" src="%1$s" alt="Special Offer"/>', esc_url($response->jitsi_meet->discount_image));
+					<?php
+					if(isset($response['campaign_image']) && $response['campaign_image']){
+						printf('<img class="discount" src="%1$s" alt="Special Offer"/>', esc_url($response['campaign_image']));
+					} 
+					elseif(isset($response['discount_image']) && $response['discount_image']){
+						printf('<img class="discount" src="%1$s" alt="Special Offer"/>', esc_url($response['discount_image']));
 					} else {
 						?>
-						<div class="discount"><span class="discount-special"><?php esc_html_e('SPECIAL', 'jitsi-meet-wp'); ?></span><span class="discount-text"><?php esc_html_e('50% OFF', 'jitsi-meet-wp'); ?></span></div>
+						<div class="discount"><span class="discount-special"><?php esc_html_e('SPECIAL', 'jitsi-meet-wp'); ?></span><span class="discount-text"><?php echo esc_html($response['discount']); esc_html_e('% OFF', 'jitsi-meet-wp'); ?></span></div>
 						<?php 
 					}
 					?><?php

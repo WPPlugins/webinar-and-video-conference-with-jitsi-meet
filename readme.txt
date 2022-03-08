@@ -2,9 +2,9 @@
 Contributors: wppool, azizultex, foysalremon
 Tags: video conference, meeting, video chat, conference. jitsi meet, webinar, video, zoom
 Requires at least: 5.0
-Tested up to: 5.9
+Tested up to: 5.9.1
 Requires PHP: 5.4
-Stable Tag: 1.1.8
+Stable Tag: 1.1.9
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -161,6 +161,10 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 1.1.9 - 08/03/2022 =
+- Improved: Tested and made compatible with WordPress 5.9.1
+- Fixed: Logged in user not automatically added to room
 
 = 1.1.8 - 15/02/2022 =
 - Improved: Elementor 3.5.5 compatibility

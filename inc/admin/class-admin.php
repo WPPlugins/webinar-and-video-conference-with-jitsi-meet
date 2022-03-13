@@ -304,8 +304,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 			<?php
         }
 
-		public function get_wppool_offer($plugin_name = 'WP Dark Mode')
-    {
+		public function get_wppool_offer($plugin_name = 'WP Dark Mode') {
         # Get transient data if available
         $data = get_transient('wppool_offer_data');
 

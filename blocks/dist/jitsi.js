@@ -22,7 +22,7 @@ function initJitsi(elem) {
   const api = [];
 
   jQuery(elem).each(function (index, element) {
-    var roomName = jQuery(element).data('name'),
+    var roomName = 'meeting/' + jQuery(element).data('name'),
       width = jQuery(element).data('width'),
       height = jQuery(element).data('height'),
       muted = jQuery(element).data('mute'),

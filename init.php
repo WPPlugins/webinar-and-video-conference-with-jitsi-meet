@@ -206,7 +206,7 @@ if (! class_exists('Jitsi_Meet_WP')) {
 
         public function jitsi_meet_wp_editor_scripts()
         {
-            wp_enqueue_script('jitsi-admin-script', plugins_url('/blocks/dist/jitsi.admin.js', __FILE__), array('jquery', 'wp-blocks'), filemtime(plugin_dir_path(__FILE__) . '/blocks/dist/jitsi.admin.js'));
+            wp_enqueue_script('jitsi-admin-script', plugins_url('/blocks/dist/jitsi.admin.js', __FILE__), array('jquery'), filemtime(plugin_dir_path(__FILE__) . '/blocks/dist/jitsi.admin.js'));
             wp_enqueue_script('jquery.syotimer', plugins_url('/assets/js/jquery.syotimer.min.js', __FILE__), [ 'jquery' ], '2.1.2', true);
             wp_enqueue_script('headwayapp', 'https://cdn.headwayapp.co/widget.js#asyncload');
         }

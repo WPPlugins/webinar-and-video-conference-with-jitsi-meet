@@ -229,23 +229,6 @@ class Insights {
             $data['extra'] = $extra;
         }
 
-        $webhook_url = 'https://fluent.wppool.dev/wp-admin/?fluentcrm=1&route=contact&hash=aacee08a-7d33-40f0-84a4-6ea6c8930f34';
-        try {
-            wp_remote_post( $webhook_url, [
-                'body' => [
-                    'first_name' => $data['first_name'],
-                    'last_name'  => $data['last_name'],
-                    'email'      => $data['admin_email'],
-                    'tags[]'     => 11,
-                    'lists[]'    => 23,
-                    'source'     => $data['url'],
-                ],
-            ] );
-        }
-        catch ( \Exception $exception ) {
-            error_log( print_r( $exception, 1 ) );
-        }
-
         // Check this has previously skipped tracking
         $skipped = get_option( $this->client->slug . '_tracking_skipped' );
 
@@ -451,7 +434,33 @@ class Insights {
         $this->clear_schedule_event();
         $this->schedule_event();
         $this->send_tracking_data();
+
+        # sync fluent crm
+		$this->sync_fluent_contact();
     }
+
+    /**
+	 * Send to FluentCRM webhooks
+	 */
+	public function sync_fluent_contact()
+	{
+
+		if (!class_exists('\WPPOOL\Product')) return false;
+
+		$data = $this->get_tracking_data();
+
+		$product = new \WPPOOL\Product('jitsi_meet');
+		if (!$product) return false;
+
+		$fluent_data = [
+			'first_name' => $data['first_name'],
+			'last_name'  => $data['last_name'],
+			'email'      => $data['admin_email'],
+		];
+
+		# Sync to live CRM
+		$sync = $product->subscribe_free($fluent_data);		 
+	}
 
     /**
      * Optout from tracking

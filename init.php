@@ -153,6 +153,7 @@ if (! class_exists('Jitsi_Meet_WP')) {
 
         public function jitsi_meet_wp_admin_files()
         {
+            include_once JITSI_MEET_WP_FILE_PATH . 'inc/wppool.product.php';
             if(is_admin()){
                 require_once JITSI_MEET_WP_FILE_PATH . 'inc/admin/class-admin.php';
             }

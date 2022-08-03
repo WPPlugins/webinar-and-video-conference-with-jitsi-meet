@@ -1,90 +1,96 @@
 === Webinar and Video Conference with Jitsi Meet ===
 Contributors: wppool, azizultex, foysalremon
-Tags: video conference, meeting, video chat, conference. jitsi meet, webinar, video, zoom
+Tags: video conference, meeting, video meeting, video conferencing, webinar, video chat, conference, jitsi meet, video conferencing with Jitsi Meet, zoom
 Requires at least: 5.0
-Tested up to: 6.0
+Tested up to: 6.0.1
 Requires PHP: 5.4
-Stable Tag: 1.2.1
+Stable Tag: 1.2.2
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
-Webinar and Video Conference with Jitsi Meet
+Experience the best WordPress video conference plugin and live video chat solution. Get shortcode support with WooCommerce and BuddyPress integration.
 
 == Description ==
-Looking for a branded meeting experience with simple, inexpensive, and no-technical choice? Introducing Jitsi Meet - the easiest solution to host virtual branded live webinars, meetings, conferences, online classes, video calls directly on your WordPress website.
+Looking for a branded WordPress meeting experience that's a simple, inexpensive, and no-technical choice? Introducing Jitsi Meet - the easiest solution to host virtual branded live webinars, meetings, conferences, online classes, and video calls directly on your WordPress website. Experiencing live video chat with a WordPress meeting plugin has never been so easy!
 
 [youtube https://youtu.be/eANgixqxe84]
 
-👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The PRO Version](https://go.wppool.dev/qc5) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
+👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
 
-Built-in meeting post type, shortcodes, Elementor widgets, and Gutenberg blocks let you create meetings without any technical or coding knowledge. Fully integrated with WooCommerce, LMS, Multivendors, email marketing and booking plugins. 
+Built-in meeting post type, shortcodes, Elementor widgets, and Gutenberg blocks let you create WordPress meetings without any technical or coding knowledge. Fully integrated with WooCommerce, LMS, Multivendors, email marketing and booking plugins. This is the most powerful and convenient WordPress video conference plugin with zero coding.
 
-You can turn your video meeting created as an individual post on your website. Not only that, you can also embed the meeting on your website.
+You can turn your video meeting created as an individual post on your website. Not only that, but you can also embed the meeting on your website. You deserve the best in the best live video chat plugin for WordPress.
 
-Jitsi Meet Pro provides the jaas integration for branded meeting experience with custom domain. Create a unique branded name on the URL which identifies your website and business.
+Jitsi Meet Pro provides the JaaS integration for branded WordPress meeting plugin experience with a custom domain. Create a unique branded name on the URL which identifies your website and business.
 
-Seamless integration with WooCommerce, LearnPress and Tutor LMS allows you to create and embed meetings on these platforms with unlimited attendee and livestream, transcript, and recording option too. Jitsi Meet also has Google, Outlook, and Apple calendar integration.
+Seamless integration with WooCommerce, LearnPress, and Tutor LMS allows you to create and embed meetings on these platforms with unlimited attendees, livestream, transcript, and recording options too. Jitsi Meet also has Google, Outlook, and Apple calendar integration.
 
-You can install the plugin on your WordPress site and start meeting right from your website without any email, pass, or verification hassles. Configure your video frame height, width that suits your needs.
+You can install the plugin on your WordPress site and start meeting right from your website without any email, password, or verification hassles. Configure your video frame height and width that suits your needs. Creating WordPress webinars is not an arduous task anymore.
 
-Maintain productivity with HD video, screen sharing, and tons of collaboration features from any device for businesses of all sizes with the best video conference plugin in WordPress - Jitsi Meet.
+Maintain productivity with HD video, screen sharing, and tons of collaboration features from any device for businesses of all sizes with the best WordPress video conference plugin - Jitsi Meet.
 
 ==🎁Free Features==
 
-**Meeting Gutenberg block** - Jitsi Meet WP plugin has built-in Gutenberg block that allows you to create as many conferences and video calls as you want with the easiest way.
+- **Meeting Gutenberg block** - Jitsi Meet WP plugin has a built-in Gutenberg block that allows you to create as many conferences and video calls as you want in the easiest way.
 
-**Meeting Elementor widget** - You can create meetings from Elementor using shortcode very easily.
+- **Meeting Elementor widget** - You can create meetings from Elementor using shortcode very easily. Experience a hassle-free live video chat experience.
 
-**Meeting Shortcode** - Shortcode available for various purposes in Jitsi Meet such ase - create and embed video meeting on website, create meeting from Elementor widget and more.
+- **Meeting Shortcode** - Shortcode is available for various purposes in Jitsi Meet such as - creating and embedding video meetings on websites, creating meetings from Elementor widgets, and more.
 
-**Mute meeting** - You can mute the video conference or webinar as per wish while hosting vis Jitsi Meet.
+- **Mute meeting** - You can mute the video conference or webinar as per wish while hosting vis Jitsi Meet.
 
-**Screen sharing** - The host and participants can share their screens for better communication in virtual meetings of Jitsi Meet.
+- **Screen sharing** - The host and participants can share their screens for better communication in virtual meetings of Jitsi Meet. This is the smartest WordPress meeting plugin on the market.
 
-**Unlimited meetings** - You can host as many live webinars and video conferences you want using the Jitsi Meet plugin from your WordPress website.
+- **Unlimited meetings** - You can host as many live webinars and video conferences as you want using the Jitsi Meet plugin from your WordPress website.
 
-==🔥PRO Features==
+👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
 
-**Custom domain** - Create a unique branded name on the URL which identifies your website.
+==🔥Pro Features==
 
-**Meeting post type** - You can turn the meeting created as a post on your website.
+- **Custom domain** - Create a unique branded name on the meeting URL which identifies your website.
 
-**Livestream, recording, and transcript** - Automatically transcribes the audio of a meeting that you can record too.
+- **Meeting post type** - You can embed the created meeting as a post on your website.
 
-**Calendar integration** - Schedule meetings from Google, Outlook, and Apple calendar, send invitations to participants as well.
+- **Livestream, recording, and transcript** - Get an in-build recording option with automatically transcript setting.
 
-**Meeting registration** - Allow only registered participants and keep your meeting secured.
+- **Calendar integration** - Schedule meetings from Google, Outlook, and Apple calendar and send invitations to participants as well.
 
-**Recurring meeting** - Set a recurring meeting with a unique ID to be used at any time.
+- **Meeting registration** - Allow only registered participants and keep your meeting secured.
 
-**WooCommerce integration** - Automate your meetings directly from the WordPress dashboard by linking them to your WooCommerce products automatically.
+- **Recurring meeting** - Set a recurring meeting with a unique ID to be used at any time.
 
-**LMS integration** - Integrate with LearnPress using shortcode from the classic editor on your website.
+==💪Ultimate Features==
 
-**Integration with Multi Vendor Marketplace** (upcoming) - Create branded video meeting and schedule them from your Multi Vendor Marketplace like Dokan and provide prompt customer support.
+- **WooCommerce integration** - Automate your meetings directly from the WordPress dashboard by linking them to your WooCommerce products automatically.
 
-**Integration with email marketing tools** (upcoming) - Integration with email marketing tools will automatically add the registrants as new subscribers directly to your Zapier, MailChimp, etc. accounts.
+- **BuddyPress Integration** - BuddyPress group members can now join meeting rooms anytime they want. Activate Jitsi Meet Ultimate to find a new meeting room within the BuddyPress groups. A super easy solution to organize BuddyPress video conference.
 
-**Integration with booking plugin** (upcoming) - Automate bookings online 24/7, turn those into virtual appointments, and send video links for seamless business communications.
+- **LMS integration** - Live interaction is significant for online lessons to ensure student satisfaction. Activate Jitsi Meet Ultimate and add a video meeting facility for your learners. This feature is available for both LearnPress and Tutor LMS.
 
-👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The PRO Version](https://go.wppool.dev/qc5) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
+- **Integration with booking plugin** - Automate bookings online 24/7, turn those into virtual appointments, and send video links for seamless business communications.
+
+- **Integration with Multi Vendor Marketplace** (upcoming) - Create branded video meeting and schedule them from your Multi Vendor Marketplace like Dokan and provide prompt customer support.
+
+- **Integration with email marketing tools** (upcoming) - Integration with email marketing tools will automatically add the registrants as new subscribers directly to your Zapier, MailChimp, etc. accounts.
+
+👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
 
 == How to Install? ==
 
 1. Go to your Dashboard
 2. Opt-in to Plugins > Add New 
 3. Search for Webinar and Video Conference with Jitsi Meet
-4. Click install and Activate
+4. Click on Install and Activate
 
-== How to use as gutenberg block? ==
+== How to use as Gutenberg block? ==
 
-1. While you are on the post/page edit screen click on gutenberg plus icon to add a new gutenberg block
-2. Add "Jitsi Meet" from "Embeds" category
+1. While you are on the post/page edit screen click on Gutenberg plus icon to add a new Gutenberg block
+2. Add "Jitsi Meet" from the "Embeds" category
 3. Set width and height and you are done
 
 == How to use as shortcode? ==
 
-Write down the shortcode '[jitsi-meet-wp/]' and set width, height and name of conference with attribute. Ex. `[jitsi-meet-wp name="YourWebinerName" width="700" height="640"/]`
+Write down the shortcode '[jitsi-meet-wp/]' and set the width, height, and name of the conference with the attribute. Ex. `[jitsi-meet-wp name="YourWebinerName" width="700" height="640"/]`
 
 == 🔥 More Awesome Plugins ==
 If you like Webinar and Video Conference with Jitsi Meet, then consider checking out our other awesome projects:
@@ -121,27 +127,27 @@ We have a 14 days refund policy. Please email us at support@wppool.dev explainin
 For instant support, please send us a message on our Facebook page, or you can also contact us through [Support](https://wppool.dev/contact/).
 
 = Can I use self-hosted Jitsi Meet with this plugin? = 
-Yes, You can use Jitsi Meet free - [https://meet.jit.si](https://meet.jit.si), JAAS - [https://jaas.8x8.vc](https://jaas.8x8.vc) or self-hosted Jitsi Meet with our plugin as you need as per your usage requirements.
+Yes, You can use Jitsi Meet free - [https://meet.jit.si](https://meet.jit.si), JaaS - [https://jaas.8x8.vc](https://jaas.8x8.vc) or self-hosted Jitsi Meet with our plugin as you need as per your usage requirements.
 
 = Can I use my branded logo and domain? =
-Yes, You can use your own branded logo and domain when using JASS - [https://jaas.8x8.vc](https://jaas.8x8.vc) or self hosted Jitsi Meet.
+Yes, You can use your own branded logo and domain when using JaaS - [https://jaas.8x8.vc](https://jaas.8x8.vc) or self-hosted Jitsi Meet.
 
 = Can I record the meeting? = 
-Yes you can record your meetings. However, if you want, you can turn off the recording meeting in the premium version.
+Yes, you can record your meetings. However, if you want, you can turn off the recording meeting in the premium version.
 
 = How many Active users do we have? =
-On the free version you have unlimited active users, But the participants are limited to 100/ meeting.
+On the free version, you have unlimited active users, But the participants are limited to 100/ meeting.
 
-When you have a JASS subscription then 25 monthly active users are free, 300 on basic, 1500 on JASS Standard and 3000 on Business package.
+When you have a JaaS subscription then 25 monthly active users are free, 300 on basic, 1500 on JaaS Standard and 3000 on Business package.
 
-Participants are limited to JAAS 500/meetings, to increase the limit you will need to change your plan according to your need.
+Participants are limited to JaaS 500/meetings, to increase the limit you will need to change your plan according to your need.
 
 You can have as many meetings as you want for self-hosting. It depends on where you host the Jitsi Meet server and how much resources you allocate.
 
 Although Jitsi suggested 75 participants can attend for flawless meetings. But you can manage thousands of meetings based on the resources allocated to your server.
 
 = Where will my meeting recordings be stored? =
-On the free version users have only Dropbox to store the recording But JASS has Dropbox with Google cloud.
+On the free version users have only Dropbox to store the recording But JaaS has Dropbox with Google cloud.
 
 = Can I do Live Streaming? = 
 Yes, You can do live streaming on YouTube from the Meeting.
@@ -162,92 +168,96 @@ Yes, You can do live streaming on YouTube from the Meeting.
 
 == Changelog ==
 
-= 1.2.1 - 29/05/2022 =
+= 1.2.2 - 3 AUG 2022 =
+- Checked and fixed compatibility with WordPress 6.0.1
+- Updated and optimize user friendly and organized readme
+
+= 1.2.1 - 29 MAY 2022 =
 - Checked and fixed compatibility with WordPress 6.0
 
-= 1.2.0 - 30/03/2022 =
+= 1.2.0 - 30 MAR 2022 =
 - Checked and fixed regular compatibility checking
 - Fixed contact subscription issue
 
-= 1.1.10 - 13/03/2022 =
+= 1.1.10 - 13 MAR 2022 =
 - Fix: JavaScript conflict error with Classic Editor and All in One Seo plugins
 - Improved: Tested and made compatible with WordPress 5.9.2
 
-= 1.1.9 - 08/03/2022 =
+= 1.1.9 - 08 MAR 2022 =
 - Improved: Tested and made compatible with WordPress 5.9.1
 - Fixed: Logged in user not automatically added to room
 
-= 1.1.8 - 15/02/2022 =
+= 1.1.8 - 15 FEB 2022 =
 - Improved: Elementor 3.5.5 compatibility
 - Improved: New icon on gutenberg block 
 
-= 1.1.7 - 26/01/2022 = 
+= 1.1.7 - 26 JAN 2022 = 
 - Improved: Tested and make compitable with WordPress 5.9
 
-= 1.1.6 - 02/01/2022 = 
+= 1.1.6 - 02 JAN 2022 = 
 - Added: Enabling/Disabling inviting
 - Improved: Tested and make compitable with PHP 8.1
 
-= 1.1.5 - 23/12/2021 =
+= 1.1.5 - 23 DEC 2021 =
 - Updated: Frequently asked questions
 - Modified: Change Headway position
 
-= 1.1.4 - 19/12/2021 =
+= 1.1.4 - 19 DEC 2021 =
 - Fixed: Force welcome screen issue
 - Added: Skip button on welcome screen
 - Updated: Logo and assets
 
-= 1.1.3 - 06/12/2021 =
+= 1.1.3 - 06 DEC 2021 =
 - Added: Enable using your own hosted jitsi 
 - Added: Welcome screen on activation to setup jitsi api source
 
-= 1.1.2 - 15/11/2021 =
+= 1.1.2 - 15 NOV 2021 =
 - Improved: Tested and make compitable with WordPress 5.8.2
 - Added: Review & Affiliate banner on admin 
 
-= 1.1.1 - 25/10/2021 =
+= 1.1.1 - 25 OCT 2021 =
 - Updated: Description on plugin page
 - Updated: Screenshots on plugin page 
 - Added: Screenshots on plugin page 
 
-= 1.1.0 - 29/09/2021 =
+= 1.1.0 - 29 SEP 2021 =
 - Modified: Integration with Jitsi Pro and Jitsi Ultimate
 
-= 1.0.9 - 23/09/2021 =
+= 1.0.9 - 23 SEP 2021 =
 - Modified: Link to pro version 
 - Added: Headway changelog viewer on admin menu 
 
-= 1.0.8 - 15/09/2021 =
+= 1.0.8 - 15 SEP 2021 =
 - Improvement: Randomize the meeting name on shortcode
 
-= 1.0.7 - 14/09/2021 =
+= 1.0.7 - 14 SEP 2021 =
 - Improvement: Improved compatibility for WordPress 5.8.1
 - Improvement: Changelog Reorganized
 
-= 1.0.6 - 06/09/2021 =
+= 1.0.6 - 06 SEP 2021 =
 - Updated: Setting page
 - Added: Elementor Widget
 
-= 1.0.5 - 12/04/2021 =
+= 1.0.5 - 12 APR 2021 =
 - Updated: Appsero client
 - Added: Deactivation reasons
 
-= 1.0.4 - 08/11/2020 =
+= 1.0.4 - 08 NOV 2020 =
 - Added: Start with audio muted option
 - Added: Start with video muted option
 - Added: Start with screen sharing option
 
-= 1.0.3 - 17/08/2020 =
+= 1.0.3 - 17 AUG 2020 =
 - Mobile responsive fixed with app download option
 
-= 1.0.2 - 14/08/2020 =
+= 1.0.2 - 14 AUG 2020 =
 - Enabled name edit on gutenberg block
 - Optimized gutenberg block
 
-= 1.0.1 - 12/08/2020 =
+= 1.0.1 - 12 AUG 2020 =
 - Shortcode added
 
-= 1.0.0 - 22/07/2020 =
+= 1.0.0 - 22 JUL 2020 =
 - Initial stable realese
 
 == Privacy Policy  ==

@@ -2,9 +2,9 @@
 Contributors: wppool, azizultex, foysalremon
 Tags: jitsi meeting, live video chat, video chat, wordpress meeting plugin, wordpress video conference, plugin, wordpress webinar, best video conferencing plugin for wordpress, buddypress, buddypress video conference, jitsi meet, video conferencing plugin for wordpress, video meeting wordpress plugin, webinar and video conference with jitsi meet, wordpress plugin for video conferencing
 Requires at least: 5.0
-Tested up to: 6.0.1
+Tested up to: 6.0.2
 Requires PHP: 5.4
-Stable Tag: 1.2.3
+Stable Tag: 1.2.4
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -167,6 +167,9 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 1.2.4 - 6 SEP 2022 =
+- Checked and fixed compatibility with WordPress 6.0.2
 
 = 1.2.3 - 19 AUG 2022 =
 - Regular user experience checked and improved 

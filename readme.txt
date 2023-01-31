@@ -1,10 +1,10 @@
 === Webinar and Video Conference with Jitsi Meet ===
 Contributors: wppool, azizultex, foysalremon
-Tags: jitsi meeting, live video chat, video chat, wordpress meeting plugin, wordpress video conference, plugin, wordpress webinar, best video conferencing plugin for wordpress, buddypress, buddypress video conference, jitsi meet, video conferencing plugin for wordpress, video meeting wordpress plugin, webinar and video conference with jitsi meet, wordpress plugin for video conferencing
+Tags: jitsi meet, video conference, meeting, video meeting, video conferencing, webinar, video chat, conference, live chat
 Requires at least: 5.0
 Tested up to: 6.0.2
 Requires PHP: 5.4
-Stable Tag: 1.2.4
+Stable Tag: 1.2.5
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -15,7 +15,7 @@ Looking for a branded WordPress meeting experience that’s a simple, inexpensiv
 
 [youtube https://youtu.be/eANgixqxe84]
 
-👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
+👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
 
 Built-in meeting post type, shortcodes, Elementor widgets, and Gutenberg blocks let you create WordPress meetings without any technical or coding knowledge. Fully integrated with WooCommerce, LMS, Multivendors, email marketing, and booking plugins. This is the most powerful and convenient WordPress video conference plugin with zero coding.
 
@@ -43,7 +43,7 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 **Unlimited meetings** - You can host as many live webinars and video conferences as you want using the Jitsi Meet plugin from your WordPress website.
 
-👁️[View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
+👁️[View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
 
 ==🔥PRO Features==
 
@@ -61,7 +61,7 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 ==💪Ultimate Features==
 
-**WooCommerce integration** - Automate your meetings directly from the WordPress dashboard by linking them to your WooCommerce products automatically.
+**WooCommerce integration** - Automate your video conferencing directly from the WordPress dashboard by linking them to your WooCommerce products automatically.
 
 **BuddyPress Integration** - BuddyPress group members can now join meeting rooms anytime they want. Activate Jitsi Meet Ultimate to find a new meeting room within the BuddyPress groups. A super easy solution to organize BuddyPress video conferences.
 
@@ -73,9 +73,9 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 **Integration with email marketing tools (upcoming)** - Integration with email marketing tools will automatically add the registrants as new subscribers directly to your Zapier, MailChimp, etc. accounts.
 
-👁️[View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
+👁️[View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
 
-== How to Install? ==
+== Installation ==
 
 1. Go to your Dashboard
 2. Opt-in to Plugins > Add New 
@@ -123,9 +123,6 @@ Yes, it's absolutely secure. We're committed to protecting your privacy and your
 = I want a refund for my purchase of the plugin. What is the procedure? = 
 We have a 14 days refund policy. Please email us at support@wppool.dev explaining why you would like to get a refund.
 
-= Whom do I contact for any kind of support? = 
-For instant support, please send us a message on our Facebook page, or you can also contact us through [Support](https://wppool.dev/contact/).
-
 = Can I use self-hosted Jitsi Meet with this plugin? = 
 Yes, You can use Jitsi Meet free - [https://meet.jit.si](https://meet.jit.si), JaaS - [https://jaas.8x8.vc](https://jaas.8x8.vc) or self-hosted Jitsi Meet with our plugin as you need as per your usage requirements.
 
@@ -167,6 +164,9 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 1.2.5 - 3 OCT 2022 =
+- Regular user experience checked and improved 
 
 = 1.2.4 - 6 SEP 2022 =
 - Checked and fixed compatibility with WordPress 6.0.2

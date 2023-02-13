@@ -1,7 +1,20 @@
 <?php
+/**
+ * Appsero Client
+ *
+ * This class is necessary to set project data
+ *
+ * @package Appsero
+ */
 
 namespace Appsero;
 
+// Exit if accessed directly.
+defined( 'ABSPATH' ) || exit();
+
+/**
+ * Return if class exists
+ */
 if ( ! class_exists( '\Appsero\Client' ) ) {
 	/**
 	 * Appsero Client
@@ -15,7 +28,7 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		 *
 		 * @var string
 		 */
-		public $version = '2.0.2';
+		public $version = '1.2.3';
 
 		/**
 		 * Hash identifier of the plugin
@@ -35,7 +48,6 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		 * The plugin/theme file path
 		 *
 		 * @example .../wp-content/plugins/test-slug/test-slug.php
-		 *
 		 * @var string
 		 */
 		public $file;
@@ -44,7 +56,6 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		 * Main plugin file
 		 *
 		 * @example test-slug/test-slug.php
-		 *
 		 * @var string
 		 */
 		public $basename;
@@ -53,7 +64,6 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		 * Slug of the plugin
 		 *
 		 * @example test-slug
-		 *
 		 * @var string
 		 */
 		public $slug;
@@ -73,7 +83,7 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		public $type;
 
 		/**
-		 * Textdomain
+		 * The project textdomain
 		 *
 		 * @var string
 		 */
@@ -87,6 +97,13 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		private $insights;
 
 		/**
+		 * The Object of Updater Class
+		 *
+		 * @var object
+		 */
+		private $updater;
+
+		/**
 		 * The Object of License Class
 		 *
 		 * @var object
@@ -96,28 +113,30 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		/**
 		 * Initialize the class
 		 *
-		 * @param string $hash hash of the plugin
-		 * @param string $name readable name of the plugin
-		 * @param string $file main plugin file path
+		 * @param string $hash hash of the plugin.
+		 * @param string $name readable name of the plugin.
+		 * @param string $file main plugin file path.
 		 */
 		public function __construct( $hash, $name, $file ) {
 			$this->hash = $hash;
 			$this->name = $name;
 			$this->file = $file;
+
 			$this->set_basename_and_slug();
 		}
 
 		/**
-		 * Initialize insights class
+		 * Initializes insights class
 		 *
 		 * @return Appsero\Insights
 		 */
 		public function insights() {
+
 			if ( ! class_exists( __NAMESPACE__ . '\Insights' ) ) {
 				require_once __DIR__ . '/Insights.php';
 			}
 
-			// if already instantiated, return the cached one
+			// If already instantiated, return the cached one.
 			if ( $this->insights ) {
 				return $this->insights;
 			}
@@ -130,34 +149,36 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		/**
 		 * Initialize plugin/theme updater
 		 *
-		 * @return void
+		 * @return Appsero\Updater
 		 */
 		public function updater() {
-			// do not show update notice on ajax request and rest api request
-			if ( wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
-				return;
+
+			if ( ! class_exists( __NAMESPACE__ . '\Updater' ) ) {
+				require_once __DIR__ . '/Updater.php';
 			}
 
-			// show deprecated notice
-			_deprecated_function( __CLASS__ . '::updater', '2.0', '\Appsero\Updater::init($client);, for more details please visit: https://appsero.com/docs/appsero-developers-guide/appsero-client/appsero-sdk-updater-changes/' );
-
-			// initialize the new updater
-			if ( method_exists( '\Appsero\Updater', 'init' ) ) {
-				\Appsero\Updater::init( $this );
+			// If already instantiated, return the cached one.
+			if ( $this->updater ) {
+				return $this->updater;
 			}
+
+			$this->updater = new Updater( $this );
+
+			return $this->updater;
 		}
 
 		/**
-		 * Initialize license checker
+		 * Initializes license checker
 		 *
 		 * @return Appsero\License
 		 */
 		public function license() {
+
 			if ( ! class_exists( __NAMESPACE__ . '\License' ) ) {
 				require_once __DIR__ . '/License.php';
 			}
 
-			// if already instantiated, return the cached one
+			// If already instantiated, return the cached one.
 			if ( $this->license ) {
 				return $this->license;
 			}
@@ -184,93 +205,99 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		 * @return void
 		 */
 		protected function set_basename_and_slug() {
+
 			if ( strpos( $this->file, WP_CONTENT_DIR . '/themes/' ) === false ) {
 				$this->basename = plugin_basename( $this->file );
 
-				list( $this->slug, $mainfile ) = explode( '/', $this->basename ); // phpcs:ignore
+				list( $this->slug, $mainfile) = explode( '/', $this->basename );
 
 				require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
 				$plugin_data = get_plugin_data( $this->file );
 
 				$this->project_version = $plugin_data['Version'];
-				$this->type            = 'plugin';
+				$this->type = 'plugin';
 			} else {
 				$this->basename = str_replace( WP_CONTENT_DIR . '/themes/', '', $this->file );
 
-				list( $this->slug, $mainfile ) = explode( '/', $this->basename ); // phpcs:ignore
+				list( $this->slug, $mainfile) = explode( '/', $this->basename );
 
 				$theme = wp_get_theme( $this->slug );
 
 				$this->project_version = $theme->version;
-				$this->type            = 'theme';
+				$this->type = 'theme';
 			}
 
 			$this->textdomain = $this->slug;
 		}
 
 		/**
-		 * Send request to remote endpoint
+		 * Send request to remote endpoint.
 		 *
-		 * @param array  $params
-		 * @param string $route
+		 * @param  array  $params Request parameters.
+		 * @param  string $route API route.
+		 * @param  bool   $blocking Whether to wait for a response or not.
 		 *
-		 * @return array|WP_Error array of results including HTTP headers or WP_Error if the request failed
+		 * @return array|WP_Error   Array of results including HTTP headers or WP_Error if the request failed.
 		 */
 		public function send_request( $params, $route, $blocking = false ) {
 			$url = $this->endpoint() . $route;
 
-			$headers = array(
+			$headers = [
 				'user-agent' => 'Appsero/' . md5( esc_url( home_url() ) ) . ';',
 				'Accept'     => 'application/json',
-			);
+			];
 
-			$response = wp_remote_post(
-				$url,
-				array(
-					'method'      => 'POST',
-					'timeout'     => 30,
-					'redirection' => 5,
-					'httpversion' => '1.0',
-					'blocking'    => $blocking,
-					'headers'     => $headers,
-					'body'        => array_merge( $params, array( 'client' => $this->version ) ),
-					'cookies'     => array(),
-				)
-			);
+			$response = wp_remote_post( $url, [
+				'method'      => 'POST',
+				'timeout'     => 30,
+				'redirection' => 5,
+				'httpversion' => '1.0',
+				'blocking'    => $blocking,
+				'headers'     => $headers,
+				'body'        => array_merge( $params, [ 'client' => $this->version ] ),
+				'cookies'     => [],
+			] );
 
 			return $response;
 		}
 
 		/**
-		 * Check if the current server is localhost
+		 * Checks if the current server is localhost.
 		 *
-		 * @return bool
+		 * @return mixed
 		 */
 		public function is_local_server() {
-			$is_local = isset( $_SERVER['REMOTE_ADDR'] ) && in_array( $_SERVER['REMOTE_ADDR'], array( '127.0.0.1', '::1' ), true );
+			$is_local = in_array( sanitize_text_field( wp_unslash( isset( $_SERVER['REMOTE_ADDR'] ) ? $_SERVER['REMOTE_ADDR'] : '' ) ), [ '127.0.0.1', '::1' ], false );
 
 			return apply_filters( 'appsero_is_local', $is_local );
 		}
 
 		/**
-		 * Translate function _e()
+		 * Translates function _e()
+		 *
+		 * @param string $text Text to translate.
+		 * @return void
 		 */
-		// phpcs:ignore
-		public function _etrans( $text ) {
+		public function etrans( $text ) {
 			call_user_func( '_e', $text, $this->textdomain );
 		}
 
 		/**
-		 * Translate function __()
+		 * Translates function __()
+		 *
+		 * @param string $text Text to translate.
+		 * @return string
 		 */
-		// phpcs:ignore
 		public function __trans( $text ) {
 			return call_user_func( '__', $text, $this->textdomain );
 		}
 
 		/**
-		 * Set project textdomain
+		 * Sets project textdomain.
+		 *
+		 * @param string $textdomain Textdomain.
+		 * @return void
 		 */
 		public function set_textdomain( $textdomain ) {
 			$this->textdomain = $textdomain;

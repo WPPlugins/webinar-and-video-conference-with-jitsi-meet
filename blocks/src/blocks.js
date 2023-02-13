@@ -33,17 +33,12 @@ class EditBlock extends Component {
   componentDidMount() {
     const {
       setAttributes,
-      attributes: { name, domain, fromGlobal },
+      attributes: { name, fromGlobal },
     } = this.props;
     const _newName = Math.random().toString(36).substring(2, 15);
     if (!name) {
       setAttributes({ name: _newName });
     }
-
-    if( !domain ){
-      setAttributes({ domain: jitsi.domain });
-    }
-
   }
 
   render() {
@@ -51,7 +46,6 @@ class EditBlock extends Component {
 
     const {
       name,
-      domain,
       fromGlobal,
       width,
       height,
@@ -70,14 +64,6 @@ class EditBlock extends Component {
               value={name}
               onChange={(val) => setAttributes({ name: val })}
             />
-
-            <TextControl
-              label={__('Domain')}
-              value={domain}
-              onChange={(val) => setAttributes({ domain: val })}
-              disabled={true}
-            />
-
             <CheckboxControl
               label={__('Config from global')}
               checked={fromGlobal}
@@ -146,14 +132,13 @@ class EditBlock extends Component {
         <div
           className="jitsi-wrapper"
           data-name={name}
-          data-domain={domain}
           data-width={width}
           data-height={height}
           data-mute={audioMuted}
           data-videomute={videoMuted}
           data-screen={screenSharing}
           data-invite={invite}
-        >{`https://${domain}/${name}`}</div>
+        >{`https://meet.jit.si/${name}`}</div>
       </Fragment>
     );
   }
@@ -172,10 +157,6 @@ registerBlockType('jitsi-meet-wp/jitsi-meet', {
   ],
   attributes: {
     name: {
-      type: 'string',
-      default: '',
-    },
-    domain: {
       type: 'string',
       default: '',
     },
@@ -212,7 +193,6 @@ registerBlockType('jitsi-meet-wp/jitsi-meet', {
   save: function (props) {
     const {
       name,
-      domain,
       width,
       height,
       audioMuted,
@@ -225,7 +205,6 @@ registerBlockType('jitsi-meet-wp/jitsi-meet', {
       <div
         className="jitsi-wrapper"
         data-name={name}
-        data-domain={domain}
         data-width={width}
         data-height={height}
         data-mute={audioMuted}

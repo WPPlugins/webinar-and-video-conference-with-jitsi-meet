@@ -18,6 +18,7 @@ function initJitsi(elem) {
     return false;
   }
 
+  const domain = 'meet.jit.si';
   const api = [];
 
   jQuery(elem).each(function (index, element) {
@@ -25,15 +26,14 @@ function initJitsi(elem) {
       width = jQuery(element).data('width'),
       height = jQuery(element).data('height'),
       muted = jQuery(element).data('mute'),
-      videoMuted = jQuery(element).data('videomute'),
-      screenSharing = jQuery(element).data('screen'),
-      datadomain = jQuery(element).data('domain'),
-      domain     = datadomain ? datadomain : 'video.devloprog.org';
+      videoMuted = jQuery(element).data('videomute');
+    screenSharing = jQuery(element).data('screen');
 
     let toolbarButtons = [
       'camera',
       'chat',
       'closedcaptions',
+      'desktop',
       'download',
       'embedmeeting',
       'etherpad',
@@ -64,7 +64,6 @@ function initJitsi(elem) {
     ];
 
     Boolean(jQuery(element).data('invite')) && toolbarButtons.push('invite');
-    Boolean(jQuery(element).data('screen')) && toolbarButtons.push('desktop');
 
     const options = {
       roomName,
@@ -74,7 +73,7 @@ function initJitsi(elem) {
       configOverwrite: {
         startWithAudioMuted: muted,
         startWithVideoMuted: videoMuted,
-       // startScreenSharing: screenSharing,
+        startScreenSharing: screenSharing,
         enableWelcomePage: false,
         enableCLosePage: false,
         toolbarButtons: toolbarButtons,

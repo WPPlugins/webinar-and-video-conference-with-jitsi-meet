@@ -56,7 +56,7 @@ jQuery(document).ready(function(){
     //show pro offer popup
     jQuery('.jitsi-setting-tabs-wrapper .disabled').on('click', function (e) {
         e.preventDefault();
-        WPPOOL.Popup("webinar_and_video_conference_with_jitsi_meet").show();
+        WPPOOL_JITSI.Popup("jitsi_meet").show();
     })
 
     function venillaSnackbar(msg) {
@@ -120,32 +120,22 @@ function headway_init(){
             $(this).parents('.jitsi-meet-wp-review-notice').slideUp();
 
             let value = $(this).data('value');
-           
+
             if (!value) {
                 value = 7;
             }
+            
 
-            let $post_data = {'action': 'jitsi_meet_wp_review_notice', 'data': value,'nonce': jitsiMeet.nonce, };
-
-            $.ajax({
-                url: jitsiMeet.url,
-                type: "POST",
-                data: $post_data,
-                success: function(res){
+            wp.ajax.send('jitsi_meet_wp_review_notice', {
+                data: {
+                    value,
+                    nonce: jitsiMeet.nonce,
+                },
+                success: () => {
                     
-                }
+                },
+                error: (error) => console.log(error),
             });
-
-            // wp.ajax.send('jitsi_meet_wp_review_notice', {
-            //     data: {
-            //         value,
-            //         nonce: jitsiMeet.nonce,
-            //     },
-            //     success: () => {
-                    
-            //     },
-            //     error: (error) => console.log(error),
-            // });
 
         });
 
@@ -172,51 +162,18 @@ function headway_init(){
                 value = 7;
             }
 
-            let $post_data = {'action': 'jitsi_meet_wp_affiliate_notice', 'data': value,'nonce': jitsiMeet.nonce, };
 
-            $.ajax({
-                url: jitsiMeet.url,
-                type: "POST",
-                data: $post_data,
-                success: function(res){
-                    
-                }
+            wp.ajax.send('jitsi_meet_wp_affiliate_notice', {
+                data: {
+                    value,
+                    nonce: jitsiMeet.nonce,
+                },
+                success: () => {},
+                error: (error) => console.log(error),
             });
-          
-
-            // wp.ajax.send('jitsi_meet_wp_affiliate_notice', {
-            //     data: {
-            //         value,
-            //         nonce: jitsiMeet.nonce,
-            //     },
-            //     success: () => {},
-            //     error: (error) => console.log(error),
-            // });
 
         });
 
-    //Addons js
-    $(".jitsi-add-ons-wrapper .switcher-card").mouseenter(function(){
-       var icon = '<span class="dashicons dashicons-lock"></span>';
-        $(".install").text("Get Ultimate");
-        $(".install").addClass("upgrade");
-        $(".install").prepend(icon);
-
-        //show pro offer popup for addon upgrade button
-        $('.upgrade').on('click', function (e) {
-            e.preventDefault();
-            WPPOOL.Popup("webinar_and_video_conference_with_jitsi_meet").show();
-        })
-      });
-
-    $(".jitsi-add-ons-wrapper .switcher-card").mouseleave(function(){
-        $(".install").removeClass("upgrade");
-        $(".install").text("Install");
-      });
-
-    //   $(".jitsi-admin-field-radio").parents('tr').css({"background-color": "yellow", "padding-top": "300px"});
-
-    
 
     });
 })(jQuery);

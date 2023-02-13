@@ -1,4 +1,4 @@
-<?php //phpcs:ignore
+<?php
 /**
  * If direct access than exit the file.
  *
@@ -48,17 +48,18 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 				$notice_html = ob_get_clean();
 
 				jitsi_meet_wp()->add_notice( 'info jitsi-meet-wp-review-notice', $notice_html );
-			} else {
-				// Affiliate notice.
-				if ( 'off' !== get_option( 'jitsi_meet_wp_affiliate_notice_interval', 'on' )
-					&& 'off' !== get_transient( 'jitsi_meet_wp_affiliate_notice_interval' ) ) {
+			}
 
-					ob_start();
-					jitsi_meet_wp()->get_template( 'admin/affiliate-notice' );
-					$notice_html = ob_get_clean();
+			// Affiliate notice.
+			if ( 'off' === get_option( 'jitsi_meet_wp_review_notice_interval' )
+				&& 'off' !== get_option( 'jitsi_meet_wp_affiliate_notice_interval', 'on' )
+				&& 'off' !== get_transient( 'jitsi_meet_wp_affiliate_notice_interval' ) ) {
 
-					jitsi_meet_wp()->add_notice( 'info jitsi-meet-wp-affiliate-notice', $notice_html );
-				}
+				ob_start();
+				jitsi_meet_wp()->get_template( 'admin/affiliate-notice' );
+				$notice_html = ob_get_clean();
+
+				jitsi_meet_wp()->add_notice( 'info jitsi-meet-wp-affiliate-notice', $notice_html );
 			}
 		}
 
@@ -68,28 +69,27 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 		 * @return  void
 		 */
 		public function handle_review_notice() {
-
 			// Checks WordPress Nonce.
 			if ( ! isset( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ), 'jitsi_meet_admin_nonce' ) ) {
-				wp_send_json_error( __( 'Invalid request', 'jitsi-meet-wp' ) );
+				wp_send_json_error( esc_html__( 'Invalid request', 'jitsi-meet-wp' ) );
 				wp_die();
 			}
 
 			// Checks if the user has permission to do this action.
 			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_send_json_error( __( 'You do not have permission to do this action', 'jitsi-meet-wp' ) );
+				wp_send_json_error( esc_html__( 'You do not have permission to do this action', 'jitsi-meet-wp' ) );
 			}
 
-			$value = ! empty( $_REQUEST['data'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['data'] ) ) : 7;
+			$value = ! empty( $_REQUEST['value'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['value'] ) ) : 7;
 
 			if ( 'hide_notice' === $value ) {
 				update_option( 'jitsi_meet_wp_review_notice_interval', 'off' );
-			} elseif ( is_numeric( $value ) ) {
-				$days = $value * DAY_IN_SECONDS;
-				set_transient( 'jitsi_meet_wp_review_notice_interval', 'off', $days );
+			} else {
+				set_transient( 'jitsi_meet_wp_review_notice_interval', 'off', $value * DAY_IN_SECONDS );
 			}
 
 			update_option( sanitize_key( 'jitsi_meet_wp_notices' ), [] );
+
 		}
 
 		/**
@@ -101,25 +101,25 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 
 			// Checks WordPress Nonce.
 			if ( ! isset( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ), 'jitsi_meet_admin_nonce' ) ) {
-				wp_send_json_error( __( 'Invalid request', 'jitsi-meet-wp' ) );
+				wp_send_json_error( esc_html__( 'Invalid request', 'jitsi-meet-wp' ) );
 				wp_die();
 			}
 
 			// Checks if the user has permission to do this action.
 			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_send_json_error( __( 'You do not have permission to do this action', 'jitsi-meet-wp' ) );
+				wp_send_json_error( esc_html__( 'You do not have permission to do this action', 'jitsi-meet-wp' ) );
 			}
 
-			$value = ! empty( $_REQUEST['data'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['data'] ) ) : 7;
+			$value = ! empty( $_REQUEST['value'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['value'] ) ) : 7;
 
 			if ( 'hide_notice' === $value ) {
 				update_option( 'jitsi_meet_wp_affiliate_notice_interval', 'off' );
-			} elseif ( is_numeric( $value ) ) {
-				$days = $value * DAY_IN_SECONDS;
-				set_transient( 'jitsi_meet_wp_affiliate_notice_interval', 'off', $days );
+			} else {
+				set_transient( 'jitsi_meet_wp_affiliate_notice_interval', 'off', $value * DAY_IN_SECONDS );
 			}
 
 			update_option( sanitize_key( 'jitsi_meet_wp_notices' ), [] );
+
 		}
 
 		/**
@@ -132,9 +132,9 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 			if ( get_option( 'jitsi_meet_welcome_redirect', false ) && get_option( 'jitsi_meet_welcome_redirect', false ) !== 'occured' ) {
 				// Checks if the user has permission to do this action.
 				if ( ! current_user_can( 'manage_options' ) ) {
-					wp_send_json_error( __( 'You do not have permission to do this action', 'jitsi-meet-wp' ) );
+					wp_send_json_error( esc_html__( 'You do not have permission to do this action', 'jitsi-meet-wp' ) );
 				}
-				//phpcs:ignore
+
 				$query_string = $_SERVER['QUERY_STRING'];
 				$current_page = trim( str_replace( 'page=', '', $query_string ) );
 
@@ -155,7 +155,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 		public function jitsi_meet_wp_admin_menu_page() {
 			add_menu_page(
 				'Jitsi Meet',
-				__( 'Jitsi Meet', 'jitsi-meet-wp' ),
+				esc_html__( 'Jitsi Meet', 'jitsi-meet-wp' ),
 				'manage_options',
 				'jitsi-meet',
 				[ $this, 'jitsi_meet_wp_manu_page_settings' ],
@@ -166,8 +166,8 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 
 			add_submenu_page(
 				'jitsi-meet',
-				__( 'Webinar and Video Conference with Jitsi Meet', 'jitsi-meet-wp' ),
-				__( 'Documentation', 'jitsi-meet-wp' ),
+				esc_html__( 'Webinar and Video Conference with Jitsi Meet', 'jitsi-meet-wp' ),
+				esc_html__( 'Documentation', 'jitsi-meet-wp' ),
 				'manage_options',
 				'jitsi-meet',
 				[ $this, 'jitsi_meet_wp_manu_page_settings' ]
@@ -175,7 +175,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 
 			add_submenu_page(
 				null,
-				__( 'Jitsi Meet Welcome', 'jitsi-meet-wp' ),
+				esc_html__( 'Jitsi Meet Welcome', 'jitsi-meet-wp' ),
 				null,
 				'manage_options',
 				'jitsi-meet-welcome',
@@ -184,8 +184,8 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 
 			add_submenu_page(
 				'jitsi-meet',
-				__( 'APP Settings', 'jitsi-meet-wp' ),
-				__( 'Settings', 'jitsi-meet-wp' ),
+				esc_html__( 'APP Settings', 'jitsi-meet-wp' ),
+				esc_html__( 'Settings', 'jitsi-meet-wp' ),
 				'manage_options',
 				'jitsi-pro-settings',
 				[ $this, 'jitsi_pro_manu_page_apis_output' ]
@@ -193,23 +193,8 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 
 			add_submenu_page(
 				'jitsi-meet',
-				__( 'Add-ons', 'jitsi-meet-wp' ),
-				wp_sprintf( '<span class="jitsi-meet-add-ons-admin-menu">%s 
-				<span class="jitsi-meet-add-ons-new-badge">
-				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828l.645-1.937zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.734 1.734 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.734 1.734 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.734 1.734 0 0 0 3.407 2.31l.387-1.162zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L10.863.1z"/> </svg>%s </span></span>',
-					// Vars.
-					__( 'Add-ons', 'jitsi-meet-wp' ),
-					__( 'New', 'jitsi-meet-wp' )
-				),
-				'manage_options',
-				'jitsi-pro-add-ons',
-				[ $this, 'jitsi_manu_page_add_ons' ]
-			);
-
-			add_submenu_page(
-				'jitsi-meet',
 				null,
-				__( 'Upgrade to Pro', 'jitsi-meet-wp' ),
+				esc_html__( 'Upgrade to Pro', 'jitsi-meet-wp' ),
 				'manage_options',
 				'https://go.wppool.dev/qc5'
 			);
@@ -220,17 +205,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 		 *
 		 * @return  void
 		 */
-		public function jitsi_meet_wp_manu_page_settings() {
-			$jitsi_pro_activate           = get_option( 'jitsi_pro_activate', 0 );
-			$jitsi_ultimate_activate      = get_option( 'jitsi_ultimate_activate', 0 );
-			$jitsi_pro_license_valid      = get_option( 'jitsi_pro_license_is_valid', 0 );
-			$jitsi_ultimate_license_valid = get_option( 'jitsi_ultimate_license_is_valid', 0 );
-
-			if ( ( '0' === $jitsi_pro_license_valid && '1' === $jitsi_pro_activate ) || ( '0' === $jitsi_ultimate_license_valid && '1' === $jitsi_ultimate_activate ) ) {
-				require_once JITSI_MEET_WP_FILE_PATH . 'inc/admin/licence-cta.php';
-			}
-
-			?>
+		public function jitsi_meet_wp_manu_page_settings() {            ?>
 			<div class="wrapv jitsi-admin-wrap jitsi-wrap">
 				<?php settings_errors(); ?>
 				<h3 class="title">
@@ -238,7 +213,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 					<?php // phpcs:ignore ?>
 						<path fill-rule="evenodd" clip-rule="evenodd" d="M34.4757 22.0614V17.2941L43.0323 23.4061C43.5361 23.7659 44.1987 23.814 44.7491 23.5307C45.2996 23.2474 45.6455 22.6803 45.6455 22.0612V5.53492C45.6455 4.91587 45.2996 4.34873 44.7491 4.06545C44.1987 3.78219 43.5361 3.8303 43.0323 4.19012L34.4757 10.3021V5.53504C34.4757 2.61741 31.8784 0.577148 29.0998 0.577148H8.62239C5.84387 0.577148 3.24658 2.61741 3.24658 5.53504V22.0614C3.24658 24.979 5.84387 27.0193 8.62239 27.0193H29.0998C31.8784 27.0193 34.4757 24.979 34.4757 22.0614ZM20.3316 18.1759C17.8232 16.8906 15.7668 14.8431 14.4904 12.3347L16.4404 10.3847C16.6886 10.1365 16.7596 9.79081 16.6621 9.48059C16.3341 8.48784 16.1568 7.42421 16.1568 6.31627C16.1568 5.82876 15.758 5.4299 15.2704 5.4299H12.1681C11.6807 5.4299 11.2818 5.82876 11.2818 6.31627C11.2818 14.6393 18.027 21.3845 26.35 21.3845C26.8375 21.3845 27.2364 20.9856 27.2364 20.4981V17.4047C27.2364 16.9172 26.8375 16.5183 26.35 16.5183C25.2509 16.5183 24.1784 16.341 23.1857 16.0131C22.8755 15.9068 22.5209 15.9865 22.2816 16.2258L20.3316 18.1759ZM25.8625 5.42103L26.4918 6.04149L20.8989 11.6345H24.5773V12.5209H19.2591V7.20264H20.1455V11.0051L25.8625 5.42103Z" fill="#407BFF"/>
 					</svg>
-					<span><?php __( 'Webinar and Video Conference with Jitsi Meet', 'jitsi-meet-wp' ); ?></span>
+					<span><?php echo esc_html__( 'Webinar and Video Conference with Jitsi Meet', 'jitsi-meet-wp' ); ?></span>
 				</h3>
 				<div class="option-form-field-wrap">
 					<?php $this->jitsi_pro_menu_page_tab_link( 'jitsi-meet' ); ?>
@@ -300,7 +275,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 										<ul>
 											<li>
 												<span
-													class="text-docs-item-content"><?php __( 'While you are on elementor edit screen drag and drop <strong>Jitsi Meet</strong> element to your page', 'jitsi-meet-wp' ); ?></span>
+													class="text-docs-item-content"><?php esc_html__( 'While you are on elementor edit screen drag and drop <strong>Jitsi Meet</strong> element to your page', 'jitsi-meet-wp' ); ?></span>
 												<img class="text-docs-item-img" src="<?php echo esc_url( JITSI_MEET_WP_URL ) . '/docs/img/el-step-1.jpg'; ?>"
 													alt="<?php esc_attr_e( 'Add new jitsi meet element on page', 'jitsi-meet-wp' ); ?>" />
 											</li>
@@ -320,13 +295,13 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 										<p class="text-docs-item-content">
 											<?php esc_html_e( 'Write down the shortcode below and set width, height and name of conference', 'jitsi-meet-wp' ); ?>
 											<?php // phpcs:ignore ?>
-											<pre class="jitsi-pre"><code class="jitsi-click-copy">[jitsi-meet-wp name="Example Meeting" width="1080" height="720"/]</code><span class="inline-copy-message"><?php esc_html_e( 'Click on shortcode to copy', 'jitsi-meet-wp' ); ?></span>
+											<pre class="jitsi-pre"><code class="jitsi-click-copy">[jitsi-meet-wp name="Sample Meeting" width="1080" height="720"/]</code><span class="inline-copy-message"><?php esc_html_e( 'Click on shortcode to copy', 'jitsi-meet-wp' ); ?></span>
 											</pre>
 										</p>
 										<ul>
-											<li><strong><?php esc_html_e( 'name:', 'jitsi-pro' ); ?></strong> <?php esc_html_e( 'A unique name to generate the url of the room', 'jitsi-pro' ); ?></li>
-											<li><strong><?php esc_html_e( 'width:', 'jitsi-pro' ); ?></strong> <?php esc_html_e( 'Width of the jitsi meet embedded', 'jitsi-pro' ); ?></li>
-											<li><strong><?php esc_html_e( 'height:', 'jitsi-pro' ); ?></strong> <?php esc_html_e( 'Height of the jitsi meet embedded', 'jitsi-pro' ); ?></li>
+											<li><strong>name: </strong>A unique name to generate the url of the room</li>
+											<li><strong>width: </strong>Width of the jitsi meet embeded</li>
+											<li><strong>height: </strong>Height of the jitsi meet embeded</li>
 										</ul>
 										<img class="text-docs-item-img" src="<?php echo esc_url( JITSI_MEET_WP_URL ) . '/docs/img/step-2.1.png'; ?>"
 											alt="<?php esc_attr_e( 'Jitsi Meet Settings', 'jitsi-meet-wp' ); ?>" />
@@ -350,17 +325,17 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 		public function jitsi_pro_menu_page_tab_link( $link = 'apis' ) {
 			$arroftab = [
 				// phpcs:ignore
-				'jitsi-meet'    => sprintf( '<svg size="20" color="#0376DA" viewBox="0 0 24 24" class="sc-htoDjs fgURlR"><g><path fill-rule="evenodd" d="M15 2h.5858a1 1 0 0 1 .7071.2929l3.4142 3.4142c.1875.1875.2929.4419.2929.7071V21c0 .5523-.4477 1-1 1H5c-.5523 0-1-.4477-1-1V3c0-.5523.4477-1 1-1h10zm-2 2v3c0 1.1046.8954 2 2 2h3v11H6V4h7zm5 3h-3V4h.1716L18 6.8284V7zm-9 9c-.5523 0-1 .4477-1 1s.4477 1 1 1h6c.5523 0 1-.4477 1-1s-.4477-1-1-1H9zm-1-2c0-.5523.4477-1 1-1h6c.5523 0 1 .4477 1 1s-.4477 1-1 1H9c-.5523 0-1-.4477-1-1zm1-4c-.5523 0-1 .4477-1 1s.4477 1 1 1h6c.5523 0 1-.4477 1-1s-.4477-1-1-1H9z" clip-rule="evenodd"></path></g></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', __( 'Documentation', 'jitsi-meet-wp' ), __( 'How to embed', 'jitsi-meet-wp' ) ),
+				'jitsi-meet'    => sprintf( '<svg size="20" color="#0376DA" viewBox="0 0 24 24" class="sc-htoDjs fgURlR"><g><path fill-rule="evenodd" d="M15 2h.5858a1 1 0 0 1 .7071.2929l3.4142 3.4142c.1875.1875.2929.4419.2929.7071V21c0 .5523-.4477 1-1 1H5c-.5523 0-1-.4477-1-1V3c0-.5523.4477-1 1-1h10zm-2 2v3c0 1.1046.8954 2 2 2h3v11H6V4h7zm5 3h-3V4h.1716L18 6.8284V7zm-9 9c-.5523 0-1 .4477-1 1s.4477 1 1 1h6c.5523 0 1-.4477 1-1s-.4477-1-1-1H9zm-1-2c0-.5523.4477-1 1-1h6c.5523 0 1 .4477 1 1s-.4477 1-1 1H9c-.5523 0-1-.4477-1-1zm1-4c-.5523 0-1 .4477-1 1s.4477 1 1 1h6c.5523 0 1-.4477 1-1s-.4477-1-1-1H9z" clip-rule="evenodd"></path></g></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', esc_html__( 'Documentation', 'jitsi-meet-wp' ), esc_html__( 'How to embed', 'jitsi-meet-wp' ) ),
 				// phpcs:ignore
-				'apis'          => sprintf( '<svg size="24" viewBox="0 0 24 24" class="sc-htoDjs brCwHT"><g><path fill-rule="evenodd" d="M9 12c-2.7614 0-5-2.2386-5-5s2.2386-5 5-5 5 2.2386 5 5c0 1.019-.3049 1.967-.8284 2.7574L20 16.5858c.3111.3111.3744.7763.1897 1.15a.9954.9954 0 0 1-.24.3855l-2.8284 2.8284c-.3905.3906-1.0237.3906-1.4142 0-.3905-.3905-.3905-1.0236 0-1.4142l2.2071-2.2071-1.5858-1.5858-1.0858 1.0858c-.3905.3906-1.0236.3906-1.4142 0-.3905-.3905-.3905-1.0237 0-1.4142l1.0858-1.0858-3.1568-3.1568C10.967 11.6951 10.0191 12 9 12zm0-2c1.6569 0 3-1.3431 3-3s-1.3431-3-3-3-3 1.3431-3 3 1.3431 3 3 3z" clip-rule="evenodd"></path></g></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', __( 'API Settings', 'jitsi-meet-wp' ), __( 'Authenticate with JAAS', 'jitsi-meet-wp' ) ),
+				'apis'          => sprintf( '<svg size="24" viewBox="0 0 24 24" class="sc-htoDjs brCwHT"><g><path fill-rule="evenodd" d="M9 12c-2.7614 0-5-2.2386-5-5s2.2386-5 5-5 5 2.2386 5 5c0 1.019-.3049 1.967-.8284 2.7574L20 16.5858c.3111.3111.3744.7763.1897 1.15a.9954.9954 0 0 1-.24.3855l-2.8284 2.8284c-.3905.3906-1.0237.3906-1.4142 0-.3905-.3905-.3905-1.0236 0-1.4142l2.2071-2.2071-1.5858-1.5858-1.0858 1.0858c-.3905.3906-1.0236.3906-1.4142 0-.3905-.3905-.3905-1.0237 0-1.4142l1.0858-1.0858-3.1568-3.1568C10.967 11.6951 10.0191 12 9 12zm0-2c1.6569 0 3-1.3431 3-3s-1.3431-3-3-3-3 1.3431-3 3 1.3431 3 3 3z" clip-rule="evenodd"></path></g></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', esc_html__( 'API Settings', 'jitsi-meet-wp' ), esc_html__( 'Authenticate with JAAS', 'jitsi-meet-wp' ) ),
 				// phpcs:ignore
-				'admin'         => sprintf( '<svg size="24" viewBox="0 0 24 24" class="sc-htoDjs brCwHT"><g><path fill-rule="evenodd" d="M20.5 17h-3.6762c-.1155-.7365-.2893-1.4027-.5254-2h3.6952A4.7212 4.7212 0 0 0 20 14.75c0-3.6983-.8752-4.75-4-4.75-.8127 0-1.4732.0711-2.0058.2415A4.9715 4.9715 0 0 0 14 10c0-1.3984-.574-2.6626-1.4993-3.57C12.538 4.5293 14.0904 3 16 3c1.933 0 3.5 1.567 3.5 3.5a3.4832 3.4832 0 0 1-.5913 1.9473C21.1785 9.3075 22 11.4084 22 14.75c0 1.5-.5 2.25-1.5 2.25zm-3-10.5c0 .8284-.6716 1.5-1.5 1.5s-1.5-.6716-1.5-1.5S15.1716 5 16 5s1.5.6716 1.5 1.5zM3.75 22C2.5833 22 2 21.1667 2 19.5c0-3.8103 1.0093-6.1687 3.8183-7.0754A3.9824 3.9824 0 0 1 5 10c0-2.2091 1.7909-4 4-4 2.2091 0 4 1.7909 4 4a3.982 3.982 0 0 1-.8184 2.4246C14.9907 13.3313 16 15.6897 16 19.5c0 1.6667-.5833 2.5-1.75 2.5H3.75zM11 10c0 1.1046-.8954 2-2 2s-2-.8954-2-2 .8954-2 2-2 2 .8954 2 2zm3 9.5c0 .2139-.0122.3804-.0272.5H4.0272C4.0122 19.8804 4 19.7139 4 19.5 4 15.2936 5.1303 14 9 14s5 1.2936 5 5.5z" clip-rule="evenodd"></path></g></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', __( 'Admin Settings', 'jitsi-meet-wp' ), __( 'Username, email, avatar etc.', 'jitsi-meet-wp' ) ),
+				'admin'         => sprintf( '<svg size="24" viewBox="0 0 24 24" class="sc-htoDjs brCwHT"><g><path fill-rule="evenodd" d="M20.5 17h-3.6762c-.1155-.7365-.2893-1.4027-.5254-2h3.6952A4.7212 4.7212 0 0 0 20 14.75c0-3.6983-.8752-4.75-4-4.75-.8127 0-1.4732.0711-2.0058.2415A4.9715 4.9715 0 0 0 14 10c0-1.3984-.574-2.6626-1.4993-3.57C12.538 4.5293 14.0904 3 16 3c1.933 0 3.5 1.567 3.5 3.5a3.4832 3.4832 0 0 1-.5913 1.9473C21.1785 9.3075 22 11.4084 22 14.75c0 1.5-.5 2.25-1.5 2.25zm-3-10.5c0 .8284-.6716 1.5-1.5 1.5s-1.5-.6716-1.5-1.5S15.1716 5 16 5s1.5.6716 1.5 1.5zM3.75 22C2.5833 22 2 21.1667 2 19.5c0-3.8103 1.0093-6.1687 3.8183-7.0754A3.9824 3.9824 0 0 1 5 10c0-2.2091 1.7909-4 4-4 2.2091 0 4 1.7909 4 4a3.982 3.982 0 0 1-.8184 2.4246C14.9907 13.3313 16 15.6897 16 19.5c0 1.6667-.5833 2.5-1.75 2.5H3.75zM11 10c0 1.1046-.8954 2-2 2s-2-.8954-2-2 .8954-2 2-2 2 .8954 2 2zm3 9.5c0 .2139-.0122.3804-.0272.5H4.0272C4.0122 19.8804 4 19.7139 4 19.5 4 15.2936 5.1303 14 9 14s5 1.2936 5 5.5z" clip-rule="evenodd"></path></g></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', esc_html__( 'Admin Settings', 'jitsi-meet-wp' ), esc_html__( 'Username, email, avatar etc.', 'jitsi-meet-wp' ) ),
 				// phpcs:ignore
-				'config'        => sprintf( '<svg size="24" viewBox="0 0 512 512"><path d="M272.066 512h-32.133c-25.989 0-47.134-21.144-47.134-47.133v-10.871a206.698 206.698 0 0 1-32.097-13.323l-7.704 7.704c-18.659 18.682-48.548 18.134-66.665-.007l-22.711-22.71c-18.149-18.129-18.671-48.008.006-66.665l7.698-7.698A206.714 206.714 0 0 1 58.003 319.2h-10.87C21.145 319.2 0 298.056 0 272.067v-32.134C0 213.944 21.145 192.8 47.134 192.8h10.87a206.755 206.755 0 0 1 13.323-32.097L63.623 153c-18.666-18.646-18.151-48.528.006-66.665l22.713-22.712c18.159-18.184 48.041-18.638 66.664.006l7.697 7.697A206.893 206.893 0 0 1 192.8 58.003v-10.87C192.8 21.144 213.944 0 239.934 0h32.133C298.056 0 319.2 21.144 319.2 47.133v10.871a206.698 206.698 0 0 1 32.097 13.323l7.704-7.704c18.659-18.682 48.548-18.134 66.665.007l22.711 22.71c18.149 18.129 18.671 48.008-.006 66.665l-7.698 7.698a206.714 206.714 0 0 1 13.323 32.097h10.87c25.989 0 47.134 21.144 47.134 47.133v32.134c0 25.989-21.145 47.133-47.134 47.133h-10.87a206.755 206.755 0 0 1-13.323 32.097l7.704 7.704c18.666 18.646 18.151 48.528-.006 66.665l-22.713 22.712c-18.159 18.184-48.041 18.638-66.664-.006l-7.697-7.697a206.893 206.893 0 0 1-32.097 13.323v10.871c0 25.987-21.144 47.131-47.134 47.131zM165.717 409.17a176.812 176.812 0 0 0 45.831 19.025 14.999 14.999 0 0 1 11.252 14.524v22.148c0 9.447 7.687 17.133 17.134 17.133h32.133c9.447 0 17.134-7.686 17.134-17.133v-22.148a14.999 14.999 0 0 1 11.252-14.524 176.812 176.812 0 0 0 45.831-19.025 15 15 0 0 1 18.243 2.305l15.688 15.689c6.764 6.772 17.626 6.615 24.224.007l22.727-22.726c6.582-6.574 6.802-17.438.006-24.225l-15.695-15.695a15 15 0 0 1-2.305-18.242 176.78 176.78 0 0 0 19.024-45.831 15 15 0 0 1 14.524-11.251h22.147c9.447 0 17.134-7.686 17.134-17.133v-32.134c0-9.447-7.687-17.133-17.134-17.133H442.72a15 15 0 0 1-14.524-11.251 176.815 176.815 0 0 0-19.024-45.831 15 15 0 0 1 2.305-18.242l15.689-15.689c6.782-6.774 6.605-17.634.006-24.225l-22.725-22.725c-6.587-6.596-17.451-6.789-24.225-.006l-15.694 15.695a15 15 0 0 1-18.243 2.305 176.812 176.812 0 0 0-45.831-19.025 14.999 14.999 0 0 1-11.252-14.524v-22.15c0-9.447-7.687-17.133-17.134-17.133h-32.133c-9.447 0-17.134 7.686-17.134 17.133v22.148a14.999 14.999 0 0 1-11.252 14.524 176.812 176.812 0 0 0-45.831 19.025 15.002 15.002 0 0 1-18.243-2.305l-15.688-15.689c-6.764-6.772-17.627-6.615-24.224-.007l-22.727 22.726c-6.582 6.574-6.802 17.437-.006 24.225l15.695 15.695a15 15 0 0 1 2.305 18.242 176.78 176.78 0 0 0-19.024 45.831 15 15 0 0 1-14.524 11.251H47.134C37.687 222.8 30 230.486 30 239.933v32.134c0 9.447 7.687 17.133 17.134 17.133h22.147a15 15 0 0 1 14.524 11.251 176.815 176.815 0 0 0 19.024 45.831 15 15 0 0 1-2.305 18.242l-15.689 15.689c-6.782 6.774-6.605 17.634-.006 24.225l22.725 22.725c6.587 6.596 17.451 6.789 24.225.006l15.694-15.695c3.568-3.567 10.991-6.594 18.244-2.304z"/><path d="M256 367.4c-61.427 0-111.4-49.974-111.4-111.4S194.573 144.6 256 144.6 367.4 194.574 367.4 256 317.427 367.4 256 367.4zm0-192.8c-44.885 0-81.4 36.516-81.4 81.4s36.516 81.4 81.4 81.4 81.4-36.516 81.4-81.4-36.515-81.4-81.4-81.4z"/></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', __( 'Configurations', 'jitsi-meet-wp' ), __( 'Width, height, recording etc...', 'jitsi-meet-wp' ) ),
+				'config'        => sprintf( '<svg size="24" viewBox="0 0 512 512"><path d="M272.066 512h-32.133c-25.989 0-47.134-21.144-47.134-47.133v-10.871a206.698 206.698 0 0 1-32.097-13.323l-7.704 7.704c-18.659 18.682-48.548 18.134-66.665-.007l-22.711-22.71c-18.149-18.129-18.671-48.008.006-66.665l7.698-7.698A206.714 206.714 0 0 1 58.003 319.2h-10.87C21.145 319.2 0 298.056 0 272.067v-32.134C0 213.944 21.145 192.8 47.134 192.8h10.87a206.755 206.755 0 0 1 13.323-32.097L63.623 153c-18.666-18.646-18.151-48.528.006-66.665l22.713-22.712c18.159-18.184 48.041-18.638 66.664.006l7.697 7.697A206.893 206.893 0 0 1 192.8 58.003v-10.87C192.8 21.144 213.944 0 239.934 0h32.133C298.056 0 319.2 21.144 319.2 47.133v10.871a206.698 206.698 0 0 1 32.097 13.323l7.704-7.704c18.659-18.682 48.548-18.134 66.665.007l22.711 22.71c18.149 18.129 18.671 48.008-.006 66.665l-7.698 7.698a206.714 206.714 0 0 1 13.323 32.097h10.87c25.989 0 47.134 21.144 47.134 47.133v32.134c0 25.989-21.145 47.133-47.134 47.133h-10.87a206.755 206.755 0 0 1-13.323 32.097l7.704 7.704c18.666 18.646 18.151 48.528-.006 66.665l-22.713 22.712c-18.159 18.184-48.041 18.638-66.664-.006l-7.697-7.697a206.893 206.893 0 0 1-32.097 13.323v10.871c0 25.987-21.144 47.131-47.134 47.131zM165.717 409.17a176.812 176.812 0 0 0 45.831 19.025 14.999 14.999 0 0 1 11.252 14.524v22.148c0 9.447 7.687 17.133 17.134 17.133h32.133c9.447 0 17.134-7.686 17.134-17.133v-22.148a14.999 14.999 0 0 1 11.252-14.524 176.812 176.812 0 0 0 45.831-19.025 15 15 0 0 1 18.243 2.305l15.688 15.689c6.764 6.772 17.626 6.615 24.224.007l22.727-22.726c6.582-6.574 6.802-17.438.006-24.225l-15.695-15.695a15 15 0 0 1-2.305-18.242 176.78 176.78 0 0 0 19.024-45.831 15 15 0 0 1 14.524-11.251h22.147c9.447 0 17.134-7.686 17.134-17.133v-32.134c0-9.447-7.687-17.133-17.134-17.133H442.72a15 15 0 0 1-14.524-11.251 176.815 176.815 0 0 0-19.024-45.831 15 15 0 0 1 2.305-18.242l15.689-15.689c6.782-6.774 6.605-17.634.006-24.225l-22.725-22.725c-6.587-6.596-17.451-6.789-24.225-.006l-15.694 15.695a15 15 0 0 1-18.243 2.305 176.812 176.812 0 0 0-45.831-19.025 14.999 14.999 0 0 1-11.252-14.524v-22.15c0-9.447-7.687-17.133-17.134-17.133h-32.133c-9.447 0-17.134 7.686-17.134 17.133v22.148a14.999 14.999 0 0 1-11.252 14.524 176.812 176.812 0 0 0-45.831 19.025 15.002 15.002 0 0 1-18.243-2.305l-15.688-15.689c-6.764-6.772-17.627-6.615-24.224-.007l-22.727 22.726c-6.582 6.574-6.802 17.437-.006 24.225l15.695 15.695a15 15 0 0 1 2.305 18.242 176.78 176.78 0 0 0-19.024 45.831 15 15 0 0 1-14.524 11.251H47.134C37.687 222.8 30 230.486 30 239.933v32.134c0 9.447 7.687 17.133 17.134 17.133h22.147a15 15 0 0 1 14.524 11.251 176.815 176.815 0 0 0 19.024 45.831 15 15 0 0 1-2.305 18.242l-15.689 15.689c-6.782 6.774-6.605 17.634-.006 24.225l22.725 22.725c6.587 6.596 17.451 6.789 24.225.006l15.694-15.695c3.568-3.567 10.991-6.594 18.244-2.304z"/><path d="M256 367.4c-61.427 0-111.4-49.974-111.4-111.4S194.573 144.6 256 144.6 367.4 194.574 367.4 256 317.427 367.4 256 367.4zm0-192.8c-44.885 0-81.4 36.516-81.4 81.4s36.516 81.4 81.4 81.4 81.4-36.516 81.4-81.4-36.515-81.4-81.4-81.4z"/></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', esc_html__( 'Configurations', 'jitsi-meet-wp' ), esc_html__( 'Width, height, recording etc...', 'jitsi-meet-wp' ) ),
 				// phpcs:ignore
-				'audio'         => sprintf( '<svg size="24" viewBox="0 0 493.3 493.3"><path d="M384.1 372.9c-8.3 0-15 6.7-15 15v66c0 7.3-7.9 11.8-14.2 8.1 -1.6-1-125.1-74.8-180.9-108.2 0-9.5 0-203.4 0-214.2 55.9-33.4 179.3-107.2 180.9-108.2 6.2-3.7 14.2 0.7 14.2 8.1v73.3c0 8.3 6.7 15 15 15 8.3 0 15-6.7 15-15v-73.3c0-30.6-33.3-49.5-59.6-33.8l-184.7 110.4H52.9c-24.4 0-44.3 19.9-44.3 44.3v172.6c0 24.4 19.9 44.3 44.3 44.3h102l184.7 110.4c26.3 15.7 59.6-3.2 59.6-33.8v-66C399.1 379.6 392.4 372.9 384.1 372.9zM144 347.3h-91.1c-7.9 0-14.3-6.4-14.3-14.3v-172.6c0-7.9 6.4-14.3 14.3-14.3h91.1V347.3z"/><path d="M469.7 231.7h-17.5c-1.8-8.1-5-15.7-9.3-22.5 0 0 0 0 0 0l12.4-12.4c5.9-5.9 5.9-15.4 0-21.2 -5.9-5.9-15.4-5.9-21.2 0l-12.4 12.4c0 0 0 0 0 0 -6.8-4.3-14.3-7.5-22.4-9.3 0 0 0 0 0 0v-17.5c0-8.3-6.7-15-15-15s-15 6.7-15 15v17.5c-8.1 1.8-15.7 5-22.5 9.3l-12.4-12.4c-5.9-5.9-15.4-5.9-21.2 0 -5.9 5.9-5.9 15.4 0 21.2l12.4 12.4c-4.3 6.8-7.5 14.4-9.3 22.5h-17.5c-8.3 0-15 6.7-15 15s6.7 15 15 15h17.5c1.8 8.1 5 15.7 9.3 22.5l-12.4 12.4c-5.9 5.9-5.9 15.4 0 21.2 5.9 5.9 15.4 5.9 21.2 0l12.4-12.4c6.8 4.3 14.3 7.6 22.5 9.3v17.5c0 8.3 6.7 15 15 15s15-6.7 15-15v-17.5c0 0 0 0 0 0 8.1-1.8 15.7-5 22.5-9.3 0 0 0 0 0 0l12.4 12.4c5.9 5.9 15.4 5.9 21.2 0 5.9-5.9 5.9-15.4 0-21.2l-12.4-12.4c0 0 0 0 0 0 4.3-6.8 7.6-14.4 9.3-22.5h17.5c8.3 0 15-6.7 15-15S477.9 231.7 469.7 231.7zM423.8 246.7c0 21.8-17.8 39.5-39.6 39.6 0 0 0 0 0 0 0 0 0 0 0 0 -21.8 0-39.6-17.8-39.6-39.6s17.7-39.6 39.6-39.6c0 0 0 0 0 0 0 0 0 0 0 0 21.8 0 39.6 17.8 39.6 39.6 0 0 0 0 0 0.1S423.8 246.7 423.8 246.7z"/><circle cx="383.7" cy="246.7" r="18.6"/></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', __( 'Audio Settings', 'jitsi-meet-wp' ), __( 'Initial audio configurations...', 'jitsi-meet-wp' ) ),
+				'audio'         => sprintf( '<svg size="24" viewBox="0 0 493.3 493.3"><path d="M384.1 372.9c-8.3 0-15 6.7-15 15v66c0 7.3-7.9 11.8-14.2 8.1 -1.6-1-125.1-74.8-180.9-108.2 0-9.5 0-203.4 0-214.2 55.9-33.4 179.3-107.2 180.9-108.2 6.2-3.7 14.2 0.7 14.2 8.1v73.3c0 8.3 6.7 15 15 15 8.3 0 15-6.7 15-15v-73.3c0-30.6-33.3-49.5-59.6-33.8l-184.7 110.4H52.9c-24.4 0-44.3 19.9-44.3 44.3v172.6c0 24.4 19.9 44.3 44.3 44.3h102l184.7 110.4c26.3 15.7 59.6-3.2 59.6-33.8v-66C399.1 379.6 392.4 372.9 384.1 372.9zM144 347.3h-91.1c-7.9 0-14.3-6.4-14.3-14.3v-172.6c0-7.9 6.4-14.3 14.3-14.3h91.1V347.3z"/><path d="M469.7 231.7h-17.5c-1.8-8.1-5-15.7-9.3-22.5 0 0 0 0 0 0l12.4-12.4c5.9-5.9 5.9-15.4 0-21.2 -5.9-5.9-15.4-5.9-21.2 0l-12.4 12.4c0 0 0 0 0 0 -6.8-4.3-14.3-7.5-22.4-9.3 0 0 0 0 0 0v-17.5c0-8.3-6.7-15-15-15s-15 6.7-15 15v17.5c-8.1 1.8-15.7 5-22.5 9.3l-12.4-12.4c-5.9-5.9-15.4-5.9-21.2 0 -5.9 5.9-5.9 15.4 0 21.2l12.4 12.4c-4.3 6.8-7.5 14.4-9.3 22.5h-17.5c-8.3 0-15 6.7-15 15s6.7 15 15 15h17.5c1.8 8.1 5 15.7 9.3 22.5l-12.4 12.4c-5.9 5.9-5.9 15.4 0 21.2 5.9 5.9 15.4 5.9 21.2 0l12.4-12.4c6.8 4.3 14.3 7.6 22.5 9.3v17.5c0 8.3 6.7 15 15 15s15-6.7 15-15v-17.5c0 0 0 0 0 0 8.1-1.8 15.7-5 22.5-9.3 0 0 0 0 0 0l12.4 12.4c5.9 5.9 15.4 5.9 21.2 0 5.9-5.9 5.9-15.4 0-21.2l-12.4-12.4c0 0 0 0 0 0 4.3-6.8 7.6-14.4 9.3-22.5h17.5c8.3 0 15-6.7 15-15S477.9 231.7 469.7 231.7zM423.8 246.7c0 21.8-17.8 39.5-39.6 39.6 0 0 0 0 0 0 0 0 0 0 0 0 -21.8 0-39.6-17.8-39.6-39.6s17.7-39.6 39.6-39.6c0 0 0 0 0 0 0 0 0 0 0 0 21.8 0 39.6 17.8 39.6 39.6 0 0 0 0 0 0.1S423.8 246.7 423.8 246.7z"/><circle cx="383.7" cy="246.7" r="18.6"/></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', esc_html__( 'Audio Settings', 'jitsi-meet-wp' ), esc_html__( 'Initial audio configurations...', 'jitsi-meet-wp' ) ),
 				// phpcs:ignore
-				'video'         => sprintf( '<svg size="24" viewBox="0 0 512 512"><path d="m467 18.3h-422c-24.8 0-45 20.2-45 45v318.9c0 24.8 20.2 45 45 45h196v36.6h-51.8c-8.3 0-15 6.7-15 15s6.7 15 15 15h133.6c8.3 0 15-6.7 15-15s-6.7-15-15-15h-51.8v-36.6h196c24.8 0 45-20.2 45-45v-318.9c0-24.8-20.2-45-45-45zm0 378.9h-422c-8.3 0-15-6.7-15-15v-58.6h452v58.6c0 8.3-6.7 15-15 15zm-422-348.9h422c8.3 0 15 6.7 15 15v230.3h-452v-230.3c0-8.3 6.7-15 15-15z"/><path d="m161.1 205.2c1.5 4.6 3.4 9.1 5.6 13.4-3.3 7.5-1.9 16.7 4.3 22.8l17.4 17.4c6.2 6.2 15.3 7.6 22.8 4.3 4.3 2.2 8.8 4 13.4 5.6 3 7.7 10.4 13.1 19.2 13.1h24.6c8.7 0 16.2-5.4 19.2-13.1 4.6-1.5 9.1-3.4 13.4-5.6 7.5 3.3 16.7 1.9 22.8-4.3l17.4-17.4c6.2-6.2 7.6-15.3 4.3-22.8 2.2-4.3 4-8.8 5.6-13.4 7.7-3 13.1-10.4 13.1-19.2v-24.6c0-8.7-5.4-16.2-13.1-19.2-1.5-4.6-3.4-9.1-5.6-13.4 3.3-7.5 1.9-16.7-4.3-22.8l-17.4-17.4c-6.2-6.2-15.3-7.6-22.8-4.3-4.3-2.2-8.8-4-13.4-5.6-3-7.7-10.4-13.1-19.2-13.1h-24.6c-8.7 0-16.2 5.4-19.2 13.1-4.6 1.5-9.1 3.4-13.4 5.6-7.5-3.3-16.7-1.9-22.8 4.3l-17.4 17.4c-6.2 6.2-7.6 15.3-4.3 22.8-2.2 4.3-4 8.8-5.6 13.4-7.7 3-13.1 10.4-13.1 19.2v24.6c0 8.7 5.4 16.2 13.1 19.2zm16.9-36.6c5-2.6 8.9-7.2 10.4-12.9 1.6-5.9 3.9-11.6 7-16.9 3-5.1 3.5-11.1 1.8-16.5l7.3-7.3c5.4 1.7 11.4 1.2 16.5-1.8 5.3-3.1 11-5.4 16.9-7 5.7-1.5 10.3-5.4 12.9-10.4h10.3c2.6 5 7.2 8.9 12.9 10.4 5.9 1.6 11.6 3.9 16.9 7 5.1 3 11.1 3.5 16.5 1.8l7.3 7.3c-1.7 5.4-1.2 11.4 1.8 16.5 3.1 5.3 5.4 11 7 16.9 1.5 5.7 5.4 10.3 10.4 12.9v10.3c-5 2.6-8.9 7.2-10.4 12.9-1.6 5.9-3.9 11.6-7 16.9-3 5.1-3.5 11.1-1.8 16.5l-7.3 7.3c-5.4-1.7-11.4-1.2-16.5 1.8-5.3 3.1-11 5.4-16.9 7-5.7 1.5-10.3 5.4-12.9 10.4h-10.3c-2.6-5-7.2-8.9-12.9-10.4-5.9-1.6-11.6-3.9-16.9-7-5.1-3-11.1-3.5-16.5-1.8l-7.3-7.3c1.7-5.4 1.2-11.4-1.8-16.5-3.1-5.3-5.4-11-7-16.9-1.5-5.7-5.4-10.3-10.4-12.9z"/><path d="m256 224.6c28 0 50.8-22.8 50.8-50.8s-22.8-50.8-50.8-50.8-50.8 22.8-50.8 50.8 22.8 50.8 50.8 50.8zm0-71.6c11.5 0 20.8 9.3 20.8 20.8s-9.3 20.8-20.8 20.8-20.8-9.3-20.8-20.8 9.3-20.8 20.8-20.8z"/><path d="m278.4 352.6h-44.8c-8.3 0-15 6.7-15 15s6.7 15 15 15h44.8c8.3 0 15-6.7 15-15s-6.7-15-15-15z"/></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', __( 'Video Settings', 'jitsi-meet-wp' ), __( 'Initial video configurations...', 'jitsi-meet-wp' ) )
+				'video'         => sprintf( '<svg size="24" viewBox="0 0 512 512"><path d="m467 18.3h-422c-24.8 0-45 20.2-45 45v318.9c0 24.8 20.2 45 45 45h196v36.6h-51.8c-8.3 0-15 6.7-15 15s6.7 15 15 15h133.6c8.3 0 15-6.7 15-15s-6.7-15-15-15h-51.8v-36.6h196c24.8 0 45-20.2 45-45v-318.9c0-24.8-20.2-45-45-45zm0 378.9h-422c-8.3 0-15-6.7-15-15v-58.6h452v58.6c0 8.3-6.7 15-15 15zm-422-348.9h422c8.3 0 15 6.7 15 15v230.3h-452v-230.3c0-8.3 6.7-15 15-15z"/><path d="m161.1 205.2c1.5 4.6 3.4 9.1 5.6 13.4-3.3 7.5-1.9 16.7 4.3 22.8l17.4 17.4c6.2 6.2 15.3 7.6 22.8 4.3 4.3 2.2 8.8 4 13.4 5.6 3 7.7 10.4 13.1 19.2 13.1h24.6c8.7 0 16.2-5.4 19.2-13.1 4.6-1.5 9.1-3.4 13.4-5.6 7.5 3.3 16.7 1.9 22.8-4.3l17.4-17.4c6.2-6.2 7.6-15.3 4.3-22.8 2.2-4.3 4-8.8 5.6-13.4 7.7-3 13.1-10.4 13.1-19.2v-24.6c0-8.7-5.4-16.2-13.1-19.2-1.5-4.6-3.4-9.1-5.6-13.4 3.3-7.5 1.9-16.7-4.3-22.8l-17.4-17.4c-6.2-6.2-15.3-7.6-22.8-4.3-4.3-2.2-8.8-4-13.4-5.6-3-7.7-10.4-13.1-19.2-13.1h-24.6c-8.7 0-16.2 5.4-19.2 13.1-4.6 1.5-9.1 3.4-13.4 5.6-7.5-3.3-16.7-1.9-22.8 4.3l-17.4 17.4c-6.2 6.2-7.6 15.3-4.3 22.8-2.2 4.3-4 8.8-5.6 13.4-7.7 3-13.1 10.4-13.1 19.2v24.6c0 8.7 5.4 16.2 13.1 19.2zm16.9-36.6c5-2.6 8.9-7.2 10.4-12.9 1.6-5.9 3.9-11.6 7-16.9 3-5.1 3.5-11.1 1.8-16.5l7.3-7.3c5.4 1.7 11.4 1.2 16.5-1.8 5.3-3.1 11-5.4 16.9-7 5.7-1.5 10.3-5.4 12.9-10.4h10.3c2.6 5 7.2 8.9 12.9 10.4 5.9 1.6 11.6 3.9 16.9 7 5.1 3 11.1 3.5 16.5 1.8l7.3 7.3c-1.7 5.4-1.2 11.4 1.8 16.5 3.1 5.3 5.4 11 7 16.9 1.5 5.7 5.4 10.3 10.4 12.9v10.3c-5 2.6-8.9 7.2-10.4 12.9-1.6 5.9-3.9 11.6-7 16.9-3 5.1-3.5 11.1-1.8 16.5l-7.3 7.3c-5.4-1.7-11.4-1.2-16.5 1.8-5.3 3.1-11 5.4-16.9 7-5.7 1.5-10.3 5.4-12.9 10.4h-10.3c-2.6-5-7.2-8.9-12.9-10.4-5.9-1.6-11.6-3.9-16.9-7-5.1-3-11.1-3.5-16.5-1.8l-7.3-7.3c1.7-5.4 1.2-11.4-1.8-16.5-3.1-5.3-5.4-11-7-16.9-1.5-5.7-5.4-10.3-10.4-12.9z"/><path d="m256 224.6c28 0 50.8-22.8 50.8-50.8s-22.8-50.8-50.8-50.8-50.8 22.8-50.8 50.8 22.8 50.8 50.8 50.8zm0-71.6c11.5 0 20.8 9.3 20.8 20.8s-9.3 20.8-20.8 20.8-20.8-9.3-20.8-20.8 9.3-20.8 20.8-20.8z"/><path d="m278.4 352.6h-44.8c-8.3 0-15 6.7-15 15s6.7 15 15 15h44.8c8.3 0 15-6.7 15-15s-6.7-15-15-15z"/></svg><label><span class="jitsi-tab-title">%1$s</span><span class="jitsi-tab-desc">%2$s</span></label>', esc_html__( 'Video Settings', 'jitsi-meet-wp' ), esc_html__( 'Initial video configurations...', 'jitsi-meet-wp' ) )
 			]
 			?>
 			<div class="jitsi-setting-tab-links">
@@ -488,15 +463,6 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 		 * @return  void
 		 */
 		public function jitsi_pro_manu_page_apis_output() {
-			$jitsi_pro_activate           = get_option( 'jitsi_pro_activate', 0 );
-			$jitsi_ultimate_activate      = get_option( 'jitsi_ultimate_activate', 0 );
-			$jitsi_pro_license_valid      = get_option( 'jitsi_pro_license_is_valid', 0 );
-			$jitsi_ultimate_license_valid = get_option( 'jitsi_ultimate_license_is_valid', 0 );
-
-			if ( ( '0' === $jitsi_pro_license_valid && '1' === $jitsi_pro_activate ) || ( '0' === $jitsi_ultimate_license_valid && '1' === $jitsi_ultimate_activate ) ) {
-				require_once JITSI_MEET_WP_FILE_PATH . 'inc/admin/licence-cta.php';
-			}
-
 			?>
 			<div class="wrapv jitsi-admin-wrap jitsi-wrap">
 				<?php settings_errors(); ?>
@@ -505,7 +471,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 					<?php // phpcs:ignore ?>
 						<path fill-rule="evenodd" clip-rule="evenodd" d="M34.4757 22.0614V17.2941L43.0323 23.4061C43.5361 23.7659 44.1987 23.814 44.7491 23.5307C45.2996 23.2474 45.6455 22.6803 45.6455 22.0612V5.53492C45.6455 4.91587 45.2996 4.34873 44.7491 4.06545C44.1987 3.78219 43.5361 3.8303 43.0323 4.19012L34.4757 10.3021V5.53504C34.4757 2.61741 31.8784 0.577148 29.0998 0.577148H8.62239C5.84387 0.577148 3.24658 2.61741 3.24658 5.53504V22.0614C3.24658 24.979 5.84387 27.0193 8.62239 27.0193H29.0998C31.8784 27.0193 34.4757 24.979 34.4757 22.0614ZM20.3316 18.1759C17.8232 16.8906 15.7668 14.8431 14.4904 12.3347L16.4404 10.3847C16.6886 10.1365 16.7596 9.79081 16.6621 9.48059C16.3341 8.48784 16.1568 7.42421 16.1568 6.31627C16.1568 5.82876 15.758 5.4299 15.2704 5.4299H12.1681C11.6807 5.4299 11.2818 5.82876 11.2818 6.31627C11.2818 14.6393 18.027 21.3845 26.35 21.3845C26.8375 21.3845 27.2364 20.9856 27.2364 20.4981V17.4047C27.2364 16.9172 26.8375 16.5183 26.35 16.5183C25.2509 16.5183 24.1784 16.341 23.1857 16.0131C22.8755 15.9068 22.5209 15.9865 22.2816 16.2258L20.3316 18.1759ZM25.8625 5.42103L26.4918 6.04149L20.8989 11.6345H24.5773V12.5209H19.2591V7.20264H20.1455V11.0051L25.8625 5.42103Z" fill="#407BFF"/>
 					</svg>
-					<span><?php __( 'Webinar and Video Conference with Jitsi Meet', 'jitsi-meet-wp' ); ?></span>
+					<span><?php echo esc_html__( 'Webinar and Video Conference with Jitsi Meet', 'jitsi-meet-wp' ); ?></span>
 				</h3>
 				<div class="option-form-field-wrap">
 					<?php $this->jitsi_pro_menu_page_tab_link(); ?>
@@ -573,52 +539,6 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 								</div>
 							</form>
 							<?php $this->jitsi_pro_preview_gen(); ?>
-						</div>
-					</div>
-				</div>
-			</div>
-			<?php
-		}
-
-		/**
-		 * Jitsi manu page Add-ons
-		 *
-		 * @return  void
-		 */
-		public function jitsi_manu_page_add_ons() {
-			?>
-			<style>
-				#wpcontent{
-					background: #dddddd8a;
-				}
-			</style>
-			<div class=" jitsi-wrap-add-ons">
-				<div class="jitsi-add-ons-wrapper">
-					<div class="top">
-						<h3><?php esc_html_e( 'Add-ons', 'jitsi-pro' ); ?></h3>
-						<p><?php esc_html_e( 'Add your favourite add-ons and supercharge your workflow', 'jitsi-pro' ); ?></p>
-
-					</div>
-					<div class="bottom">
-						<div class="bottom-top">
-							<div class="icon">
-								<?php //phpcs:ignore ?>
-								<img src="<?php echo JITSI_MEET_WP_URL . '/assets/img/vendor-icon.svg'; ?>" alt="" width="100px" height="66px" >
-							</div>
-							<a href="https://wppool.dev/webinar-and-video-conference-with-jitsi-meet/#addon" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" height="25" viewBox="0 -960 960 960" width="25" fill="#5e6d7ae3"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h279v60H180v600h600v-279h60v279q0 24-18 42t-42 18H180Zm202-219-42-43 398-398H519v-60h321v321h-60v-218L382-339Z"/></svg></a>
-						</div>
-						<div class="bottom-footer">
-							<h3><?php esc_html_e( 'Multivendor Addon for Jitsi Meet', 'jitsi-pro' ); ?></h3>
-							<p><?php esc_html_e( 'Power up your multi-vendor experience & create meetings right from your vendor dashboard. Elevate your store with monetizable video meetings.', 'jitsi-pro' ); ?></p>
-
-						</div>
-					</div>
-					<div class="switcher-card">
-						<div class="switcher-wrapper">
-							<span class="status"><?php esc_html_e( 'Not installed', 'jitsi-pro' ); ?></span>
-							<div class="btn-wrapper">
-								<button class="install"><?php esc_html_e( 'Install', 'jitsi-pro' ); ?></button>
-							</div>
 						</div>
 					</div>
 				</div>

@@ -1,12 +1,16 @@
 <?php
+
 /**
  * WPPOOL Plugin Class
  * Handles all the WPPOOL Plugin related functionalities, promotions, etc.
  *
  * * Data WILL BE ONLY SENT IF user allows to send data from Admin Notice manually.
  *
- * @package WPPOOL_PLUGIN
+ * @version 2.0.0
+ * @package JITSIMEET
  */
+// Namespace.
+namespace WPPOOL\JITSI_MEET;
 
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit();
@@ -14,13 +18,13 @@ defined( 'ABSPATH' ) || exit();
 /**
  * Plugin Class
  */
-if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
+if ( ! class_exists( '\WPPOOL\JITSI_MEET\Plugin' ) ) {
 	/**
 	 * Handles all the WPPOOL Plugin related functionalities, promotions, etc.
 	 *
-	 * @version 3.0.0
+	 * @version 2.0.0
 	 */
-	class WPPOOL_Plugin {
+	final class Plugin {
 		/**
 		 * Contains instance of Plugin.
 		 *
@@ -48,92 +52,92 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 *
 		 * @var string
 		 */
-		public $sdk_version = '3.2.1';
+		protected $sdk_version = '3.1.0';
 
 		/**
 		 * Contains all public plugins from WPPOOL.
 		 *
 		 * @var array
 		 */
-		public $plugins = [
-			'wp_dark_mode' => [
-				'list_id' => 20,
-				'button_link' => 'https://go.wppool.dev/LaSV',
+		protected $plugins = [
+			'wp_markdown_editor'                           => [
+				'list_id'     => 19,
+				'button_link' => 'https://go.wppool.dev/wme',
 				'button_text' => 'Get Premium',
-				'color' => '#FF631A',
+				'color'       => '#f1c40f',
 			],
-			'sheets_to_wp_table_live_sync' => [
-				'list_id' => 21,
+			'wp_dark_mode'                                 => [
+				'list_id'     => 20,
+				'button_link' => 'https://go.wppool.dev/winy',
+				'button_text' => 'Get Premium',
+				'color'       => '#FF631A',
+			],
+			'sheets_to_wp_table_live_sync'                 => [
+				'list_id'     => 21,
 				'button_link' => 'https://go.wppool.dev/Rimc',
 				'button_text' => 'Get Premium',
-				'color' => '#1AD26E',
+				'color'       => '#1AD26E',
 			],
-			'easy_video_reviews' => [
-				'list_id' => 22,
+			'easy_video_reviews'                           => [
+				'list_id'     => 22,
 				'button_text' => 'Get Premium',
-				'color' => '#0288FD',
+				'color'       => '#0288FD',
 			],
-			'webinar_and_video_conference_with_jitsi_meet' => [
-				'list_id' => 23,
+			'jitsi_meet'                                   => [
+				'list_id'     => 23,
 				'button_link' => 'https://go.wppool.dev/8iQC',
 				'button_text' => 'Get Premium',
-				'color' => '#1D5AE4',
+				'color'       => '#1D5AE4',
 			],
-			'zero_bs_accounting' => [
-				'list_id' => 24,
+			'zero_bs_accounting'                           => [
+				'list_id'     => 24,
 				'button_link' => 'https://go.wppool.dev/zbs',
 				'button_text' => 'Get Premium',
 			],
 			'stock_sync_with_google_sheet_for_woocommerce' => [
-				'list_id' => 46,
+				'list_id'     => 46,
 				'button_link' => 'https://go.wppool.dev/dr8d',
 				'button_text' => 'Get Premium',
-				'color' => '#8F5CCB',
+				'color'       => '#8F5CCB',
 			],
-			'stock_notifier_for_woocommerce' => [
-				'list_id' => 47,
+			'stock_notifier_for_woocommerce'               => [
+				'list_id'     => 47,
 				'button_link' => 'https://go.wppool.dev/hiE1',
 				'button_text' => 'Get Premium',
-				'color' => '#3FC250',
+				'color'       => '#3FC250',
 			],
-			'chat_widgets_for_multivendor_marketplaces' => [
-				'list_id' => 26,
+			'chat_widgets_for_multivendor_marketplaces'    => [
+				'list_id'     => 26,
 				'button_link' => 'https://go.wppool.dev/EiRM',
 				'button_text' => 'Get Premium',
-				'color' => '#CC22FF',
+				'color'       => '#CC22FF',
 			],
-			'omg_chat_widget' => [
-				'list_id' => 26,
+			'omg_chat_widget'                              => [
+				'list_id'     => 26,
 				'button_link' => 'https://go.wppool.dev/EiRM',
 				'button_text' => 'Get Premium',
-				'color' => '#CC22FF',
+				'color'       => '#CC22FF',
 			],
-			'social_contact_form' => [
-				'list_id' => 49,
+			'social_contact_form'                          => [
+				'list_id'     => 49,
 				'button_link' => 'https://go.wppool.dev/2rc7',
 				'button_text' => 'Get Premium',
-				'color' => '#DC4FF3',
+				'color'       => '#DC4FF3',
 			],
-			'elementor_speed_optimizer' => [
-				'list_id' => 54,
+			'elementor_speed_optimizer'                    => [
+				'list_id'     => 54,
 				'button_link' => 'https://go.wppool.dev/cyVx',
 				'button_text' => 'Get Premium',
-				'color' => '#C91170',
+				'color'       => '#C91170',
 			],
-			'easy_email_integration' => [
-				'list_id' => 55,
+			'easy_email_integration'                       => [
+				'list_id'     => 55,
 				'button_text' => 'Get Premium',
 			],
-			'easy_cloudflare_trunstile' => [
-				'list_id' => 56,
+			'easy_cloudflare_trunstile'                    => [
+				'list_id'     => 56,
 				'button_link' => 'https://go.wppool.dev/easycloudflare',
 				'button_text' => 'Get Premium',
-			],
-			'order_sync_with_google_sheet_for_woocommerce' => [
-				'list_id' => 65,
-				'button_link' => 'https://go.wppool.dev/8aCD',
-				'button_text' => 'Get Premium',
-				'color' => '#6621ba',
 			],
 		];
 
@@ -142,10 +146,10 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 *
 		 * @var array
 		 */
-		public $tags = [
-			'free' => 11,
-			'paid' => 12,
-			'pro' => 13,
+		protected $tags = [
+			'free'      => 11,
+			'paid'      => 12,
+			'pro'       => 13,
 			'cancelled' => 23,
 		];
 
@@ -154,14 +158,14 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 *
 		 * @var string
 		 */
-		public $crm_endpoint = 'https://fluent.wppool.dev/wp-json/contact/sync';
+		protected $crm_endpoint = 'https://fluent.wppool.dev/wp-json/contact/sync';
 
 		/**
 		 * Contains CRM access token. This is used to authenticate the request.
 		 *
 		 * @var string
 		 */
-		public $crm_access_token = '66E6D9A59A5A948B';
+		protected $crm_access_token = '66E6D9A59A5A948B';
 
 		/**
 		 * Contains plugin id.
@@ -169,14 +173,14 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @var string
 		 * @example wp_dark_mode
 		 */
-		public $plugin_id = 'wp_dark_mode';
+		protected $plugin_id = 'wp_dark_mode';
 
 		/**
 		 * Temporarily stores user data. Like email, name, etc. Later it will be sent to CRM.
 		 *
 		 * @var array
 		 */
-		public $user_data = [];
+		protected $user_data = [];
 
 		/**
 		 * Returns the plugin list. This is used to get the plugin name, list id, etc.
@@ -195,7 +199,9 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		public function get_current_plugin() {
 			$plugins = $this->get_plugins();
 
-			return isset( $plugins[ $this->plugin_id ] ) ? $plugins[ $this->plugin_id ] : null;
+			return isset( $plugins[ $this->plugin_id ] )
+				? $plugins[ $this->plugin_id ]
+				: null;
 		}
 
 		/**
@@ -212,7 +218,10 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @return array
 		 */
 		public function get_tags() {
-			return apply_filters( 'wppool_tags', array_merge( $this->tags, $this->custom_tags ) );
+			return apply_filters(
+				'wppool_tags',
+				array_merge( $this->tags, $this->custom_tags )
+			);
 		}
 		/**
 		 * Temporarily stores custom lists.
@@ -268,15 +277,24 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 *
 		 * @return void
 		 */
-		public static function init_plugin_sdk() {
+		public static function init_hooks() {
 			$instance = new self();
 
 			add_action( 'admin_enqueue_scripts', [ $instance, 'enqueue_scripts' ] );
 			add_action( 'admin_footer', [ $instance, 'load_popup_template' ] );
 
 			// Elementor support for popup.
-			add_action( 'elementor/editor/after_enqueue_scripts', [ $instance, 'enqueue_scripts' ] );
-			add_action( 'elementor/editor/header', [ $instance, 'load_popup_template' ] );
+			add_action( 'elementor/editor/after_enqueue_scripts', [
+				$instance,
+				'enqueue_scripts',
+			] );
+			add_action( 'elementor/editor/header', [
+				$instance,
+				'load_popup_template',
+			] );
+
+			// Overwrite the local check for Appsero.
+			add_filter( 'appsero_is_local', '__return_false' );
 		}
 
 		/**
@@ -284,8 +302,11 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 *
 		 * @return string
 		 */
-		public function get_image_url() {
-			return apply_filters( 'wppool_popup_image', ( file_exists( __DIR__ . '/background-image.png' ) ? plugin_dir_url( __FILE__ ) . '/background-image.png' : '' ), $this->plugin_id );
+		public function get_default_background_image_url() {
+			$image_url = file_exists( __DIR__ . '/background-image.png' )
+				? plugin_dir_url( __FILE__ ) . '/background-image.png'
+				: 'https://raw.githubusercontent.com/imjafran/sample-images/master/wp-dark-mode.png';
+			return $image_url;
 		}
 
 		/**
@@ -295,69 +316,59 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 */
 		public function load_popup_template() {
 			?>
-			<div class="_wppool-popup" id="_wppool-popup" style="display: none;" data-plugin="wp_dark_mode" tabindex="1">
-				<div class="_wppool-popup-overlay"></div>
-				<div class="_wppool-popup-modal">
-					<!-- close  -->
-					<div class="_wppool-popup-modal-close"> &times; </div>
-					<!-- content section  -->
-					<div class="_wppool-popup-modal-footer">
-						<!-- countdown  -->
-						<div class="_wppool-popup-countdown" style="display: none">
-							<span class="_wppool-popup-countdown-text">
-								<?php __( 'Deal Ends In', 'formychat' ); ?>
-							</span>
-							<div class="_wppool-popup-countdown-time">
-								<div>
-									<span data-counter="days">
-										<?php __( '00', 'formychat' ); ?>
-									</span>
-									<span>
-										<?php __( 'Days', 'formychat' ); ?>
-									</span>
-								</div>
-								<span>:</span>
-								<div>
-									<span data-counter="hours">
-										<?php __( '00', 'formychat' ); ?>
-									</span>
-									<span>
-										<?php __( 'Hours', 'formychat' ); ?>
-									</span>
-								</div>
-								<span>:</span>
-								<div>
-									<span data-counter="minutes">
-										<?php __( '00', 'formychat' ); ?>
-									</span>
-									<span>
-										<?php __( 'Minutes', 'formychat' ); ?>
-									</span>
-								</div>
-								<span>:</span>
-								<div>
-									<span data-counter="seconds">
-										<?php __( '00', 'formychat' ); ?>
-									</span>
-									<span>
-										<?php __( 'Seconds', 'formychat' ); ?>
-									</span>
-								</div>
-							</div>
-						</div>
-						<!-- button  -->
-						<a class="_wppool-popup-button" href="">
+									<div class="jitsi_meet_wppool-popup" id="jitsi_meet_wppool-popup" style="display: none;" data-plugin="wp_dark_mode" tabindex="1">
+										<div class="jitsi_meet_wppool-popup-overlay"></div>
+										<div class="jitsi_meet_wppool-popup-modal">
+
+											<!-- close  -->
+											<div class="jitsi_meet_wppool-popup-modal-close">
+												&times;
+											</div>
+
+											<!-- content section  -->
+											<div class="jitsi_meet_wppool-popup-modal-footer">
+
+												<!-- countdown  -->
+												<div class="jitsi_meet_wppool-popup-countdown" style="display: none">
+													<span class="jitsi_meet_wppool-popup-countdown-text">
+													<?php echo esc_html__( 'Deal Ends In', 'social-contact-form' ); ?>
+													</span>
+													<div class="jitsi_meet_wppool-popup-countdown-time">
+														<div>
+															<span data-counter="days">00</span>
+															<span><?php echo esc_html__( 'Days', 'social-contact-form' ); ?></span>
+														</div>
+														<span>:</span>
+														<div>
+															<span data-counter="hours">00</span>
+															<span><?php echo esc_html__( 'Hours', 'social-contact-form' ); ?></span>
+														</div>
+														<span>:</span>
+														<div>
+															<span data-counter="minutes">00</span>
+															<span><?php echo esc_html__( 'Minutes', 'social-contact-form' ); ?></span>
+														</div>
+														<span>:</span>
+														<div>
+															<span data-counter="seconds">00</span>
+															<span><?php echo esc_html__( 'Seconds', 'social-contact-form' ); ?></span>
+														</div>
+													</div>
+												</div>
+
+												<!-- button  -->
+												<a class="jitsi_meet_wppool-popup-button" href="">
+												<?php
+												echo esc_html__(
+													'Upgrade to Pro',
+													'social-contact-form'
+												);
+												?>
+												</a>
+											</div>
+										</div>
+									</div>
 							<?php
-							__(
-								'Upgrade to Pro',
-								'formychat'
-							);
-							?>
-						</a>
-					</div>
-				</div>
-			</div>
-			<?php
 		}
 
 		/**
@@ -368,11 +379,11 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		public function get_inline_scripts() {
 			return '(function() {
 
-				if (typeof(WPPOOL) !== "undefined") {
+				if (typeof(WPPOOL_JITSI) !== "undefined") {
 					return;
 				}
 
-				const $container = jQuery("#_wppool-popup");
+				const $container = jQuery("#jitsi_meet_wppool-popup");
 		
 				// class Popup 
 				class Popup {
@@ -434,7 +445,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 					 */
 					registerEvents() {
 						// close container on click overlay 
-						jQuery(document).on("click", `[data-plugin="${this.name}"] ._wppool-popup-overlay`, (event) => {
+						jQuery(document).on("click", `[data-plugin="${this.name}"] .jitsi_meet_wppool-popup-overlay`, (event) => {
 							event.preventDefault();
 							event.stopPropagation();
 		
@@ -443,7 +454,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 						});
 		
 						// close container on click close button
-						jQuery(document).on("click", `[data-plugin="${this.name}"] ._wppool-popup-modal-close`, (event) => {
+						jQuery(document).on("click", `[data-plugin="${this.name}"] .jitsi_meet_wppool-popup-modal-close`, (event) => {
 							event.preventDefault();
 							event.stopPropagation();
 		
@@ -452,7 +463,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 						});
 		
 						// on click on button 
-						jQuery(document).on("click", `[data-plugin="${this.name}"] ._wppool-popup-button`, (event) => {
+						jQuery(document).on("click", `[data-plugin="${this.name}"] .jitsi_meet_wppool-popup-button`, (event) => {
 		
 							event.preventDefault();
 							event.stopPropagation();
@@ -475,7 +486,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 						});
 		
 						// on click on modal 
-						jQuery(document).on("click", `[data-plugin="${this.name}"] ._wppool-popup-modal`, (event) => {
+						jQuery(document).on("click", `[data-plugin="${this.name}"] .jitsi_meet_wppool-popup-modal`, (event) => {
 							event.stopPropagation();
 		
 							this.trigger("click", [this.data]);
@@ -496,10 +507,10 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 					 * @return {void}
 					 */
 					destroyEvents() {
-						jQuery(document).off("click", `[data-plugin="${this.name}"] ._wppool-popup-overlay`);
-						jQuery(document).off("click", `[data-plugin="${this.name}"] ._wppool-popup-modal-close`);
-						jQuery(document).off("click", `[data-plugin="${this.name}"] ._wppool-popup-button`);
-						jQuery(document).off("click", `[data-plugin="${this.name}"] ._wppool-popup-modal`);
+						jQuery(document).off("click", `[data-plugin="${this.name}"] .jitsi_meet_wppool-popup-overlay`);
+						jQuery(document).off("click", `[data-plugin="${this.name}"] .jitsi_meet_wppool-popup-modal-close`);
+						jQuery(document).off("click", `[data-plugin="${this.name}"] .jitsi_meet_wppool-popup-button`);
+						jQuery(document).off("click", `[data-plugin="${this.name}"] .jitsi_meet_wppool-popup-modal`);
 						jQuery(document).off("keyup");
 					}
 		
@@ -528,10 +539,6 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 						plugin_data.button_text = plugin_data.button_text || null;
 						// button_link
 						plugin_data.button_link = plugin_data.button_link || null;
-						// counter from
-						plugin_data.from = plugin_data.from || null;
-						// counter to
-						plugin_data.to = plugin_data.to || null;
 		
 						return plugin_data;
 					}
@@ -543,14 +550,15 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 					 */
 					show() {
 						if (!this.data) return;
+		
 						this.setPopupData(this.data);
+
 						this.registerEvents();
 
-						// Init counter 
-						if(this.data.to) {
-							$container.find("._wppool-popup-countdown").show(0);
-							this.initCounter(this.data.to);
-						}
+						// Counter is disabled for now
+		
+						// const sevenDays = 604800;
+						// this.initCounter(this.data.counter_time || "2024-01-01");
 		
 						// Show container
 						$container.fadeIn(100);
@@ -591,24 +599,26 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 						// Change background image if found.
 						if ( "background_image" in data && data.background_image && data.background_image.length && this.isOnline) {
 							// Change background image.
-							$container.find("._wppool-popup-modal").css({
+							$container.find(".jitsi_meet_wppool-popup-modal").css({
 								"background-image": `url(${data.background_image || ""})`
 							});
 		
 							// Check if the image url is valid image url online.
-							const fallback_image_url = "' . esc_url( $this->get_image_url() ) . '";
+							const fallback_image_url = "' .
+				esc_url( $this->get_default_background_image_url() ) .
+				'";
 		
 							if (data.background_image && data.background_image.length > 0) {
 								// check if the image url is valid image url online                     
 								fetch(data.background_image).then(response => {
 									if (!response.ok) {
-										$container.find("._wppool-popup-modal").css({
+										$container.find(".jitsi_meet_wppool-popup-modal").css({
 											"background-image": `url(${fallback_image_url})`
 										});
 									}
 								}).catch(error => {
 									// set default image 
-									$container.find("._wppool-popup-modal").css({
+									$container.find(".jitsi_meet_wppool-popup-modal").css({
 										"background-image": `url(${fallback_image_url})`
 									});
 								});
@@ -616,17 +626,17 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 						}
 		
 						// set button text 
-						$container.find("._wppool-popup-button").text(data.button_text || "GET NOW");
+						$container.find(".jitsi_meet_wppool-popup-button").text(data.button_text || "GET NOW");
 		
 						// set button link
-						$container.find("._wppool-popup-button").attr("href", data.button_link || "");
+						$container.find(".jitsi_meet_wppool-popup-button").attr("href", data.button_link || "");
 
 						if ( data.button_link ) {
-							$container.find("._wppool-popup-button").attr("target", "_blank");
+							$container.find(".jitsi_meet_wppool-popup-button").attr("target", "_blank");
 						}
 		
 						// set popup color
-						$container.find("._wppool-popup-modal").css({
+						$container.find(".jitsi_meet_wppool-popup-modal").css({
 							"--wppool-popup-color": data.color || "#FF631A"
 						});
 		
@@ -642,7 +652,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 					 * @param {string} time  
 					 */
 					updateCounter(seconds) {
-						const $counter = $container.find("._wppool-popup-countdown-time");
+						const $counter = $container.find(".jitsi_meet_wppool-popup-countdown-time");
 						const $days = $counter.find("[data-counter=\"days\"]");
 						const $hours = $counter.find("[data-counter=\"hours\"]");
 						const $minutes = $counter.find("[data-counter=\"minutes\"]");
@@ -693,7 +703,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 							this.trigger("countdownStart", [this.data]);
 						} else {
 							this.trigger("countdownFinish", [this.data]);
-							$container.find("._wppool-popup-countdown").hide(0);
+							$container.find(".jitsi_meet_wppool-popup-countdown").hide(0);
 						}
 		
 						// update counter every 1 second 
@@ -704,7 +714,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 							if (!result) {
 								clearInterval(counter);
 								this.trigger("counter_end", [this.data]);
-								$container.find("._wppool-popup-countdown").hide(0);
+								$container.find(".jitsi_meet_wppool-popup-countdown").hide(0);
 							}
 		
 						}, 1000);
@@ -720,7 +730,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				}
 		
 				// Big Object Theory for WPPOOL
-				var WPPOOL = {
+				var WPPOOL_JITSI = {
 		
 					/**
 					 * Plugin 
@@ -758,8 +768,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				}
 		
 				// make WPPOOL global 
-		
-				window.WPPOOL = WPPOOL;
+				window.WPPOOL_JITSI = WPPOOL_JITSI;
 		
 			})(jQuery)';
 		}
@@ -775,12 +784,12 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				--wppool-popup-color: #FF631A;
 			}
 		
-			._wppool-popup * {
+			.jitsi_meet_wppool-popup * {
 				all: initial;
-				font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Oxygen, Ubuntu, Cantarell, \'Open Sans\', \'Helvetica Neue\', sans-serif;
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
 			}
 		
-			._wppool-popup {
+			.jitsi_meet_wppool-popup {
 				position: fixed;
 				width: 100%;
 				height: 100%;
@@ -796,7 +805,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 			}
 		
 		
-			._wppool-popup-overlay {
+			.jitsi_meet_wppool-popup-overlay {
 				position: absolute;
 				top: 0;
 				left: 0;
@@ -805,13 +814,15 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				background: rgba(0, 0, 0, 0.2);
 			}
 		
-			._wppool-popup-modal {
+			.jitsi_meet_wppool-popup-modal {
 				width: 600px;
 				max-width: 600px !important;
 				height: 600px;
 				max-height: 600px !important;
 				color: white;
-				background: #222 url(' . esc_url( $this->get_image_url() ) . ') no-repeat center center;
+				background: #222 url(' .
+				esc_url( $this->get_default_background_image_url() ) .
+				') no-repeat center center;
 				background-position: center;
 				background-size: cover;
 				background-repeat: no-repeat;
@@ -825,7 +836,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				box-shadow: 0 0 10px 0 rgb(0 0 0 / 50%);
 			}
 
-			._wppool-popup-modal-close {
+			.jitsi_meet_wppool-popup-modal-close {
 				position: absolute;
 				top: 5px;
 				right: 10px;
@@ -843,11 +854,11 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				opacity: .5;
 			}
 
-			._wppool-popup-modal-close:hover {
+			.jitsi_meet_wppool-popup-modal-close:hover {
 				opacity: 1;
 			}
 
-			._wppool-popup-modal-footer {
+			.jitsi_meet_wppool-popup-modal-footer {
 				width: 100%;
 				height: 225px;
 				max-height: 225px !important;
@@ -858,7 +869,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				padding: 15px 0;
 			}
 
-			._wppool-popup-countdown {
+			.jitsi_meet_wppool-popup-countdown {
 				display: flex;
 				flex-direction: column;
 				align-items: center;
@@ -866,59 +877,59 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				gap: 10px;
 			}
 
-			._wppool-popup-countdown-text {
+			.jitsi_meet_wppool-popup-countdown-text {
 				font-size: 14px;
 				font-weight: 600;
 				color: white;
 				position: relative;
-				line-height: 1.4;
+				line-height: 1.2;
 			}
 
-			._wppool-popup-countdown-time {
+			.jitsi_meet_wppool-popup-countdown-time {
 				display: flex;
 				align-items: center;
 				justify-content: space-evenly;
-				gap: 15px;
+				gap: 10px;
 			}
 
-			._wppool-popup-countdown-time>div {
+			.jitsi_meet_wppool-popup-countdown-time>div {
 				display: flex;
 				flex-direction: column;
 				align-items: center;
 				justify-content: space-evenly;
-				gap: 8px;
+				gap: 5px;
 			}
 
-			._wppool-popup-countdown-time>div>span {
+			.jitsi_meet_wppool-popup-countdown-time>div>span {
 				font-size: 20px;
 				font-weight: 600;
 				color: white;
 			}
 
-			._wppool-popup-countdown-time>div>span:nth-child(1) {
+			.jitsi_meet_wppool-popup-countdown-time>div>span:nth-child(1) {
 				border: 2px solid rgba(255, 255, 255, 0.6);
-				height: 60px;
-				width: 56px;
-				font-size: 26px;
+				height: 40px;
+				width: 45px;
+				font-size: 22px;
 				display: flex;
 				align-items: center;
 				justify-content: center;
 				border-radius: 5px;
 			}
 
-			._wppool-popup-countdown-time>div>span:nth-child(2) {
+			.jitsi_meet_wppool-popup-countdown-time>div>span:nth-child(2) {
 				font-size: 12px;
 				font-weight: 500;
 				color: rgb(255, 255, 255 / .8);
 			}
 
-			._wppool-popup-countdown-time>span {
+			.jitsi_meet_wppool-popup-countdown-time>span {
 				font-size: 50px;
 				color: white;
 				margin-top: -25px;
 			}
 
-			._wppool-popup-button {
+			.jitsi_meet_wppool-popup-button {
 				height: 50px;
 				background: var(--wppool-popup-color);
 				color: #222;
@@ -930,16 +941,16 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				justify-content: center;
 				border: 0;
 				border-radius: 5px;
-				cursor: pointer !important;
+				cursor: pointer;
 				transition: .3s;
 				color: white;
 				padding: 0 30px;
-				margin: 35px 0;
+				margin: 20px 0;
 				transition: .2s;
 				position: relative;
 			}
 
-			._wppool-popup-button:after {
+			.jitsi_meet_wppool-popup-button:after {
 				content: "";
 				position: absolute;
 				top: 0;
@@ -950,21 +961,21 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				transition: .3s;
 			}
 
-			._wppool-popup-button:hover {
+			.jitsi_meet_wppool-popup-button:hover {
 				color: white;
 			}
 
-			._wppool-popup-button:hover:after {
+			.jitsi_meet_wppool-popup-button:hover:after {
 				width: 100%;
 			}
 
+			/* responsive  */
 			@media (max-width: 576px) {
-				._wppool-popup-countdown {
+				.jitsi_meet_wppool-popup-countdown {
 					transform: scale(.99);
 				}
 			}';
-
-			return apply_filters( 'wppool_inline_styles', $css );
+			return esc_html( $css );
 		}
 
 		/**
@@ -973,23 +984,35 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @return void
 		 */
 		public function enqueue_scripts() {
-			wp_register_script( 'wppool-plugins', '', [], time(), true );
+			wp_register_script( 'wppool-plugins-jitsi', '', [], time(), true );
 
 			// Localize script.
-			wp_localize_script( 'wppool-plugins', 'WPPOOL_Plugins', [
+			wp_localize_script( 'wppool-plugins-jitsi', 'WPPOOL_Plugins', [
 				'plugins' => $this->get_plugins(),
-				'debug' => defined( 'WP_DEBUG' ) && WP_DEBUG,
+				'debug'   => defined( 'WP_DEBUG' ) && WP_DEBUG,
 			] );
 
-			wp_enqueue_script( 'wppool-plugins' );
+			wp_enqueue_script( 'wppool-plugins-jitsi' );
 
 			// Enqueue inline scripts.
-			wp_add_inline_script( 'wppool-plugins', $this->get_inline_scripts() );
+			wp_add_inline_script( 'wppool-plugins-jitsi', $this->get_inline_scripts() );
 
 			// Enqueue inline styles.
-			wp_register_style( 'wppool-plugins', '', [], time() );
-			wp_enqueue_style( 'wppool-plugins' );
-			wp_add_inline_style( 'wppool-plugins', $this->get_inline_styles() );
+			wp_register_style( 'wppool-plugins-jitsi', '', [], time() );
+			wp_enqueue_style( 'wppool-plugins-jitsi' );
+			wp_add_inline_style( 'wppool-plugins-jitsi', $this->get_inline_styles() );
+		}
+
+		/**
+		 * Init Plugin
+		 *
+		 * @param string $plugin_id The plugin id.
+		 * @return self
+		 */
+		public static function init( $plugin_id = 'wp_dark_mode' ) {
+			$instance = new self( $plugin_id );
+			$instance->listen_appsero();
+			return $instance;
 		}
 
 		/**
@@ -1026,9 +1049,9 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 */
 		public function plugin_tracker_optin_callback( $data = [] ) {
 			$this->user_data = [
-				'email' => $data['admin_email'],
+				'email'      => $data['admin_email'],
 				'first_name' => $data['first_name'],
-				'last_name' => $data['last_name'],
+				'last_name'  => $data['last_name'],
 			];
 
 			// Subscribe to CRM.
@@ -1141,19 +1164,16 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				throw new \Exception( 'Email is not valid' );
 			}
 
-			$data = isset( $data ) && $data ? $data : $this->user_data;
-
-			$payload = [
+			$data     = isset( $data ) && $data ? $data : $this->user_data;
+			$response = wp_remote_post( $this->crm_endpoint, [
 				'headers' => [
 					'Authorization' => 'Bearer ' . $this->crm_access_token,
 				],
-				'body' => $data,
-			];
-
-			$response = wp_remote_post( $this->crm_endpoint, $payload );
+				'body'    => $data,
+			] );
 
 			if ( is_wp_error( $response ) ) {
-				throw new \Exception( esc_html( $response->get_error_message() ) );
+				throw new \Exception( $response->get_error_message() );
 			}
 
 			$response = json_decode( wp_remote_retrieve_body( $response ), true );
@@ -1170,7 +1190,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 */
 		public function subscribe( $tag = 'free' ) {
 			$data = array_merge( $this->user_data, [
-				'tags' => [ $this->get_tag_id( $tag ) ],
+				'tags'  => $this->get_tag_id( $tag ),
 				'lists' => $this->get_list_id(),
 			] );
 
@@ -1216,94 +1236,20 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 
 			return $this->sent_to_fluent_server( $data );
 		}
-
-		/**
-		 * Returns the current plugin image
-		 *
-		 * @return string
-		 */
-		public function get_plugin_image() {
-			return plugin_dir_url( __FILE__ ) . 'background-image.png';
-		}
-
-		/**
-		 * Init Plugin
-		 *
-		 * @param string $plugin_id The plugin id.
-		 * @param string $image_url The image url.
-		 * @return self
-		 */
-		public static function init( $plugin_id = 'wp_dark_mode', $image_url = null ) {
-			$instance = new self( $plugin_id );
-
-			// Add plugin image.
-			add_filter( 'wppool_plugins', function ( $plugins ) use ( $instance, $image_url ) {
-				$plugins[ $instance->plugin_id ]['background_image'] = isset( $image_url ) ? $image_url : $instance->get_plugin_image();
-
-				return $plugins;
-			} );
-
-			// Trigger appsero.
-			$instance->appsero();
-
-			return $instance;
-		}
-
-		/**
-		 * Set image until
-		 *
-		 * @param string $image_url The image url.
-		 * @param string $to End date. Default is 2 weeks from now.
-		 * @param string $from Start from. Default is now.
-		 * @return mixed
-		 */
-		public function set_campaign( $image_url = null, $to = null, $from = null ) {
-			// Bailout if image url is not valid.
-			if ( ! $image_url ) {
-				return $this;
-			}
-
-			// Set from now if it's not set.
-			$from_time = $from ? strtotime( $from . ' 00:00:01' ) : strtotime( 'now' );
-
-			// Set to 2 weeks from now if it's not set.
-			$to_time = $to ? strtotime( $to . ' 23:59:59' ) : strtotime( '+2 weeks' );
-
-			$current_time = strtotime( 'now' );
-
-			// If current time is not between from and to date, return.
-			if ( $current_time < $from_time || $current_time > $to_time ) {
-				return $this;
-			}
-
-			// Modify the plugin data.
-			add_filter( 'wppool_plugins', function ( $plugins ) use ( $image_url, $to, $from ) {
-
-				$plugins[ $this->plugin_id ]['background_image'] = $image_url;
-				$plugins[ $this->plugin_id ]['from'] = $from;
-				$plugins[ $this->plugin_id ]['to'] = $to;
-
-				return $plugins;
-			} );
-		}
 	}
-
-
-	// Bypass Appsero Local.
-	add_filter( 'appsero_is_local', '__return_false' );
 
 	// Instantiate the class after plugins loaded.
-	add_action( 'plugins_loaded', [ '\WPPOOL_Plugin', 'init_plugin_sdk' ] );
+	add_action( 'plugins_loaded', [ '\WPPOOL\JITSI_MEET\Plugin', 'init_hooks' ] );
 
-	/**
-	 * If WPPOOL_Plugin function does not exists.
-	 *
-	 * @param string $plugin_id The plugin id.
-	 * @param string $image_url The image url.
-	 * @return mixed
-	 */
-	function wppool_plugin_init( $plugin_id = 'wp_dark_mode', $image_url = null ) {
-		return WPPOOL_Plugin::init( $plugin_id, $image_url );
+	if ( ! function_exists( 'wppool_plugin' ) ) {
+		/**
+		 * Returns the main instance of WPPOOL\Plugin.
+		 *
+		 * @param string $plugin_id The plugin id.
+		 * @return \WPPOOL\Plugin
+		 */
+		function wppool_plugin( $plugin_id = 'wp_dark_mode' ) {
+			return new \WPPOOL\JITSI_MEET\Plugin( $plugin_id );
+		}
 	}
 }
-

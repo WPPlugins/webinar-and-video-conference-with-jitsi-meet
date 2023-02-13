@@ -1,4 +1,4 @@
-<?php //phpcs:ignore
+<?php
 /**
  * Elementor widgets for jisit meet
  *
@@ -7,11 +7,11 @@
 
 namespace Jitsi\Widgets;
 
-use Elementor\Widget_Base; // phpcs:ignore
-use Elementor\Controls_Manager; // phpcs:ignore
-use Elementor\Scheme_Color; // phpcs:ignore
-use Elementor\Scheme_Typography; // phpcs:ignore
-use Elementor\Group_Control_Typography; // phpcs:ignore
+use Elementor\Widget_Base;
+use Elementor\Controls_Manager;
+use Elementor\Scheme_Color;
+use Elementor\Scheme_Typography;
+use Elementor\Group_Control_Typography;
 
 
 // Exit if accessed directly.
@@ -36,8 +36,12 @@ class Jitsi_Elementor extends Widget_Base {
 	 *
 	 * @return  void
 	 */
-	public function __construct( $data = array(), $args = null ) {
+	public function __construct( $data = [], $args = null ) {
 		parent::__construct( $data, $args );
+		wp_register_script( 'jitsi-api', 'https://meet.jit.si/external_api.js', '', JITSI_MEET_WP_VERSION, false );
+		$jisit_js_ver = gmdate( 'ymd-Gis', filemtime( JITSI_MEET_WP_FILE_PATH . '/blocks/dist/jitsi.js' ) );
+
+		wp_register_script( 'jitsi-script', plugins_url( '/blocks/dist/jitsi.js', __FILE__ ), [ 'jquery' ], $jisit_js_ver, true );
 	}
 
 	/**
@@ -46,7 +50,7 @@ class Jitsi_Elementor extends Widget_Base {
 	 * @return  string
 	 */
 	public function get_script_depends() {
-		return array( 'jitsi-api', 'jitsi-script' );
+		return [ 'jitsi-api', 'jitsi-script' ];
 	}
 
 	/**
@@ -64,7 +68,7 @@ class Jitsi_Elementor extends Widget_Base {
 	 * @return  string
 	 */
 	public function get_title() {
-		return __( 'Jitsi Meet', 'jitsi-meet-wp' );
+		return esc_html__( 'Jitsi Meet', 'jitsi-meet-wp' );
 	}
 
 	/**
@@ -82,7 +86,7 @@ class Jitsi_Elementor extends Widget_Base {
 	 * @return  string
 	 */
 	public function get_keywords() {
-		return array( 'jitsi', 'meeting', 'conference' );
+		return [ 'jitsi', 'meeting', 'conference' ];
 	}
 
 	/**
@@ -91,7 +95,7 @@ class Jitsi_Elementor extends Widget_Base {
 	 * @return  string
 	 */
 	public function get_categories() {
-		return array( 'basic' );
+		return [ 'basic' ];
 	}
 
 	/**
@@ -104,94 +108,94 @@ class Jitsi_Elementor extends Widget_Base {
 		// -------------------  Default Section  -----------------------//
 		$this->start_controls_section(
 			'Configuration',
-			array(
-				'label' => __( 'Configuration', 'jitsi-meet-wp' ),
-			)
+			[
+				'label' => esc_html__( 'Configuration', 'jitsi-meet-wp' ),
+			]
 		);
 
 		$this->add_control(
 			'name',
-			array(
-				'label'       => __( 'Name', 'jitsi-meet-wp' ),
+			[
+				'label'       => esc_html__( 'Name', 'jitsi-meet-wp' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => 'SampleJitsiMeetRoom',
-				'placeholder' => __( 'Meeting name here', 'jitsi-meet-wp' ),
-			)
+				'placeholder' => esc_html__( 'Meeting name here', 'jitsi-meet-wp' ),
+			],
 		);
 
 		$this->add_control(
 			'width',
-			array(
-				'label'     => __( 'Width', 'jitsi-meet-wp' ),
+			[
+				'label'     => esc_html__( 'Width', 'jitsi-meet-wp' ),
 				'type'      => Controls_Manager::NUMBER,
 				'min'       => 100,
 				'max'       => 2000,
 				'step'      => 5,
 				'default'   => 1080,
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .jitsi-wrapper' => 'width: {{VALUE}}px;',
-				),
-			)
+				],
+			],
 		);
 
 		$this->add_control(
 			'height',
-			array(
-				'label'   => __( 'Height', 'jitsi-meet-wp' ),
+			[
+				'label'   => esc_html__( 'Height', 'jitsi-meet-wp' ),
 				'type'    => Controls_Manager::NUMBER,
 				'min'     => 100,
 				'max'     => 2000,
 				'step'    => 5,
 				'default' => 720,
-			)
+			]
 		);
 
 		$this->add_control(
 			'audio_muted',
-			array(
-				'label'        => __( 'Start audio muted', 'jitsi-meet-wp' ),
+			[
+				'label'        => esc_html__( 'Start audio muted', 'jitsi-meet-wp' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => '',
 				'label_off'    => '',
 				'return_value' => true,
 				'default'      => false,
-			)
+			]
 		);
 
 		$this->add_control(
 			'video_muted',
-			array(
-				'label'        => __( 'Start video muted', 'jitsi-meet-wp' ),
+			[
+				'label'        => esc_html__( 'Start video muted', 'jitsi-meet-wp' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => '',
 				'label_off'    => '',
 				'return_value' => true,
 				'default'      => true,
-			)
+			]
 		);
 
 		$this->add_control(
 			'screen_sharing',
-			array(
-				'label'        => __( 'Screen Sharing', 'jitsi-meet-wp' ),
+			[
+				'label'        => esc_html__( 'Start screen sharing', 'jitsi-meet-wp' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => '',
 				'label_off'    => '',
 				'return_value' => true,
 				'default'      => true,
-			)
+			]
 		);
 
 		$this->add_control(
 			'invite',
-			array(
-				'label'        => __( 'Enable Inviting', 'jitsi-meet-wp' ),
+			[
+				'label'        => esc_html__( 'Enable Inviting', 'jitsi-meet-wp' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => '',
 				'label_off'    => '',
 				'return_value' => true,
 				'default'      => true,
-			)
+			]
 		);
 
 		$this->end_controls_section();
@@ -205,6 +209,7 @@ class Jitsi_Elementor extends Widget_Base {
 	protected function render() {
 
 		$settings = $this->get_settings();
+
 		?>
 		<div 
 			class="jitsi-wrapper-elementor" 
@@ -214,7 +219,7 @@ class Jitsi_Elementor extends Widget_Base {
 			data-mute="<?php echo $settings['audio_muted'] ? esc_attr( $settings['audio_muted'] ) : 'false'; ?>"
 			data-videomute="<?php echo $settings['video_muted'] ? esc_attr( $settings['video_muted'] ) : 'false'; ?>"
 			data-screen="<?php echo $settings['screen_sharing'] ? esc_attr( $settings['screen_sharing'] ) : 'false'; ?>"
-			data-invite="<?php echo $settings['invite'] ? esc_attr( $settings['invite'] ) : 'false'; ?>"
+			data-screen="<?php echo $settings['invite'] ? esc_attr( $settings['invite'] ) : 'false'; ?>"
 		></div>
 		<?php
 	}

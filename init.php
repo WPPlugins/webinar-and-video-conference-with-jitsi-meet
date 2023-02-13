@@ -1,4 +1,4 @@
-<?php //phpcs:ignore
+<?php
 /**
  * Exit if accessed directly
  *
@@ -18,7 +18,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 	 *
 	 * @since 1.0.0
 	 */
-	class Jitsi_Meet_WP {
+	final class Jitsi_Meet_WP {
 
 		/**
 		 * Instance
@@ -93,13 +93,15 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 * @access public
 		 */
 		public function __construct() {
-			add_action( 'init', array( $this, 'i18n' ) );
-			add_action( 'admin_notices', array( $this, 'print_notices' ), 15 );
-			add_filter( 'clean_url', array( $this, 'add_async_forscript' ), 11, 1 );
-			add_action( 'admin_enqueue_scripts', array( $this, 'jitsi_meet_wp_editor_scripts' ) );
+			register_activation_hook( __FILE__, [ $this, 'jitsi_meet_wp_activate' ] );
+			add_action( 'init', [ $this, 'i18n' ] );
+			add_action( 'admin_notices', [ $this, 'print_notices' ], 15 );
+			add_filter( 'clean_url', [ $this, 'add_async_forscript' ], 11, 1 );
+			add_action( 'admin_enqueue_scripts', [ $this, 'jitsi_meet_wp_editor_scripts' ] );
+			$this->jitsi_meet_wp_appsero_init_tracker();
 			$this->jitsi_meet_wp_admin_files();
-			add_filter( 'plugin_action_links_' . plugin_basename( JITSI_MEET_WP__FILE__ ), array( $this, 'jitsi_meet_add_action_links' ) );
-			add_shortcode( 'jitsi-meet-wp', array( $this, 'jitsi_shortcode_render' ) );
+			add_filter( 'plugin_action_links_' . plugin_basename( JITSI_MEET_WP__FILE__ ), [ $this, 'jitsi_meet_add_action_links' ] );
+			add_shortcode( 'jitsi-meet-wp', [ $this, 'jitsi_shortcode_render' ] );
 			$this->jitsi_init_elementor();
 		}
 
@@ -128,19 +130,19 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		/**
 		 * Add jitsi meet notice
 		 *
-		 * @param  mixed  $jm_class class.
-		 * @param string $message  display message.
+		 * @param  mixed  $class [$class description].
+		 * @param string $message  [$message description].
 		 *
 		 * @return  void
 		 */
-		public function add_notice( $jm_class, $message ) {
-			$notices = get_option( sanitize_key( 'jitsi_meet_wp_notices' ), array() );
-			if ( is_string( $message ) && is_string( $jm_class )
-				&& ! wp_list_filter( $notices, array( 'message' => $message ) ) ) {
-				$notices[] = array(
+		public function add_notice( $class, $message ) {
+			$notices = get_option( sanitize_key( 'jitsi_meet_wp_notices' ), [] );
+			if ( is_string( $message ) && is_string( $class )
+				&& ! wp_list_filter( $notices, [ 'message' => $message ] ) ) {
+				$notices[] = [
 					'message' => $message,
-					'class'   => $jm_class,
-				);
+					'class'   => $class,
+				];
 
 				update_option( sanitize_key( 'jitsi_meet_wp_notices' ), $notices );
 			}
@@ -152,14 +154,14 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 * @return  void
 		 */
 		public function print_notices() {
-			$notices = get_option( sanitize_key( 'jitsi_meet_wp_notices' ), array() );
+			$notices = get_option( sanitize_key( 'jitsi_meet_wp_notices' ), [] );
 			foreach ( $notices as $notice ) {
 				?>
 				<div class="notice notice-large is-dismissible notice-<?php echo esc_attr( $notice['class'] ); ?>">
 					<?php echo wp_kses_post( $notice['message'] ); ?>
 				</div>
 				<?php
-				update_option( sanitize_key( 'jitsi_meet_wp_notices' ), array() );
+				update_option( sanitize_key( 'jitsi_meet_wp_notices' ), [] );
 			}
 		}
 
@@ -184,12 +186,29 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 * @return  mixed
 		 */
 		public function jitsi_meet_add_action_links( $actions ) {
-			$mylinks = array(
+			$mylinks = [
 				'<a href="' . esc_url( admin_url( 'admin.php?page=jitsi-meet' ) ) . '">' . esc_html( 'Settings' ) . '</a>',
 				'<a class="special-action-link" target="_blank" href="' . esc_url( 'https://go.wppool.dev/Gv5' ) . '">' . esc_html( 'Upgrade to Pro' ) . '</a>',
-			);
+			];
 			$actions = array_merge( $actions, $mylinks );
 			return $actions;
+		}
+
+		/**
+		 * On activation hook
+		 */
+		private static function jitsi_meet_wp_activate() {
+			update_option( 'jitsi_meet_wp_version', JITSI_MEET_WP_VERSION );
+
+			$install_date = get_option( 'jitsi_meet_wp_install_time' );
+
+			if ( empty( $install_date ) ) {
+				update_option( 'jitsi_meet_wp_install_time', time() );
+			}
+
+			set_transient( 'jitsi_meet_wp_review_notice_interval', 'off', 7 * DAY_IN_SECONDS );
+			set_transient( 'jitsi_meet_wp_affiliate_notice_interval', 'off', 10 * DAY_IN_SECONDS );
+
 		}
 
 		/**
@@ -202,24 +221,20 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 * @access public
 		 */
 		public function i18n() {
-			load_plugin_textdomain( 'jitsi-meet-wp', false, plugin_basename( __DIR__ ) . '/languages' );
+			load_plugin_textdomain( 'jitsi-meet-wp', false, plugin_basename( dirname( __FILE__ ) ) . '/languages' );
 		}
 
 		/**
 		 * Editor Scripts
 		 */
 		public function jitsi_meet_wp_editor_scripts() {
-			wp_enqueue_script( 'jitsi-admin-script', plugins_url( '/blocks/dist/jitsi.admin.js', __FILE__ ), array( 'jquery' ), filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/jitsi.admin.js' ), true );
-			wp_enqueue_script( 'jquery.syotimer', plugins_url( '/assets/js/jquery.syotimer.min.js', __FILE__ ), array( 'jquery' ), '3.1.1', true );
+			wp_enqueue_script( 'jitsi-admin-script', plugins_url( '/blocks/dist/jitsi.admin.js', __FILE__ ), [ 'jquery' ], filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/jitsi.admin.js' ), true );
+			wp_enqueue_script( 'jquery.syotimer', plugins_url( '/assets/js/jquery.syotimer.min.js', __FILE__ ), [ 'jquery' ], '3.1.1', true );
 
-			wp_localize_script(
-				'jitsi-admin-script',
-				'jitsiMeet',
-				array(
-					'url'   => esc_url( admin_url( 'admin-ajax.php' ) ),
-					'nonce' => wp_create_nonce( 'jitsi_meet_admin_nonce' ),
-				)
-			);
+			wp_localize_script('jitsi-admin-script', 'jitsiMeet', [
+				'url'   => esc_url( admin_url( 'admin-ajax.php' ) ),
+				'nonce' => wp_create_nonce( 'jitsi_meet_admin_nonce' ),
+			]);
 		}
 
 		/**
@@ -238,25 +253,42 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		}
 
 		/**
+		 * Initialize the plugin tracker
+		 *
+		 * @return void
+		 */
+		public function jitsi_meet_wp_appsero_init_tracker() {
+			if ( ! class_exists( 'Appsero\Client' ) ) {
+				require_once __DIR__ . '/inc/appsero/src/Client.php';
+			}
+
+			$client = new Appsero\Client( '00788961-f5f7-4117-8a26-a99508aa506b', 'Webinar and Video Conference with Jitsi Meet', JITSI_MEET_WP__FILE__ );
+
+			// Active insights.
+			$client->insights()->init();
+
+			// Active automatic updater.
+			$client->updater();
+		}
+
+		/**
 		 * Render meet shortcode
 		 *
-		 * @param array $args [$args description].
+		 * @param array $args  [$args description].
 		 *
-		 * @return array
+		 * @return  array
 		 */
 		public function jitsi_shortcode_render( $args ) {
-			$params = shortcode_atts(
-				array(
-					'name'                => '',
-					'width'               => 1080,
-					'height'              => 720,
-					'startwithaudiomuted' => get_option( 'jitsi_opt_start_local_audio_muted', 0 ) ? true : false,
-					'startwithvideomuted' => get_option( 'jitsi_opt_startWithVideoMuted', 0 ) ? true : false,
-					'startscreensharing'  => get_option( 'jitsi_opt_startScreenSharing', 0 ) ? true : false,
-					'invite'              => get_option( 'jitsi_opt_invite', 1 ) ? true : false,
-				),
-				$args
-			);
+
+			$params = shortcode_atts([
+				'name'                => '',
+				'width'               => 1080,
+				'height'              => 720,
+				'startwithaudiomuted' => get_option( 'jitsi_opt_start_local_audio_muted', 0 ) ? '1' : '0',
+				'startwithvideomuted' => get_option( 'jitsi_opt_startWithVideoMuted', 0 ) ? '1' : '0',
+				'startscreensharing'  => get_option( 'jitsi_opt_startScreenSharing', 0 ) ? '1' : '0',
+				'invite'              => get_option( 'jitsi_opt_invite', 1 ) ? '1' : '0',
+			], $args);
 
 			if ( is_user_logged_in() ) {
 				$current_user          = wp_get_current_user();
@@ -264,38 +296,22 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 				$param_arr['userinfo'] = $user_info;
 			}
 
-			// Sanitize all user-provided data.
-			$name                = sanitize_text_field( $params['name'] );
-			$width               = absint( $params['width'] ); // Ensure it's a positive integer
-			$height              = absint( $params['height'] ); // Ensure it's a positive integer
-			$startwithaudiomuted = sanitize_key( $params['startwithaudiomuted'] );
-			$startwithvideomuted = sanitize_key( $params['startwithvideomuted'] );
-			$startscreensharing  = sanitize_key( $params['startscreensharing'] );
-			$invite              = sanitize_key( $params['invite'] );
+			$name                = $params['name'];
+			$width               = $params['width'];
+			$height              = $params['height'];
+			$startwithaudiomuted = $params['startwithaudiomuted'];
+			$startwithvideomuted = $params['startwithvideomuted'];
+			$startscreensharing  = $params['startscreensharing'];
+			$invite              = $params['invite'];
 
-			if ( 0 === $width ) {
-				$width = 1080;
+			if ( '' === $name ) {
+				$x    = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+				$name = substr( str_shuffle( str_repeat( $x, ceil( 10 / strlen( $x ) ) ) ), 1, 10 );
 			}
-
-			if ( 0 === $height ) {
-				$height = 720;
-			}
-
-			// phpcs:ignore
-			$output = sprintf(
-				'<div class="jitsi-wrapper" data-name="%1$s" data-width="%2$d" data-height="%3$d" style="width:%2$dpx" data-mute="%4$s" data-videomute="%5$s" data-screen="%6$s" data-invite="%7$s"></div>',
-				esc_attr( $name ),
-				esc_attr( $width ),
-				esc_attr( $height ),
-				esc_attr( $startwithaudiomuted ),
-				esc_attr( $startwithvideomuted ),
-				esc_attr( $startscreensharing ),
-				esc_attr( $invite )
-			);
-
+			//phpcs:ignore
+			$output = sprintf( '<div class="jitsi-wrapper" data-name="%1$s" data-width="%2$s" data-height="%3$s" style="width:%2$spx" data-mute="%4$s" data-videomute="%5$s" data-screen="%6$s" data-invite="%7$s"></div>', $name, $width, $height, $startwithaudiomuted, $startwithvideomuted, $startscreensharing, $invite );
 			return $output;
 		}
-
 
 		/**
 		 * Elementor
@@ -305,7 +321,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 			if ( ! did_action( 'elementor/loaded' ) ) {
 				return;
 			}
-			add_action( 'elementor/widgets/widgets_registered', array( $this, 'jitsi_el_widgets_registered' ) );
+			add_action( 'elementor/widgets/widgets_registered', [ $this, 'jitsi_el_widgets_registered' ] );
 		}
 
 		/**
@@ -335,6 +351,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		private function jitsi_el_register_widgets() {
 			\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new \Jitsi\Widgets\Jitsi_Elementor() );
 		}
+
 	}
 }
 

@@ -1,4 +1,4 @@
-<?php //phpcs:ignore
+<?php
 /**
  *  Exit if accessed directly
  *
@@ -11,7 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Make sure the same class is not loaded twice.
 if ( ! class_exists( 'Jitsi_Meet_WP_Gutenberg' ) ) {
-
 	/**
 	 * Main Jiti Meet WP Class
 	 *
@@ -19,7 +18,8 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Gutenberg' ) ) {
 	 *
 	 * @since 1.0.0
 	 */
-	class Jitsi_Meet_WP_Gutenberg {
+	final class Jitsi_Meet_WP_Gutenberg {
+
 		/**
 		 * Instance
 		 *
@@ -93,9 +93,9 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Gutenberg' ) ) {
 		 * @access public
 		 */
 		public function __construct() {
-			add_action( 'enqueue_block_editor_assets', array( $this, 'jitsi_meet_wp_gutenberg_blocks' ) );
-			add_action( 'admin_enqueue_scripts', array( $this, 'jitsi_meet_wp_gutenberg_editor_assets' ) );
-			add_action( 'wp_enqueue_scripts', array( $this, 'jitsi_meet_wp_gutenberg_front_assets' ) );
+			add_action( 'enqueue_block_editor_assets', [ $this, 'jitsi_meet_wp_gutenberg_blocks' ] );
+			add_action( 'admin_enqueue_scripts', [ $this, 'jitsi_meet_wp_gutenberg_editor_assets' ] );
+			add_action( 'wp_enqueue_scripts', [ $this, 'jitsi_meet_wp_gutenberg_front_assets' ] );
 		}
 
 		/**
@@ -106,20 +106,15 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Gutenberg' ) ) {
 		 * @access public
 		 */
 		public function jitsi_meet_wp_gutenberg_blocks() {
-			wp_register_script( 'jitsi-meet-wp-block', plugins_url( '/blocks/dist/blocks.build.js', __FILE__ ), array( 'wp-blocks', 'wp-element', 'wp-editor', 'wp-i18n' ), filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/blocks.build.js' ), false );
-			wp_localize_script(
-				'jitsi-meet-wp-block',
-				'jitsi',
-				array(
-					'meeting_width'       => get_option( 'jitsi_opt_width', 1080 ),
-					'meeting_height'      => get_option( 'jitsi_opt_height', 720 ),
-					'startwithaudiomuted' => get_option( 'jitsi_opt_start_local_audio_muted', 0 ) ? 1 : 0,
-					'startwithvideomuted' => get_option( 'jitsi_opt_startWithVideoMuted', 0 ) ? 1 : 0,
-					'startscreensharing'  => get_option( 'jitsi_opt_startScreenSharing', 0 ) ? 1 : 0,
-					'invite'              => get_option( 'jitsi_opt_invite', 1 ) ? 1 : 0,
-					'domain'              => $this->get_random_domain(),
-				)
-			);
+			wp_register_script( 'jitsi-meet-wp-block', plugins_url( '/blocks/dist/blocks.build.js', __FILE__ ), [ 'wp-blocks', 'wp-element', 'wp-editor', 'wp-i18n' ], filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/blocks.build.js' ), false );
+			wp_localize_script('jitsi-meet-wp-block', 'jitsi', [
+				'meeting_width'       => get_option( 'jitsi_opt_width', 1080 ),
+				'meeting_height'      => get_option( 'jitsi_opt_height', 720 ),
+				'startwithaudiomuted' => get_option( 'jitsi_opt_start_local_audio_muted', 0 ) ? 1 : 0,
+				'startwithvideomuted' => get_option( 'jitsi_opt_startWithVideoMuted', 0 ) ? 1 : 0,
+				'startscreensharing'  => get_option( 'jitsi_opt_startScreenSharing', 0 ) ? 1 : 0,
+				'invite'              => get_option( 'jitsi_opt_invite', 1 ) ? 1 : 0,
+			]);
 			wp_enqueue_script( 'jitsi-meet-wp-block' );
 		}
 
@@ -131,7 +126,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Gutenberg' ) ) {
 		 * @access public
 		 */
 		public function jitsi_meet_wp_gutenberg_editor_assets() {
-			wp_enqueue_style( 'jitsi-meet-wp-editor-css', plugins_url( '/blocks/dist/blocks.editor.build.css', __FILE__ ), array(), filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/blocks.editor.build.css' ) );
+			wp_enqueue_style( 'jitsi-meet-wp-editor-css', plugins_url( '/blocks/dist/blocks.editor.build.css', __FILE__ ), [], filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/blocks.editor.build.css' ) );
 		}
 
 		/**
@@ -147,31 +142,9 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Gutenberg' ) ) {
 			wp_enqueue_style( 'jitsi-meet-wp', plugins_url( '/blocks/dist/blocks.style.build.css', __FILE__ ), false, $jisit_css_ver );
 
 			if ( is_singular() ) {
-				wp_enqueue_script( 'jitsi-8x8-api', 'https://8x8.vc/external_api.js', null, '2.1.2', false );
-				wp_enqueue_script( 'jitsi-script', plugins_url( '/blocks/dist/jitsi.js', __FILE__ ), array( 'jquery', 'wp-blocks' ), filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/jitsi.js' ), '2.1.2' );
+				wp_enqueue_script( 'jitsi-api', 'https://meet.jit.si/external_api.js', null, '2.1.2', false );
+				wp_enqueue_script( 'jitsi-script', plugins_url( '/blocks/dist/jitsi.js', __FILE__ ), [ 'jquery', 'wp-blocks' ], filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/jitsi.js' ), '2.1.2' );
 			}
-		}
-
-		/**
-		 * Get_random_domain.
-		 *
-		 * This function returns a randomly selected domain from a predefined list of video conferencing domains.
-		 *
-		 * @return string The randomly selected domain.
-		 */
-		public function get_random_domain() {
-			$domains = array(
-				'jitsi.member.fsf.org',
-				'meet.evolix.org',
-				'webconf.viviers-fibre.net',
-				'video.devloprog.org',
-			);
-
-			// Shuffle the array..
-			shuffle( $domains );
-
-			// Return a random domain.
-			return $domains[ array_rand( $domains ) ];
 		}
 	}
 }

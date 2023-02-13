@@ -12,12 +12,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ?>
 <p>
-<?php echo wp_kses_post( wp_sprintf( 'Hey! Enjoying <b>Jitsi Meet WP </b> plugin? Join our <a href="https://go.wppool.dev/8dIc" target="_blank" class="affiliate-notice-link">influencer program  </a> to make money from your social media content. You can also check our <a href="https://go.wppool.dev/edUn" target="_blank" class="affiliate-notice-link">affiliate program  </a> to get a 25%% commission on every sale!', '' ) ); ?>
+<?php
+esc_html_e('Hi there, you have been using Jitsi Meet WP for while now. Do you know that Jitsi Meet WP has an affiliate program?
+    join now get 25% commission from each sale.', 'jitsi-meet-wp');
+?>
 </p>
 
 <div class="notice-actions">
-	<a class="hide_notice button button-primary" data-value="hide_notice" href="https://go.wppool.dev/8dIc" target="_blank">
-		<?php esc_html_e( 'Tell me more ', 'jitsi-meet-wp' ); ?> 
+	<a class="hide_notice button button-primary" data-value="hide_notice" href="https://wppool.dev/affiliates/" target="_blank">
+		<?php esc_html_e( 'Tell me more', 'jitsi-meet-wp' ); ?> 
 		<i class="dashicons dashicons-arrow-right-alt"></i></a>
 
 	<span class="dashicons dashicons-dismiss"></span>

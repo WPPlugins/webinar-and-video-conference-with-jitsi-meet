@@ -255,11 +255,19 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		/**
 		 * Initialize the plugin tracker
 		 *
-		 * @return void
+		 * @return mixed
 		 */
 		public function jitsi_meet_wp_appsero_init_tracker() {
 			if ( ! class_exists( 'Appsero\Client' ) ) {
-				require_once __DIR__ . '/inc/appsero/src/Client.php';
+
+				if ( file_exists( __DIR__ . '/appsero/src/Client.php' ) ) {
+					require_once __DIR__ . '/appsero/src/Client.php';
+
+				} elseif ( file_exists(__DIR__ . '/inc/appsero/src/Client.php') ) {
+					require_once __DIR__ . '/inc/appsero/src/Client.php';
+				} else {
+					return false;
+				}
 			}
 
 			$client = new Appsero\Client( '00788961-f5f7-4117-8a26-a99508aa506b', 'Webinar and Video Conference with Jitsi Meet', JITSI_MEET_WP__FILE__ );

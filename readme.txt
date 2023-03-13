@@ -1,10 +1,10 @@
 === Webinar and Video Conference with Jitsi Meet ===
-Contributors: wppool, azizultex, foysalremon
+Contributors: wppool, azizultex, shahreyar46, foysalremon
 Tags: jitsi meet, video conference, meeting, video meeting, video conferencing, webinar, video chat, conference, live chat
 Requires at least: 5.0
 Tested up to: 6.1
 Requires PHP: 5.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -43,6 +43,8 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 * **Unlimited meetings** - You can host as many live webinars and video conferences as you want using the Jitsi Meet plugin from your WordPress website.
 
+* **LMS integration** -  WordPress LMS plugins are an excellent way to create and sell your courses online. If you are using LearDash, you can utilize the Jitsi Meet Gutenberg block to easily add a meeting to your courses. 
+
 👁️[View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
 
 ==🔥PRO Features==
@@ -65,7 +67,7 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 * **BuddyPress Integration** - BuddyPress group members can now join meeting rooms anytime they want. Activate Jitsi Meet Ultimate to find a new meeting room within the BuddyPress groups. A super easy solution to organize BuddyPress video conferences.
 
-* **LMS integration** - Live interaction is significant for online lessons to ensure student satisfaction. Activate Jitsi Meet Ultimate and add a video meeting facility for your learners. This feature is available for both LearnPress and Tutor LMS.
+* **Integration with LearnPress and Tutor LMS** - The learning management system (LMS) integration of Jitsi Meet Ultimate takes your virtual classroom to the next level as you can add a video meeting facility for your learners. Both LearnPress and Tutor LMS users can take this feature to power up their eLearning solutions and add new ways to enhance the online course marketplace.
 
 * **Integration with booking plugin** - Automate bookings online 24/7, turn those into virtual appointments, and send video links for seamless business communications.
 
@@ -166,6 +168,15 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 2.0.2 - 13 MAR 2023 =
+- Fix: Resolved bug when compatible with "Elementor Header & Footer Builder" plugin
+- Fix: Fixed critical error on front-end when pro license is activated
+- Fix: Join Meeting interface is showing admin username and profile photo for all meeting attendee when JaaS 8x8 API is used
+- Fix: All meeting attendee joined as modarator
+- Fix: When admin settiings is empty then loaded from cache
+- Fix: If enabled 'Recurring Meeting" does not show meeting interface in the frontend
+- Improvement: Updated WPPOOL SDK
 
 = 2.0.1 - 15 FEB 2023 =
 - Fix: Minor bug fixes and enhancement

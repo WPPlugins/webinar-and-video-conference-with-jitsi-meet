@@ -56,7 +56,7 @@ jQuery(document).ready(function(){
     //show pro offer popup
     jQuery('.jitsi-setting-tabs-wrapper .disabled').on('click', function (e) {
         e.preventDefault();
-        WPPOOL_JITSI.Popup("jitsi_meet").show();
+        WPPOOL.Popup("jitsi_meet").show();
     })
 
     function venillaSnackbar(msg) {

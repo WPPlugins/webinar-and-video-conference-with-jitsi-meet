@@ -38,10 +38,6 @@ class Jitsi_Elementor extends Widget_Base {
 	 */
 	public function __construct( $data = [], $args = null ) {
 		parent::__construct( $data, $args );
-		wp_register_script( 'jitsi-api', 'https://meet.jit.si/external_api.js', '', JITSI_MEET_WP_VERSION, false );
-		$jisit_js_ver = gmdate( 'ymd-Gis', filemtime( JITSI_MEET_WP_FILE_PATH . '/blocks/dist/jitsi.js' ) );
-
-		wp_register_script( 'jitsi-script', plugins_url( '/blocks/dist/jitsi.js', __FILE__ ), [ 'jquery' ], $jisit_js_ver, true );
 	}
 
 	/**

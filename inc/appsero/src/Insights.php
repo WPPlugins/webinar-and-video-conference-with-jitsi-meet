@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore
 /**
  * Appsero Insights
  *
@@ -211,7 +211,7 @@ if ( ! class_exists( '\Appsero\Insights' ) ) {
 			$tracking_data = $this->get_tracking_data();
 
 			$response = $this->client->send_request( $tracking_data, 'track' );
-
+			
 			update_option( $this->client->slug . '_tracking_last_send', time() );
 		}
 
@@ -1049,9 +1049,8 @@ if ( ! class_exists( '\Appsero\Insights' ) ) {
 		 * @return void
 		 */
 		// phpcs:ignore
-		public function theme_deactivated( $new_name = null, $new_theme = null, $old_theme ) {
-			// Make sure this is appsero theme.
-			if ( $old_theme->get_template() === $this->client->slug ) {
+		public function theme_deactivated( $new_name = null, $new_theme = null, $old_theme = null ) {
+			if ( ! is_null($old_theme) && $old_theme->get_template() === $this->client->slug ) {
 				$this->client->send_request( $this->get_tracking_data(), 'deactivate' );
 			}
 		}

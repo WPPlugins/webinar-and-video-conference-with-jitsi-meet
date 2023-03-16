@@ -98,7 +98,6 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 			add_action( 'admin_notices', [ $this, 'print_notices' ], 15 );
 			add_filter( 'clean_url', [ $this, 'add_async_forscript' ], 11, 1 );
 			add_action( 'admin_enqueue_scripts', [ $this, 'jitsi_meet_wp_editor_scripts' ] );
-			$this->jitsi_meet_wp_appsero_init_tracker();
 			$this->jitsi_meet_wp_admin_files();
 			add_filter( 'plugin_action_links_' . plugin_basename( JITSI_MEET_WP__FILE__ ), [ $this, 'jitsi_meet_add_action_links' ] );
 			add_shortcode( 'jitsi-meet-wp', [ $this, 'jitsi_shortcode_render' ] );
@@ -252,32 +251,6 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 			}
 		}
 
-		/**
-		 * Initialize the plugin tracker
-		 *
-		 * @return mixed
-		 */
-		public function jitsi_meet_wp_appsero_init_tracker() {
-			if ( ! class_exists( 'Appsero\Client' ) ) {
-
-				if ( file_exists( __DIR__ . '/appsero/src/Client.php' ) ) {
-					require_once __DIR__ . '/appsero/src/Client.php';
-
-				} elseif ( file_exists(__DIR__ . '/inc/appsero/src/Client.php') ) {
-					require_once __DIR__ . '/inc/appsero/src/Client.php';
-				} else {
-					return false;
-				}
-			}
-
-			$client = new Appsero\Client( '00788961-f5f7-4117-8a26-a99508aa506b', 'Webinar and Video Conference with Jitsi Meet', JITSI_MEET_WP__FILE__ );
-
-			// Active insights.
-			$client->insights()->init();
-
-			// Active automatic updater.
-			$client->updater();
-		}
 
 		/**
 		 * Render meet shortcode

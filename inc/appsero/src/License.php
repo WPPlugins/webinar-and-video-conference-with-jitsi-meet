@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore
 /**
  * Appsero License Checker
  * Check, active and deactive license

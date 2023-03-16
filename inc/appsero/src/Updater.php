@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore
 /**
  * Appsero Updater
  *
@@ -44,7 +44,7 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 		 */
 		public function __construct( Client $client ) {
 
-			$this->client = $client;
+			$this->client    = $client;
 			$this->cache_key = 'appsero_' . md5( $this->client->slug ) . '_version_info';
 
 			// Run hooks.
@@ -109,7 +109,7 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 					$transient_data->no_update[ $this->client->basename ] = $version_info;
 				}
 
-				$transient_data->last_checked = time();
+				$transient_data->last_checked                       = time();
 				$transient_data->checked[ $this->client->basename ] = $this->client->project_version;
 			}
 
@@ -265,7 +265,7 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 					$transient_data->no_update[ $this->client->slug ] = (array) $version_info;
 				}
 
-				$transient_data->last_checked = time();
+				$transient_data->last_checked                   = time();
 				$transient_data->checked[ $this->client->slug ] = $this->client->project_version;
 			}
 

@@ -3,7 +3,7 @@
  * Plugin Name:       Webinar and Video Conference with Jitsi Meet
  * Plugin URI:        https://jitsi-meet-wp.wppool.dev/
  * Description:       Host live webinars, conferences, online classes, video calls directly on your WordPress website with gutenberg block
- * Version:           2.0.2
+ * Version:           2.0.3
  * Author:            WPPOOL
  * Author URI:        https://wppool.dev
  * License:           GPL-2.0+
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JITSI_MEET_WP_VERSION', '2.0.2' );
+define( 'JITSI_MEET_WP_VERSION', '2.0.3' );
 define( 'JITSI_MEET_WP__FILE__', __FILE__ );
 define( 'JITSI_MEET_WP_DIR_PATH', plugin_dir_path( JITSI_MEET_WP__FILE__ ) );
 define( 'JITSI_MEET_WP_FILE_PATH', plugin_dir_path( __FILE__ ) );
@@ -63,7 +63,40 @@ register_activation_hook(__FILE__, function () {
 add_action( 'plugins_loaded', 'jitsi_meet_wp_begin', 20 );
 
 
-// Require WPPOOL SDK files.
-if ( file_exists( JITSI_MEET_WP_FILE_PATH . 'inc/wppool/class-plugin.php' ) ) {
-	require_once JITSI_MEET_WP_FILE_PATH . 'inc/wppool/class-plugin.php';
+/**
+ * Initialize the plugin tracker
+ *
+ * @return mixed
+ */
+function jitsi_meet_wp_appsero_init_tracker() {
+	if ( ! class_exists( 'Appsero\Client' ) ) {
+		require_once __DIR__ . '/inc/appsero/src/Client.php';
+	}
+
+	$client = new Appsero\Client( '00788961-f5f7-4117-8a26-a99508aa506b', 'Webinar and Video Conference with Jitsi Meet', JITSI_MEET_WP__FILE__ );
+
+	// Active insights.
+	$client->insights()->init();
+
 }
+
+/**
+ * Initialize the wppool sdk
+ *
+ * @return void
+ */
+function jitsi_meet_wppool_sdk_init() {
+	// Require WPPOOL SDK files.
+
+	if ( file_exists( JITSI_MEET_WP_FILE_PATH . 'inc/wppool/class-plugin.php' ) ) {
+		require_once JITSI_MEET_WP_FILE_PATH . 'inc/wppool/class-plugin.php';
+	}
+
+	if ( function_exists('wppool_plugin_init') ) {
+		wppool_plugin_init( 'webinar_and_video_conference_with_jitsi_meet', plugin_dir_url( JITSI_MEET_WP__FILE__ ) . '/inc/wppool/background-image.png' );
+	}
+}
+
+jitsi_meet_wp_appsero_init_tracker();
+jitsi_meet_wppool_sdk_init();
+

@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore
 /**
  * Appsero Client
  *
@@ -289,6 +289,7 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		 * @param string $text Text to translate.
 		 * @return string
 		 */
+		// phpcs:ignore
 		public function __trans( $text ) {
 			return call_user_func( '__', $text, $this->textdomain );
 		}

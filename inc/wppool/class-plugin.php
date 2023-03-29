@@ -1,4 +1,4 @@
-<?php
+<?php //phpcs:ignore
 /**
  * WPPOOL Plugin Class
  * Handles all the WPPOOL Plugin related functionalities, promotions, etc.

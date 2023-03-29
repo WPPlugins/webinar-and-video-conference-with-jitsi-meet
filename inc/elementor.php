@@ -1,4 +1,4 @@
-<?php
+<?php //phpcs:ignore
 /**
  * Elementor widgets for jisit meet
  *

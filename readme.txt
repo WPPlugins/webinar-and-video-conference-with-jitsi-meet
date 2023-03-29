@@ -2,9 +2,9 @@
 Contributors: wppool, azizultex, shahreyar46, foysalremon
 Tags: jitsi meet, video conference, meeting, video meeting, video conferencing, webinar, video chat, conference, live chat
 Requires at least: 5.0
-Tested up to: 6.1
+Tested up to: 6.2
 Requires PHP: 5.4
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -168,6 +168,13 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 2.0.4 - 29 MAR 2023 =
+- Improvement: Checked compatibility with WordPress 6.2
+- Improvement: Installing pro and ultimate should redirect to the License Activation page
+- Fix: Should register meeting not working
+- Fix: Warning message while choosing JaaS or Self hosted option in welcome page for pro & ultimate version
+- Fix: Not sending meeting mail and not able to login using registered mail for WooCommerce product
 
 = 2.0.3 - 16 MAR 2023 =
 - Improvement: Updated WPPOOL SDK

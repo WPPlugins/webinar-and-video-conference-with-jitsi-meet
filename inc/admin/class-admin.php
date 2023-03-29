@@ -205,7 +205,17 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 		 *
 		 * @return  void
 		 */
-		public function jitsi_meet_wp_manu_page_settings() {            ?>
+		public function jitsi_meet_wp_manu_page_settings() {
+			$jitsi_pro_activate           = get_option('jitsi_pro_activate', 0);
+			$jitsi_ultimate_activate      = get_option('jitsi_ultimate_activate', 0);
+			$jitsi_pro_license_valid      = get_option('jitsi_pro_license_is_valid', 0);
+			$jitsi_ultimate_license_valid = get_option('jitsi_ultimate_license_is_valid', 0);
+
+			if ( ( '0' === $jitsi_pro_license_valid && '1' === $jitsi_pro_activate ) || ( '0' === $jitsi_ultimate_license_valid && '1' === $jitsi_ultimate_activate ) ) {
+				require_once JITSI_MEET_WP_FILE_PATH . 'inc/admin/licence-cta.php';
+			}
+
+			?>
 			<div class="wrapv jitsi-admin-wrap jitsi-wrap">
 				<?php settings_errors(); ?>
 				<h3 class="title">
@@ -463,6 +473,15 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 		 * @return  void
 		 */
 		public function jitsi_pro_manu_page_apis_output() {
+			$jitsi_pro_activate           = get_option('jitsi_pro_activate', 0);
+			$jitsi_ultimate_activate      = get_option('jitsi_ultimate_activate', 0);
+			$jitsi_pro_license_valid      = get_option('jitsi_pro_license_is_valid', 0);
+			$jitsi_ultimate_license_valid = get_option('jitsi_ultimate_license_is_valid', 0);
+
+			if ( ( '0' === $jitsi_pro_license_valid && '1' === $jitsi_pro_activate ) || ( '0' === $jitsi_ultimate_license_valid && '1' === $jitsi_ultimate_activate ) ) {
+				require_once JITSI_MEET_WP_FILE_PATH . 'inc/admin/licence-cta.php';
+			}
+
 			?>
 			<div class="wrapv jitsi-admin-wrap jitsi-wrap">
 				<?php settings_errors(); ?>

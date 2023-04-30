@@ -131,13 +131,21 @@ class Mannage_Callback {
 	 * @return void
 	 */
 	public function jitsi_switch( $args ) {
-		$name     = $args['label_for'];
-		$default  = $args['default'];
-		$value    = get_option( $name, $default ) ? 1 : 0;
-		$disabled = isset( $args['disabled'] ) ? 'disabled' : '';
-		$class    = $value ? ( $disabled ? 'jitsi-field-switch' : 'jitsi-field-switch active' ) : 'jitsi-field-switch';
+		$name         = $args['label_for'];
+		$default      = $args['default'];
+		$value        = get_option( $name, $default ) ? 1 : 0;
+		$disabled     = isset( $args['disabled'] ) ? 'disabled' : '';
+		$new_tag      = '';
+		$feature_type = '';
+
+		if ( isset( $args['feature_type'] ) ) {
+			$feature_type = $args['feature_type'];
+			$new_tag      = 'new' === $feature_type ? '<span class="jitsi-new"> New </span>' : '';
+		}
+
+		$class = $value ? ( $disabled ? 'jitsi-field-switch' : 'jitsi-field-switch active' ) : 'jitsi-field-switch';
 		// phpcs:ignore
-		printf( '<div class="%3$s"><label class="%2$s"><input class="jitsi-admin-field" type="checkbox" name="%1$s" id="%1$s" value="1" ' . checked( 1, $value, false ) . '/><span></span></label></div>', esc_attr( $name ), esc_attr( $class ), esc_attr( $disabled ) );
+		printf( '<div class="%3$s %4$s"><label class="%2$s"><input class="jitsi-admin-field" type="checkbox" name="%1$s" id="%1$s" value="1" ' . checked( 1, $value, false ) . '/><span></span></label>%5$s</div>', esc_attr( $name ), esc_attr( $class ), esc_attr( $disabled ), $feature_type, $new_tag );
 	}
 
 	/**

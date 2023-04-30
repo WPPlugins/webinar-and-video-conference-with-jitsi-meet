@@ -714,6 +714,11 @@ $darkBlack: rgb(28, 32, 37);
     }
   }
 
+  .new {
+    display: inline-flex;
+    align-items: center;
+  }
+
   .form-table {
     max-width: 100%;
     margin: 0;
@@ -739,6 +744,18 @@ $darkBlack: rgb(28, 32, 37);
       }
     }
   }
+}
+
+.jitsi-new {
+  background-color: #188038;
+  color: #fff;
+  width: max-content;
+  line-height: 1;
+  padding: 6px 10px;
+  font-weight: 800;
+  font-size: 12px;
+  margin-left: 10px;
+  border-radius: 30px;
 }
 
 .jitsi-preview-loader {

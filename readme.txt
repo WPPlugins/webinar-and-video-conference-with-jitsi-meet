@@ -1,39 +1,48 @@
 === Webinar and Video Conference with Jitsi Meet ===
 Contributors: wppool, azizultex, shahreyar46, foysalremon
-Tags: jitsi meet, video conference, meeting, video meeting, webinar, video conferencing, video chat, conference, live chat
+Tags: jitsi meet, video conference, meeting, conference, webinar, video conferencing, video chat, video meeting, live chat
 Requires at least: 5.0
 Tested up to: 6.2
 Requires PHP: 5.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
-Add Jitsi meetings, video conferences, webinars and recording features to your website. The best WordPress webinar plugin with powerful integrations.
+The best WordPress webinar plugin with branded meetings. Add Jitsi meetings, host webinars and video conferences on your website. 
 
 == Description ==
+
+= EMBED MEETINGS, HOST WEBINARS, AND VIDEO CONFERENCE - EVERYTHING FROM THE WORDPRESS DASHBOARD =
+
 Looking for a branded WordPress meeting experience that’s a simple, inexpensive, and no-technical choice? Introducing Jitsi Meet - the easiest webinar plugin for WordPress to host virtual branded live webinars, meetings, conferences, online classes, and video calls directly on your WordPress website. Experiencing live video chat with a WordPress meeting plugin has never been so easy!
 
 [youtube https://youtu.be/eANgixqxe84]
 
 👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
 
-Built-in meeting post type, shortcodes, Elementor widgets, and Gutenberg blocks let you create WordPress meetings without any technical or coding knowledge. Fully integrated with WooCommerce, LMS, Multivendors, email marketing, and booking plugins. This is the most powerful and convenient WordPress video conference plugin with zero coding.
+<blockquote>
 
-You can turn your video meeting created as an individual post on your website. Not only that, but you can also embed the meeting on your website. You deserve the best in the best live video chat plugin for WordPress.
+Easily create, manage, and promote your webinars with our webinar plugin, without ever having to leave your WordPress site. Customize and brand your webinars to match your website's look and feel.
+
+</blockquote>
+
+Built-in meeting post type, shortcodes, Elementor widgets, and Gutenberg blocks let you create WordPress webinars without any technical or coding knowledge. Fully integrated with WooCommerce, LMS, Multivendors, email marketing, and booking plugins. This is the most powerful and convenient WordPress video conference plugin that requires zero coding.
+
+You can turn your video meeting into a webinar landing page on your website. Not only that, you can also embed webinars on your website. You deserve the best in the best live video chat plugin for WordPress.
 
 Jitsi Meet Pro provides the JaaS integration for branded WordPress meeting plugin experience with a custom domain. Create a unique branded name on the URL which identifies your website and business.
 
 Seamless integration with WooCommerce, LearnPress, and Tutor LMS allows you to create and embed meetings on these platforms with unlimited attendees, livestream, transcript, and recording options too. Jitsi Meet also has Google, Outlook, and Apple calendar integration.
 
-You can install the webinar plugin on your WordPress site and start meeting right from your website without any email, password, or verification hassles. Configure your video frame height and width that suits your needs. Creating WordPress webinars is not an arduous task anymore.
+You can install the webinar plugin on your WordPress site and start meeting right from your website without any email, password, or verification hassles. Configure your video frame height and width that suits your needs and you’re good to go, making it easy for even novice users to set up and manage webinars with ease.
 
 Maintain productivity with HD video, screen sharing, and tons of collaboration features from any device for businesses of all sizes with the best WordPress video conference plugin - Jitsi Meet.
 
 ==🎁Free Features==
 
-* **Meeting Gutenberg block** - Jitsi Meet WP plugin has built-in Gutenberg block that allows you to create as many conferences and video calls as you want with the easiest way.
+* **Meeting Gutenberg block** - Jitsi Meet webinar plugin has a built-in Gutenberg block that allows you to create as many conferences and video calls as you want with the easiest way.
 
-* **Meeting Elementor widget** - You can create meetings from Elementor using shortcode very easily. Experience a hassle-free live video chat experience.
+* **Elementor widget** - You can create meetings from Elementor using shortcode very easily. Experience a hassle-free live video chat experience.
 
 * **Meeting Shortcode** - Shortcode available for various purposes in Jitsi Meet such ase - create and embed video meeting on website, create meeting from Elementor widget and more.
 
@@ -45,6 +54,8 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 * **LMS integration** -  WordPress LMS plugins are an excellent way to create and sell your courses online. If you are using LearDash, you can utilize the Jitsi Meet Gutenberg block to easily add a meeting to your courses. 
 
+* **Multisite Support** - Access Jitsi Meet webinar features by every website on the multisite network with WordPress Multisite compatibility.
+
 👁️[View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
 
 ==🔥PRO Features==
@@ -52,6 +63,8 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 * **Custom domain** - Create a unique branded name on the URL which identifies your website.
 
 * **Meeting post type** - You can embed the created meeting as a post on your website.
+
+* **Meeting Scheduling** - With our WordPress webinar plugin, you can schedule meetings at your convenient time. You can also run multiple webinars simultaneously, making it an ideal solution for businesses and organizations of all sizes.
 
 * **Livestream, recording, and transcription** - Get a premium meeting experience with rich customization options such as recording, live streaming, and automatic transcription.
 
@@ -82,6 +95,9 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 * **Integration with email marketing tools (upcoming)** - Integration with email marketing tools will automatically add the registrants as new subscribers directly to your Zapier, MailChimp, etc. accounts.
 
 👁️[View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
+
+**Disclaimer**: Due to the newly added restriction by Jitsi Meet, embedded meetings are limited to 5 minutes. To prevent that, you can use our premium version and enable JaaS 8*8 (which has both Free and Premium options) or use self-hosting.
+**Our recommendation is to use JaaS 8*8 (Free) with the premium version of our plugin.**
 
 == Installation ==
 
@@ -174,6 +190,13 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 2.1.1 - 29 MAY 2023 =
+- New: Multisite compatibility
+- Fix: Invite option not available with the Elementor block 
+- Fix: Global configuration settings should reflect on the meeting posts for the first time while creating a new meeting 
+- Fix: Start Video Muted, Enable Outbound, Welcome Page & Enable Transcription global settings not saved in the database
+- Improvement: Removed recording, livestreaming, transcription & outbound-call settings from single meeting and moved to the global settings
 
 = 2.1.0 - 30 APR 2023 =
 - New: Feature to hide/show Jitsi Meeting sidebar

@@ -205,7 +205,6 @@ class Jitsi_Elementor extends Widget_Base {
 	protected function render() {
 
 		$settings = $this->get_settings();
-
 		?>
 		<div 
 			class="jitsi-wrapper-elementor" 
@@ -215,7 +214,7 @@ class Jitsi_Elementor extends Widget_Base {
 			data-mute="<?php echo $settings['audio_muted'] ? esc_attr( $settings['audio_muted'] ) : 'false'; ?>"
 			data-videomute="<?php echo $settings['video_muted'] ? esc_attr( $settings['video_muted'] ) : 'false'; ?>"
 			data-screen="<?php echo $settings['screen_sharing'] ? esc_attr( $settings['screen_sharing'] ) : 'false'; ?>"
-			data-screen="<?php echo $settings['invite'] ? esc_attr( $settings['invite'] ) : 'false'; ?>"
+			data-invite="<?php echo $settings['invite'] ? esc_attr( $settings['invite'] ) : 'false'; ?>"
 		></div>
 		<?php
 	}

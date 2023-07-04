@@ -93,7 +93,6 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 * @access public
 		 */
 		public function __construct() {
-			register_activation_hook( __FILE__, [ $this, 'jitsi_meet_wp_activate' ] );
 			add_action( 'init', [ $this, 'i18n' ] );
 			add_action( 'admin_notices', [ $this, 'print_notices' ], 15 );
 			add_filter( 'clean_url', [ $this, 'add_async_forscript' ], 11, 1 );
@@ -191,23 +190,6 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 			];
 			$actions = array_merge( $actions, $mylinks );
 			return $actions;
-		}
-
-		/**
-		 * On activation hook
-		 */
-		private static function jitsi_meet_wp_activate() {
-			update_option( 'jitsi_meet_wp_version', JITSI_MEET_WP_VERSION );
-
-			$install_date = get_option( 'jitsi_meet_wp_install_time' );
-
-			if ( empty( $install_date ) ) {
-				update_option( 'jitsi_meet_wp_install_time', time() );
-			}
-
-			set_transient( 'jitsi_meet_wp_review_notice_interval', 'off', 7 * DAY_IN_SECONDS );
-			set_transient( 'jitsi_meet_wp_affiliate_notice_interval', 'off', 10 * DAY_IN_SECONDS );
-
 		}
 
 		/**

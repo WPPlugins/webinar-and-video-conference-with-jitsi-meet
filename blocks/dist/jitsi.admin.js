@@ -120,22 +120,32 @@ function headway_init(){
             $(this).parents('.jitsi-meet-wp-review-notice').slideUp();
 
             let value = $(this).data('value');
-
+           
             if (!value) {
                 value = 7;
             }
-            
 
-            wp.ajax.send('jitsi_meet_wp_review_notice', {
-                data: {
-                    value,
-                    nonce: jitsiMeet.nonce,
-                },
-                success: () => {
+            let $post_data = {'action': 'jitsi_meet_wp_review_notice', 'data': value,'nonce': jitsiMeet.nonce, };
+
+            $.ajax({
+                url: jitsiMeet.url,
+                type: "POST",
+                data: $post_data,
+                success: function(res){
                     
-                },
-                error: (error) => console.log(error),
+                }
             });
+
+            // wp.ajax.send('jitsi_meet_wp_review_notice', {
+            //     data: {
+            //         value,
+            //         nonce: jitsiMeet.nonce,
+            //     },
+            //     success: () => {
+                    
+            //     },
+            //     error: (error) => console.log(error),
+            // });
 
         });
 
@@ -162,15 +172,26 @@ function headway_init(){
                 value = 7;
             }
 
+            let $post_data = {'action': 'jitsi_meet_wp_affiliate_notice', 'data': value,'nonce': jitsiMeet.nonce, };
 
-            wp.ajax.send('jitsi_meet_wp_affiliate_notice', {
-                data: {
-                    value,
-                    nonce: jitsiMeet.nonce,
-                },
-                success: () => {},
-                error: (error) => console.log(error),
+            $.ajax({
+                url: jitsiMeet.url,
+                type: "POST",
+                data: $post_data,
+                success: function(res){
+                    
+                }
             });
+          
+
+            // wp.ajax.send('jitsi_meet_wp_affiliate_notice', {
+            //     data: {
+            //         value,
+            //         nonce: jitsiMeet.nonce,
+            //     },
+            //     success: () => {},
+            //     error: (error) => console.log(error),
+            // });
 
         });
 

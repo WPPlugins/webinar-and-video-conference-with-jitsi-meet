@@ -460,7 +460,7 @@ if ( ! class_exists( 'Jitsi_Pro_Admin_Settings' ) ) {
 
 			$args[] = [
 				'id'       => $this->prefix . 'startScreenSharing',
-				'title'    => esc_html__( 'Start Screen Sharing', 'jitsti-pro' ) . '<span class="description">' . esc_html__( 'Start call with screen sharing instead of camera video', 'jitsi-pro' ) . '</span>',
+				'title'    => esc_html__( 'Screen Sharing', 'jitsti-pro' ) . '<span class="description">' . esc_html__( 'Enabling this feature allow you to share your screen while attending a meeting', 'jitsi-pro' ) . '</span>',
 				'callback' => [ $this->callbacks, 'jitsi_switch' ],
 				'page'     => 'jitsi-pro-video',
 				'section'  => $this->prefix . 'video_section',

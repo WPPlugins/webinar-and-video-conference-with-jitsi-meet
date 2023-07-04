@@ -12,10 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ?>
 <p>
-<?php
-esc_html_e('Hi there, you have been using Jitsi Meet WP for while now. Do you know that Jitsi Meet WP has an affiliate program?
-    join now get 25% commission from each sale.', 'jitsi-meet-wp');
-?>
+<?php echo wp_kses_post( wp_sprintf( 'Hey! Enjoying Jitsi Meet WP plugin? Join our <a href="https://go.wppool.dev/8dIc" target="_blank" class="affiliate-notice-link">influencer program  </a> to make money from your social media content. You can also check our <a href="https://go.wppool.dev/edUn" target="_blank" class="affiliate-notice-link">affiliate program  </a> to get a 25% commission on every sale!', '' ) ); ?>
 </p>
 
 <div class="notice-actions">

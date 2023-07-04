@@ -173,7 +173,7 @@ class Jitsi_Elementor extends Widget_Base {
 		$this->add_control(
 			'screen_sharing',
 			[
-				'label'        => esc_html__( 'Start screen sharing', 'jitsi-meet-wp' ),
+				'label'        => esc_html__( 'Screen Sharing', 'jitsi-meet-wp' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => '',
 				'label_off'    => '',

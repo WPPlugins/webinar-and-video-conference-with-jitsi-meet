@@ -48,18 +48,17 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 				$notice_html = ob_get_clean();
 
 				jitsi_meet_wp()->add_notice( 'info jitsi-meet-wp-review-notice', $notice_html );
-			}
+			}else {
+				// Affiliate notice.
+				if ( 'off' !== get_option( 'jitsi_meet_wp_affiliate_notice_interval', 'on' )
+					&& 'off' !== get_transient( 'jitsi_meet_wp_affiliate_notice_interval' ) ) {
 
-			// Affiliate notice.
-			if ( 'off' === get_option( 'jitsi_meet_wp_review_notice_interval' )
-				&& 'off' !== get_option( 'jitsi_meet_wp_affiliate_notice_interval', 'on' )
-				&& 'off' !== get_transient( 'jitsi_meet_wp_affiliate_notice_interval' ) ) {
+					ob_start();
+					jitsi_meet_wp()->get_template( 'admin/affiliate-notice' );
+					$notice_html = ob_get_clean();
 
-				ob_start();
-				jitsi_meet_wp()->get_template( 'admin/affiliate-notice' );
-				$notice_html = ob_get_clean();
-
-				jitsi_meet_wp()->add_notice( 'info jitsi-meet-wp-affiliate-notice', $notice_html );
+					jitsi_meet_wp()->add_notice( 'info jitsi-meet-wp-affiliate-notice', $notice_html );
+				}
 			}
 		}
 
@@ -69,6 +68,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 		 * @return  void
 		 */
 		public function handle_review_notice() {
+
 			// Checks WordPress Nonce.
 			if ( ! isset( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ), 'jitsi_meet_admin_nonce' ) ) {
 				wp_send_json_error( esc_html__( 'Invalid request', 'jitsi-meet-wp' ) );
@@ -80,12 +80,13 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 				wp_send_json_error( esc_html__( 'You do not have permission to do this action', 'jitsi-meet-wp' ) );
 			}
 
-			$value = ! empty( $_REQUEST['value'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['value'] ) ) : 7;
+			$value = ! empty( $_REQUEST['data'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['data'] ) ) : 7;
 
 			if ( 'hide_notice' === $value ) {
 				update_option( 'jitsi_meet_wp_review_notice_interval', 'off' );
-			} else {
-				set_transient( 'jitsi_meet_wp_review_notice_interval', 'off', $value * DAY_IN_SECONDS );
+			} elseif ( is_numeric( $value ) ) {
+				$days = $value * DAY_IN_SECONDS;
+				set_transient( 'jitsi_meet_wp_review_notice_interval', 'off', $days );
 			}
 
 			update_option( sanitize_key( 'jitsi_meet_wp_notices' ), [] );
@@ -110,12 +111,13 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 				wp_send_json_error( esc_html__( 'You do not have permission to do this action', 'jitsi-meet-wp' ) );
 			}
 
-			$value = ! empty( $_REQUEST['value'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['value'] ) ) : 7;
+			$value = ! empty( $_REQUEST['data'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['data'] ) ) : 7;
 
 			if ( 'hide_notice' === $value ) {
 				update_option( 'jitsi_meet_wp_affiliate_notice_interval', 'off' );
-			} else {
-				set_transient( 'jitsi_meet_wp_affiliate_notice_interval', 'off', $value * DAY_IN_SECONDS );
+			} elseif ( is_numeric( $value ) ) {
+				$days = $value * DAY_IN_SECONDS;
+				set_transient( 'jitsi_meet_wp_affiliate_notice_interval', 'off', $days );
 			}
 
 			update_option( sanitize_key( 'jitsi_meet_wp_notices' ), [] );

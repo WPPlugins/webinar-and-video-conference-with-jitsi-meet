@@ -27,7 +27,7 @@ function initJitsi(elem) {
       height = jQuery(element).data('height'),
       muted = jQuery(element).data('mute'),
       videoMuted = jQuery(element).data('videomute');
-     screenSharing = jQuery(element).data('screen');
+      screenSharing = jQuery(element).data('screen');
 
     let toolbarButtons = [
       'camera',

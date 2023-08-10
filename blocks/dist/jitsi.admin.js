@@ -195,6 +195,26 @@ function headway_init(){
 
         });
 
+    //Addons js
+    $(".jitsi-add-ons-wrapper .switcher-card").mouseenter(function(){
+       var icon = '<span class="dashicons dashicons-lock"></span>';
+        $(".install").text("Get Ultimate");
+        $(".install").addClass("upgrade");
+        $(".install").prepend(icon);
+
+        //show pro offer popup for addon upgrade button
+        $('.upgrade').on('click', function (e) {
+            e.preventDefault();
+            WPPOOL.Popup("webinar_and_video_conference_with_jitsi_meet").show();
+        })
+      });
+
+    $(".jitsi-add-ons-wrapper .switcher-card").mouseleave(function(){
+        $(".install").removeClass("upgrade");
+        $(".install").text("Install");
+      });
+
+    
 
     });
 })(jQuery);

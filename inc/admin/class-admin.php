@@ -195,6 +195,21 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 
 			add_submenu_page(
 				'jitsi-meet',
+				__('Add-ons', 'jitsi-meet-wp'),
+				wp_sprintf( '<span class="jitsi-meet-add-ons-admin-menu">%s 
+				<span class="jitsi-meet-add-ons-new-badge">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828l.645-1.937zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.734 1.734 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.734 1.734 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.734 1.734 0 0 0 3.407 2.31l.387-1.162zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L10.863.1z"/> </svg>%s </span></span>',
+					// Vars.
+					__('Add-ons', 'jitsi-meet-wp'),
+					__( 'New', 'jitsi-meet-wp' )
+				),
+				'manage_options',
+				'jitsi-pro-add-ons',
+				[ $this, 'jitsi_manu_page_add_ons' ]
+			);
+
+			add_submenu_page(
+				'jitsi-meet',
 				null,
 				esc_html__( 'Upgrade to Pro', 'jitsi-meet-wp' ),
 				'manage_options',
@@ -560,6 +575,51 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 								</div>
 							</form>
 							<?php $this->jitsi_pro_preview_gen(); ?>
+						</div>
+					</div>
+				</div>
+			</div>
+			<?php
+		}
+
+		/**
+		 * Jitsi manu page Add-ons
+		 *
+		 * @return  void
+		 */
+		public function jitsi_manu_page_add_ons() {
+			?>
+			<style>
+				#wpcontent{
+					background: #dddddd8a;
+				}
+			</style>
+			<div class=" jitsi-wrap-add-ons">
+				<div class="jitsi-add-ons-wrapper">
+					<div class="top">
+						<h3>Add-ons</h3>
+						<p>Add your favourite add-ons and supercharge your workflow</p>
+					</div>
+					<div class="bottom">
+						<div class="bottom-top">
+							<div class="icon">
+								<?php //phpcs:ignore ?>
+								<img src="<?php echo JITSI_MEET_WP_URL . '/assets/img/vendor-icon.svg'; ?>" alt="" width="100px" height="66px" >
+							</div>
+							<a href="#" target="_blank" style="display:none"><span class="dashicons dashicons-external"></span></a>
+						</div>
+						<div class="bottom-footer">
+							<h3>Multivendor Addon for Jitsi Meet </h3> 
+							<p> Power up your multi-vendor experience & create meetings right form your vendor dashboard. Elevate your store with monetizable video meetings.</p>
+						</div>
+					</div>
+					<div class="switcher-card">
+						<div class="switcher-wrapper">
+							<span class="status">Not installed</span>
+
+							<div class="btn-wrapper">
+								<button class="install">Install</button>
+							</div>
 						</div>
 					</div>
 				</div>

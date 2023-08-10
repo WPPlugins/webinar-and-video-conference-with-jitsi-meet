@@ -1536,3 +1536,173 @@ $darkBlack: rgb(28, 32, 37);
     }
   }
 }
+
+// Addon scss
+.jitsi-wrap-add-ons {
+  margin-left: 20px;
+  margin-top: 20px;
+
+  .jitsi-add-ons-wrapper {
+    max-width: 36.333333%;
+
+    .top {
+      h3 {
+        font-weight: 600;
+        font-size: 30px;
+      }
+
+      p {
+        line-height: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #645f5fdd;
+
+      }
+    }
+
+    .bottom {
+      margin-top: 40px;
+      padding: 20px 25px;
+      background: #ffff;
+      border-radius: 5px;
+
+      .bottom-top {
+        display: flex;
+        justify-content: space-between;
+
+        .icon {
+          img {
+            width: 100px;
+            height: 60px;
+          }
+        }
+
+        a {
+          display: contents;
+          text-decoration: none;
+          font-weight: 600;
+          color: #696363ab;
+
+          &:focus {
+            box-shadow: none;
+            outline: none;
+          }
+        }
+      }
+
+      .bottom-footer {
+        margin-top: 30px;
+
+        h3 {
+          font-size: 20px;
+          font-weight: 700;
+          margin-bottom: 0;
+        }
+
+        p {
+          color: #747474;
+          font-weight: 600;
+          font-size: 13px;
+        }
+      }
+    }
+
+    .switcher-card {
+      padding: 10px 20px;
+      background: #ffff;
+      margin-top: 3px;
+      border-radius: 5px;
+      cursor: pointer;
+      min-height: 40px;
+
+      // &.opacity {
+      //   opacity: 0.6;
+      // }
+
+      .switcher-wrapper {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 3px;
+
+        .status {
+          padding: 5px 0px;
+          font-weight: 700;
+          color: rgb(116 116 116 / 64%);
+          font-size: 16px;
+          // opacity: 0.7;
+        }
+
+        .btn-wrapper {
+          button {
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            line-height: 0;
+            //transition: 0.3ms;
+
+            &:focus {
+              outline: 0;
+            }
+
+            &.install {
+              padding: 13px 15px 14px 15px;
+              background: #fff;
+              color: #0376da;
+              border: 2px solid #0376da90;
+              font-weight: 700;
+            }
+
+            &.upgrade {
+              padding: 3px 10px 4px 10px;
+              background: #0376da;
+              border: 2px solid #0376da;
+              color: #ffff;
+              margin-left: 5px;
+              display: flex;
+              align-items: center;
+              font-weight: 600;
+
+
+
+              .dashicons {
+                font-size: 16px;
+                margin-top: 5px;
+              }
+            }
+          }
+
+
+        }
+
+      }
+    }
+
+  }
+}
+
+.jitsi-meet-add-ons-admin-menu {
+  display: flex;
+  align-items: justify-between;
+  gap: 5px;
+}
+
+.jitsi-meet-add-ons-new-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 1.6px 6px;
+  border-radius: 50px;
+  /* background: #f5621d; */
+  color: white;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  background: linear-gradient(180deg, #EE5913 0%, #FF6F2C 100%);
+
+  svg {
+    width: 11px;
+    height: 11px;
+    fill: currentColor;
+  }
+}

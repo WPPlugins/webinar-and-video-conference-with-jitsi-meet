@@ -1,10 +1,10 @@
-=== Webinar and Video Conference with Jitsi Meet ===
+=== Webinar and Video Conference with Jitsi Meet - Create Branded Webinars for WordPress, Meetings & Livestreaming ===
 Contributors: wppool, azizultex, shahreyar46, foysalremon
 Tags: jitsi meet, video conference, meeting, conference, webinar, video conferencing, video chat, video meeting, live chat
 Requires at least: 5.0
-Tested up to: 6.2
+Tested up to: 6.3
 Requires PHP: 5.4
-Stable tag: 2.1.5
+Stable tag: 2.2.0
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -38,7 +38,15 @@ You can install the webinar plugin on your WordPress site and start meeting righ
 
 Maintain productivity with HD video, screen sharing, and tons of collaboration features from any device for businesses of all sizes with the best WordPress video conference plugin - Jitsi Meet.
 
-==🎁Free Features==
+== JITSI MEET MULTIVENDOR ADDON (ULTIMATE)🔥 ==
+
+If you own a marketplace, Jitsi Meet multivendor addon makes it efficient for your vendors to create and sell webinars from their vendor dashboard. It’s simple and adds a new layer to your eCommerce business. With Jitsi multivendor addon, each vendor can create and customize webinars, and sell them as a product in their store, adding a new way to monetize their product.
+
+Currently, Jitsi Meet supports the Dokan Multivendor Marketplace plugin. More integrations will be added soon.
+
+👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
+
+== 🎁Free Features ==
 
 * **Meeting Gutenberg block** - Jitsi Meet webinar plugin has a built-in Gutenberg block that allows you to create as many conferences and video calls as you want with the easiest way.
 
@@ -58,7 +66,7 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 👁️[View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
 
-==🔥PRO Features==
+== 🔥 PRO Features ==
 
 * **Custom domain** - Create a unique branded name on the URL which identifies your website.
 
@@ -80,7 +88,7 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 * **Advanced meeting customizations** - Get an option to start calls by keeping the audio/video muted. You can also customize the number of participants that will require to join before their video/audio gets muted.
 
-==💪Ultimate Features==
+== 💪 Ultimate Features ==
 
 * **WooCommerce integration** - Automate your video conferencing directly from the WordPress dashboard by linking them to your WooCommerce products automatically.
 
@@ -88,9 +96,9 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 * **Integration with LearnPress and Tutor LMS** - The learning management system (LMS) integration of Jitsi Meet Ultimate takes your virtual classroom to the next level as you can add a video meeting facility for your learners. Both LearnPress and Tutor LMS users can take this feature to power up their eLearning solutions and add new ways to enhance the online course marketplace.
 
-* **Integration with booking plugin** - Automate bookings online 24/7, turn those into virtual appointments, and send video links for seamless business communications.
+* **🔥Integration with Multi Vendor Marketplace** - A must-have feature for marketplace owners. You can now create and sell branded video meetings from the frontend of your vendor dashboard. Currently supports Dokan Multivendor plugin for WordPress.
 
-* **Integration with Multi Vendor Marketplace (upcoming)** - Create branded video meetings and schedule them from your Multi-Vendor Marketplace like Dokan and provide prompt customer support.
+* **Integration with booking plugin** - Automate bookings online 24/7, turn those into virtual appointments, and send video links for seamless business communications.
 
 * **Integration with email marketing tools (upcoming)** - Integration with email marketing tools will automatically add the registrants as new subscribers directly to your Zapier, MailChimp, etc. accounts.
 
@@ -190,6 +198,10 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 2.2.0 - 10 AUG 2023 =
+- New: Introduced "Multivendor Addon for Jitsi Meet", currently compatible with Dokan
+- Improvement: Enhanced compatibility to support WordPress 6.3
 
 = 2.1.5 - 04 JULY 2023 =
 - Fix: Update affiliate notice text & links

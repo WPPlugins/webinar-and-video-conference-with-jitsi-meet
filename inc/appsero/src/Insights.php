@@ -211,7 +211,7 @@ if ( ! class_exists( '\Appsero\Insights' ) ) {
 			$tracking_data = $this->get_tracking_data();
 
 			$response = $this->client->send_request( $tracking_data, 'track' );
-			
+
 			update_option( $this->client->slug . '_tracking_last_send', time() );
 		}
 

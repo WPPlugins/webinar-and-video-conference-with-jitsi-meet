@@ -48,7 +48,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Admin' ) ) {
 				$notice_html = ob_get_clean();
 
 				jitsi_meet_wp()->add_notice( 'info jitsi-meet-wp-review-notice', $notice_html );
-			}else {
+			} else {
 				// Affiliate notice.
 				if ( 'off' !== get_option( 'jitsi_meet_wp_affiliate_notice_interval', 'on' )
 					&& 'off' !== get_transient( 'jitsi_meet_wp_affiliate_notice_interval' ) ) {

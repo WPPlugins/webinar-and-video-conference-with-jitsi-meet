@@ -4,7 +4,7 @@ Tags: jitsi meet, video conference, meeting, conference, webinar, video conferen
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 5.4
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -198,6 +198,9 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 2.2.1- 14 AUG 2023 =
+- Improvement: If vendor checked Jitsi-Meet as a product, only then the "Choice meeting" field would be displayed. And it would be a mandatory field if the Jitsi Meet is checked.
 
 = 2.2.0 - 10 AUG 2023 =
 - New: Introduced "Multivendor Addon for Jitsi Meet", currently compatible with Dokan

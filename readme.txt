@@ -4,7 +4,7 @@ Tags: jitsi meet, video conference, meeting, conference, webinar, video conferen
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 5.4
-Stable tag: 2.2.1
+Stable tag: 2.3.0
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -47,6 +47,8 @@ Currently, Jitsi Meet supports the Dokan Multivendor Marketplace plugin. More in
 👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
 
 == 🎁Free Features ==
+
+* **Meeting without time-limit** - With Jitsi Meet for WordPress you can host webinars without any time restrictions. By using 8*8 hosted domains, you get 2 hours of availability for each meeting, which automatically renews after the meeting duration. So you enjoy all modern video conferencing features without any caveats. The only meeting plugin that offers this much flexibility in creating WordPress webinars.
 
 * **Meeting Gutenberg block** - Jitsi Meet webinar plugin has a built-in Gutenberg block that allows you to create as many conferences and video calls as you want with the easiest way.
 
@@ -103,9 +105,6 @@ Currently, Jitsi Meet supports the Dokan Multivendor Marketplace plugin. More in
 * **Integration with email marketing tools (upcoming)** - Integration with email marketing tools will automatically add the registrants as new subscribers directly to your Zapier, MailChimp, etc. accounts.
 
 👁️[View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
-
-**Disclaimer**: Due to the newly added restriction by Jitsi Meet, embedded meetings are limited to 5 minutes. To prevent that, you can use our premium version and enable JaaS 8*8 (which has both Free and Premium options) or use self-hosting.
-**Our recommendation is to use JaaS 8*8 (Free) with the premium version of our plugin.**
 
 == Installation ==
 
@@ -199,7 +198,10 @@ Yes, You can do live streaming on YouTube from the Meeting.
 
 == Changelog ==
 
-= 2.2.1- 14 AUG 2023 =
+= 2.3.0 - 20 AUG 2023 =
+- Fix: Fixed five minutes limit issue
+
+= 2.2.1 - 14 AUG 2023 =
 - Improvement: If vendor checked Jitsi-Meet as a product, only then the "Choice meeting" field would be displayed. And it would be a mandatory field if the Jitsi Meet is checked.
 
 = 2.2.0 - 10 AUG 2023 =

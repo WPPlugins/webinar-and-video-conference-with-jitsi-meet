@@ -18,7 +18,7 @@ function initJitsi(elem) {
     return false;
   }
 
-  const domain = 'meet.jit.si';
+  const domain = '8x8.vc';
   const api = [];
 
   jQuery(elem).each(function (index, element) {

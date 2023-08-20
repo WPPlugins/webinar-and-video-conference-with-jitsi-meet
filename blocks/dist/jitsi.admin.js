@@ -214,6 +214,8 @@ function headway_init(){
         $(".install").text("Install");
       });
 
+    //   $(".jitsi-admin-field-radio").parents('tr').css({"background-color": "yellow", "padding-top": "300px"});
+
     
 
     });

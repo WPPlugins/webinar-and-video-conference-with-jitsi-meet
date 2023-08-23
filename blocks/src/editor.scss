@@ -1407,6 +1407,11 @@ $darkBlack: rgb(28, 32, 37);
       width: 115px;
       display: inline-flex;
       align-items: center;
+
+      i {
+        margin-left: 3px;
+        margin-top: 2px;
+      }
     }
   }
 }

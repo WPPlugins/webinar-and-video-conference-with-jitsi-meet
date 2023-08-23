@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <div class="notice-actions">
 	<a class="hide_notice button button-primary" data-value="hide_notice" href="https://go.wppool.dev/8dIc" target="_blank">
-		<?php esc_html_e( 'Tell me more', 'jitsi-meet-wp' ); ?> 
+		<?php esc_html_e( 'Tell me more ', 'jitsi-meet-wp' ); ?> 
 		<i class="dashicons dashicons-arrow-right-alt"></i></a>
 
 	<span class="dashicons dashicons-dismiss"></span>

@@ -4,7 +4,7 @@ Tags: jitsi meet, video conference, meeting, conference, webinar, video conferen
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 5.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -197,6 +197,12 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 2.3.1 - 23 AUG 2023 =
+- New: Added "Settings" CTA in the plugin list page for Jitsi Pro and Ultimate version
+- Improvement: Changed the "open in new" icon & link in addon page
+- Fix: Fixed typo spacing in affiliate notice CTA
+- Fix: Locked all ultimate feature when ultimate plugin activate with pro license
 
 = 2.3.0 - 20 AUG 2023 =
 - Fix: Fixed five minutes limit issue

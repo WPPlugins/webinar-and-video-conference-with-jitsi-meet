@@ -4,7 +4,7 @@ Tags: jitsi meet, video conference, meeting, conference, webinar, video conferen
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 5.4
-Stable tag: 2.3.1
+Stable tag: 2.4.0
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -40,9 +40,12 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 == JITSI MEET MULTIVENDOR ADDON (ULTIMATE)🔥 ==
 
-If you own a marketplace, Jitsi Meet multivendor addon makes it efficient for your vendors to create and sell webinars from their vendor dashboard. It’s simple and adds a new layer to your eCommerce business. With Jitsi multivendor addon, each vendor can create and customize webinars, and sell them as a product in their store, adding a new way to monetize their product.
+If you own a marketplace, Jitsi Meet multivendor addon makes it efficient for your vendors to create and sell webinars from their vendor dashboard. It’s simple and adds a new layer to your eCommerce business. With Jitsi multivendor addon, each vendor can create and customize webinars, and sell them as a product in their store, adding a new way to monetize and upsell their products.
 
-Currently, Jitsi Meet supports the Dokan Multivendor Marketplace plugin. More integrations will be added soon.
+The multivendor addon currently supports Dokan Multivendor and MultiVendorX. Check the following resources on how to get started.
+
+* [How to create meetings in Dokan multivendor plugin](https://wppool.dev/docs/how-to-add-jitsi-meeting-in-dokan-multivendor/)
+* [How to create meetings in MultiVendorX](https://wppool.dev/docs/how-to-add-jitsi-meeting-in-multivendorx/)
 
 👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
 
@@ -98,7 +101,7 @@ Currently, Jitsi Meet supports the Dokan Multivendor Marketplace plugin. More in
 
 * **Integration with LearnPress and Tutor LMS** - The learning management system (LMS) integration of Jitsi Meet Ultimate takes your virtual classroom to the next level as you can add a video meeting facility for your learners. Both LearnPress and Tutor LMS users can take this feature to power up their eLearning solutions and add new ways to enhance the online course marketplace.
 
-* **🔥Integration with Multi Vendor Marketplace** - A must-have feature for marketplace owners. You can now create and sell branded video meetings from the frontend of your vendor dashboard. Currently supports Dokan Multivendor plugin for WordPress.
+* **🔥Integration with Multi Vendor Marketplace** - A must-have feature for marketplace owners. You can now create and sell branded video meetings from the frontend of your vendor dashboard. Currently supports Dokan Multivendor plugin and MultiVendorX.
 
 * **Integration with booking plugin** - Automate bookings online 24/7, turn those into virtual appointments, and send video links for seamless business communications.
 
@@ -197,6 +200,12 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 2.4.0 - 13 SEPT 2023 =
+- New: Added MultiVendorX compatibility with Jitsi Meet
+- New: Added loader while activating/deactivating  multivendor add-ons
+- Improvement: Modified addon installation and updating process
+- Improvement: Updated the "open in new" icon link from addon cart
 
 = 2.3.1 - 23 AUG 2023 =
 - New: Added "Settings" CTA in the plugin list page for Jitsi Pro and Ultimate version

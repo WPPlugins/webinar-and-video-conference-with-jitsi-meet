@@ -20,7 +20,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 	 *
 	 * @version 3.0.0
 	 */
-	final class WPPOOL_Plugin {
+	class WPPOOL_Plugin {
 		/**
 		 * Contains instance of Plugin.
 		 *
@@ -254,8 +254,8 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @param array  $user_data    User data.
 		 */
 		public function __construct(
-		$product_slug = 'wp_dark_mode',
-		$user_data = []
+			$product_slug = 'wp_dark_mode',
+			$user_data = []
 		) {
 			$this->plugin_id = $this->slugify( $product_slug );
 			$this->user_data = is_array( $user_data ) ? $user_data : [];
@@ -294,7 +294,6 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				$instance,
 				'load_popup_template',
 			] );
-
 		}
 
 		/**
@@ -1164,10 +1163,11 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 			$response = wp_remote_post( $this->crm_endpoint, $payload );
 
 			if ( is_wp_error( $response ) ) {
-				throw new \Exception( $response->get_error_message() );
+				throw new \Exception( esc_html( $response->get_error_message() ) );
 			}
 
 			$response = json_decode( wp_remote_retrieve_body( $response ), true );
+
 			return $response;
 		}
 
@@ -1247,7 +1247,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 			$instance = new self( $plugin_id );
 
 			// Add plugin image.
-			add_filter('wppool_plugins', function( $plugins ) use ( $instance, $image_url ) {
+			add_filter('wppool_plugins', function ( $plugins ) use ( $instance, $image_url ) {
 				$plugins[ $instance->plugin_id ]['background_image'] = isset( $image_url ) ? $image_url : $instance->get_plugin_image();
 
 				return $plugins;
@@ -1258,7 +1258,6 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 
 			return $instance;
 		}
-
 	}
 
 

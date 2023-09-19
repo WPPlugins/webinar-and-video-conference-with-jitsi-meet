@@ -18,7 +18,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 	 *
 	 * @since 1.0.0
 	 */
-	final class Jitsi_Meet_WP {
+	class Jitsi_Meet_WP {
 
 		/**
 		 * Instance
@@ -128,18 +128,18 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		/**
 		 * Add jitsi meet notice
 		 *
-		 * @param  mixed  $class [$class description].
-		 * @param string $message  [$message description].
+		 * @param  mixed  $jm_class class.
+		 * @param string $message  display message.
 		 *
 		 * @return  void
 		 */
-		public function add_notice( $class, $message ) {
+		public function add_notice( $jm_class, $message ) {
 			$notices = get_option( sanitize_key( 'jitsi_meet_wp_notices' ), [] );
-			if ( is_string( $message ) && is_string( $class )
+			if ( is_string( $message ) && is_string( $jm_class )
 				&& ! wp_list_filter( $notices, [ 'message' => $message ] ) ) {
 				$notices[] = [
 					'message' => $message,
-					'class'   => $class,
+					'class'   => $jm_class,
 				];
 
 				update_option( sanitize_key( 'jitsi_meet_wp_notices' ), $notices );
@@ -202,7 +202,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 * @access public
 		 */
 		public function i18n() {
-			load_plugin_textdomain( 'jitsi-meet-wp', false, plugin_basename( dirname( __FILE__ ) ) . '/languages' );
+			load_plugin_textdomain( 'jitsi-meet-wp', false, plugin_basename( __DIR__ ) . '/languages' );
 		}
 
 		/**
@@ -212,10 +212,10 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 			wp_enqueue_script( 'jitsi-admin-script', plugins_url( '/blocks/dist/jitsi.admin.js', __FILE__ ), [ 'jquery' ], filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/jitsi.admin.js' ), true );
 			wp_enqueue_script( 'jquery.syotimer', plugins_url( '/assets/js/jquery.syotimer.min.js', __FILE__ ), [ 'jquery' ], '3.1.1', true );
 
-			wp_localize_script('jitsi-admin-script', 'jitsiMeet', [
+			wp_localize_script( 'jitsi-admin-script', 'jitsiMeet', [
 				'url'   => esc_url( admin_url( 'admin-ajax.php' ) ),
 				'nonce' => wp_create_nonce( 'jitsi_meet_admin_nonce' ),
-			]);
+			] );
 		}
 
 		/**
@@ -243,7 +243,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 */
 		public function jitsi_shortcode_render( $args ) {
 
-			$params = shortcode_atts([
+			$params = shortcode_atts( [
 				'name'                => '',
 				'width'               => 1080,
 				'height'              => 720,
@@ -251,7 +251,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 				'startwithvideomuted' => get_option( 'jitsi_opt_startWithVideoMuted', 0 ) ? '1' : '0',
 				'startscreensharing'  => get_option( 'jitsi_opt_startScreenSharing', 0 ) ? '1' : '0',
 				'invite'              => get_option( 'jitsi_opt_invite', 1 ) ? '1' : '0',
-			], $args);
+			], $args );
 
 			if ( is_user_logged_in() ) {
 				$current_user          = wp_get_current_user();
@@ -314,7 +314,6 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		private function jitsi_el_register_widgets() {
 			\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new \Jitsi\Widgets\Jitsi_Elementor() );
 		}
-
 	}
 }
 

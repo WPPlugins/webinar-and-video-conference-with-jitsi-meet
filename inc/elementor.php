@@ -7,11 +7,11 @@
 
 namespace Jitsi\Widgets;
 
-use Elementor\Widget_Base;
-use Elementor\Controls_Manager;
-use Elementor\Scheme_Color;
-use Elementor\Scheme_Typography;
-use Elementor\Group_Control_Typography;
+use Elementor\Widget_Base; // phpcs:ignore
+use Elementor\Controls_Manager; // phpcs:ignore
+use Elementor\Scheme_Color; // phpcs:ignore
+use Elementor\Scheme_Typography; // phpcs:ignore
+use Elementor\Group_Control_Typography; // phpcs:ignore
 
 
 // Exit if accessed directly.

@@ -565,7 +565,7 @@ if ( ! class_exists( 'Jitsi_Pro_Admin_Settings' ) ) {
 
 			$args[] = [
 				'id'       => $this->prefix . 'hide_jitsi_sidebar',
-				'title'    => __('Hide Jitsi Sidebar', 'jitsti-pro') . '<span class="description desc-pro">' . __('Enable to hide Jitsi sidebar from Jitsi Meeting room', 'jitsi-pro') . '</span>',
+				'title'    => __( 'Hide Jitsi Sidebar', 'jitsti-pro' ) . '<span class="description desc-pro">' . __( 'Enable to hide Jitsi sidebar from Jitsi Meeting room', 'jitsi-pro' ) . '</span>',
 				'callback' => [ $this->callbacks, 'jitsi_switch' ],
 				'page'     => 'jitsi-pro-config',
 				'section'  => $this->prefix . 'config_section',

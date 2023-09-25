@@ -4,7 +4,7 @@ Tags: jitsi meet, video conference, meeting, conference, webinar, video conferen
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 5.4
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -38,16 +38,6 @@ You can install the webinar plugin on your WordPress site and start meeting righ
 
 Maintain productivity with HD video, screen sharing, and tons of collaboration features from any device for businesses of all sizes with the best WordPress video conference plugin - Jitsi Meet.
 
-== JITSI MEET MULTIVENDOR ADDON (ULTIMATE)🔥 ==
-
-If you own a marketplace, Jitsi Meet multivendor addon makes it efficient for your vendors to create and sell webinars from their vendor dashboard. It’s simple and adds a new layer to your eCommerce business. With Jitsi multivendor addon, each vendor can create and customize webinars, and sell them as a product in their store, adding a new way to monetize and upsell their products.
-
-The multivendor addon currently supports Dokan Multivendor and MultiVendorX. Check the following resources on how to get started.
-
-* [How to create meetings in Dokan multivendor plugin](https://wppool.dev/docs/how-to-add-jitsi-meeting-in-dokan-multivendor/)
-* [How to create meetings in MultiVendorX](https://wppool.dev/docs/how-to-add-jitsi-meeting-in-multivendorx/)
-
-👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
 
 == 🎁Free Features ==
 
@@ -108,6 +98,18 @@ The multivendor addon currently supports Dokan Multivendor and MultiVendorX. Che
 * **Integration with email marketing tools (upcoming)** - Integration with email marketing tools will automatically add the registrants as new subscribers directly to your Zapier, MailChimp, etc. accounts.
 
 👁️[View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
+
+== JITSI MEET MULTIVENDOR ADDON (ULTIMATE)🔥 ==
+
+If you own a marketplace, Jitsi Meet multivendor addon makes it efficient for your vendors to create and sell webinars from their vendor dashboard. It’s simple and adds a new layer to your eCommerce business. With Jitsi multivendor addon, each vendor can create and customize webinars, and sell them as a product in their store, adding a new way to monetize and upsell their products.
+
+The multivendor addon currently supports Dokan Multivendor, WCFM Marketplace, and MultiVendorX. Check the following resources on how to get started..
+
+* [How to create meetings in Dokan multivendor plugin](https://wppool.dev/docs/how-to-add-jitsi-meeting-in-dokan-multivendor/)
+* [How to create meetings in WCFM Marketplace](https://wppool.dev/docs/how-to-add-jitsi-meeting-in-wcfm-marketplace/)
+* [How to create meetings in MultiVendorX](https://wppool.dev/docs/how-to-add-jitsi-meeting-in-multivendorx/)
+
+👁️ [View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
 
 == Installation ==
 
@@ -200,6 +202,10 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 2.5.1 - 25 SEPT 2023 =
+- Fix: Displayed App id, Api key, Private key  missing notice only  when selected Api JaaS 8x8
+- Fix: Fixed bug undefined constant JITSI_MEET_WP_VERSION 
 
 = 2.5.0 - 24 SEPT 2023 =
 - New: WCFM Compatibility with jitsi meet

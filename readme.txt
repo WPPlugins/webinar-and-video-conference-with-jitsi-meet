@@ -4,7 +4,7 @@ Tags: jitsi meet, video conference, meeting, conference, webinar, video conferen
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 5.4
-Stable tag: 2.5.2
+Stable tag: 2.5.4
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -203,10 +203,13 @@ Yes, You can do live streaming on YouTube from the Meeting.
 
 == Changelog ==
 
- = 2.5.2 - 04 OCT 2023 =
- - New: Added "learn more" CTA in addon cart redirecting to multivendor docs
- - Improvement: Removed Jitsi addon from the WP plugin list and multisite network
- - Fix: Fixed the warning notice while replacing the ultimate version and addon
+= 2.5.4 - 16 OCT 2023 =
+- Fix: Fixed App ID, API key & private key missing notice when meeting generated with shortcode or Gutenberg block
+
+= 2.5.2 - 04 OCT 2023 =
+- New: Added "learn more" CTA in addon cart redirecting to multivendor docs
+- Improvement: Removed Jitsi addon from the WP plugin list and multisite network
+- Fix: Fixed the warning notice while replacing the ultimate version and addon
 
 = 2.5.1 - 25 SEPT 2023 =
 - Fix: Displayed App id, Api key, Private key  missing notice only  when selected Api JaaS 8x8

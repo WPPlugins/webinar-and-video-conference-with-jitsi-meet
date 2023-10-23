@@ -4,7 +4,7 @@ Tags: jitsi meet, video conference, meeting, conference, webinar, video conferen
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 5.4
-Stable tag: 2.5.4
+Stable tag: 2.5.5
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -202,6 +202,9 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 2.5.5 - 23 OCT 2023 =
+- Improvement: Updated new popup design
 
 = 2.5.4 - 16 OCT 2023 =
 - Fix: Fixed App ID, API key & private key missing notice when meeting generated with shortcode or Gutenberg block

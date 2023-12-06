@@ -4,7 +4,7 @@ Tags: jitsi meet, video conference, meeting, conference, webinar, video conferen
 Requires at least: 5.0
 Tested up to: 6.4
 Requires PHP: 5.4
-Stable tag: 2.5.7
+Stable tag: 2.5.8
 License: GPL-2.0+
 Lisecse URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -32,7 +32,7 @@ You can turn your video meeting into a webinar landing page on your website. Not
 
 Jitsi Meet Pro provides the JaaS integration for branded WordPress meeting plugin experience with a custom domain. Create a unique branded name on the URL which identifies your website and business.
 
-Seamless integration with WooCommerce, LearnPress, and Tutor LMS allows you to create and embed meetings on these platforms with unlimited attendees, livestream, transcript, and recording options too. Jitsi Meet also has Google, Outlook, and Apple calendar integration.
+Seamless integration with WooCommerce, LearnPress, LeanDash, and Tutor LMS allows you to create and embed meetings on these platforms with up to 500 participants, live stream, transcript, and recording options (requires a JaaS 8*8 subscription). Jitsi Meet also has Google, Outlook, and Apple calendar integration.
 
 You can install the webinar plugin on your WordPress site and start meeting right from your website without any email, password, or verification hassles. Configure your video frame height and width that suits your needs and you’re good to go, making it easy for even novice users to set up and manage webinars with ease.
 
@@ -41,7 +41,7 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 == 🎁Free Features ==
 
-* **Meeting without time-limit** - With Jitsi Meet for WordPress you can host webinars without any time restrictions. By using 8*8 hosted domains, you get 2 hours of availability for each meeting, which automatically renews after the meeting duration. So you enjoy all modern video conferencing features without any caveats. The only meeting plugin that offers this much flexibility in creating WordPress webinars.
+* **Meeting without time-limit** - With Jitsi Meet for WordPress you can host webinars without any time restrictions. By using 8*8 hosted domains, you get 2 hours of availability for each meeting, which automatically renews after the meeting duration. So you enjoy all modern video conferencing features without any caveats. It’s the only meeting plugin that offers this much flexibility in creating WordPress webinars.
 
 * **Meeting Gutenberg block** - Jitsi Meet webinar plugin has a built-in Gutenberg block that allows you to create as many conferences and video calls as you want with the easiest way.
 
@@ -69,7 +69,9 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 * **Meeting Scheduling** - With our WordPress webinar plugin, you can schedule meetings at your convenient time. You can also run multiple webinars simultaneously, making it an ideal solution for businesses and organizations of all sizes.
 
-* **Livestream, recording, and transcription** - Get a premium meeting experience with rich customization options such as recording, live streaming, and automatic transcription.
+* **Livestream, recording, and transcription** - Get a premium meeting experience with rich customization options such as recording, live streaming, and automatic transcription. Also requires a JaaS 8*8 premium subscription.
+
+* **Meeting name customization** - Set personalized names for your webinars to give them a distinct feel and help the audience recognize them easily.
 
 * **Calendar integration** - Schedule meetings on Google, Outlook, and Apple Calendar and send invitations to participants as well.
 
@@ -81,9 +83,11 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 
 * **Video resolution control** - Start video meeting in your preferred resolution (720p, 1080p, 1440p, or even more).
 
-* **Advanced meeting customizations** - Get an option to start calls by keeping the audio/video muted. You can also customize the number of participants that will require to join before their video/audio gets muted.
+* **Advanced meeting customizations** - Get an option to start calls by keeping the audio/video muted. You can also customize the number of participants that will be required to join before their video/audio gets muted.
 
 == 💪 Ultimate Features ==
+
+* **All Pro Features**
 
 * **WooCommerce integration** - Automate your video conferencing directly from the WordPress dashboard by linking them to your WooCommerce products automatically.
 
@@ -98,6 +102,8 @@ Maintain productivity with HD video, screen sharing, and tons of collaboration f
 * **Integration with email marketing tools (upcoming)** - Integration with email marketing tools will automatically add the registrants as new subscribers directly to your Zapier, MailChimp, etc. accounts.
 
 👁️[View Demo](https://go.wppool.dev/O0Z) | 🚀 [Get The Ultimate Version](https://go.wppool.dev/ruO4)
+
+Some of our premium features (recording, transcription, live streaming) require a JaaS premium subscription. We are not associated or an official integration of JaaS. Our plugin works as a bridge between WordPress and JItsi Meet to provide you with a flawless meeting experience from your dashboard.
 
 == JITSI MEET MULTIVENDOR ADDON (ULTIMATE)🔥 ==
 
@@ -168,10 +174,10 @@ Yes, You can use Jitsi Meet free - [https://meet.jit.si](https://meet.jit.si), J
 Yes, You can use your own branded logo and domain when using JaaS - [https://jaas.8x8.vc](https://jaas.8x8.vc) or self-hosted Jitsi Meet.
 
 = Can I record the meeting? = 
-Yes, you can record your meetings. However, if you want, you can turn off the recording meeting in the premium version.
+You can record meetings in the premium version of the plugin. You will also require a JaaS 8*8 subscription.
 
 = How many Active users do we have? =
-On the free version, you have unlimited active users, But the participants are limited to 100/per meeting.
+On the free version, you can have 25 monthly active users. With JaaS Premium plans you can have 3000 or more active users depending on your plan. We are not associated with JaaS and they reserve the right to change their plans anytime. Our plugin works as a bridge between Jitsi Meet and WooCommerce.
 
 When you have a JaaS subscription then 25 monthly active users are free, 300 on basic, 1500 on JaaS Standard and 3000 on Business package.
 
@@ -182,7 +188,7 @@ You can have as many meetings as you want for self-hosting. It depends on where 
 Although Jitsi suggested 75 participants can attend for flawless meetings. But you can manage thousands of meetings based on the resources allocated to your server.
 
 = Where will my meeting recordings be stored? =
-On the free version users have only Dropbox to store the recording But JASS has Dropbox with Google cloud.
+You can store the recording on Dropbox (requires a JaaS premium subscription). But JaaS has Dropbox with Google Cloud. Either way recording feature requires a JaaS 8*8 subscription.
 
 = Can I do Live Streaming? = 
 Yes, You can do live streaming on YouTube from the Meeting.
@@ -202,6 +208,10 @@ Yes, You can do live streaming on YouTube from the Meeting.
 11. Self Hosted
 
 == Changelog ==
+
+= 2.5.8 - 03 DEC 2023 =
+- Fix: Fixed warning issue during appointment booking with Jitsi Meet and Woocommerce plugin.
+- Fix: Resolved login problems with JaaS 8x8 Free API when creating meetings with Gutenberg block.
 
 = 2.5.7 - 08 NOV 2023 =
 - Improvement: Enhanced compatibility to support WordPress 6.4

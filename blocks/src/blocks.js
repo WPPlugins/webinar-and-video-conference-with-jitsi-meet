@@ -25,9 +25,72 @@ const blockIcon = () => {
 import './style.scss';
 import './editor.scss';
 
+class Popup extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      isHovered: false,
+    };
+  }
+
+  componentDidMount() {
+    // Automatically hide the popup after 3 seconds
+    setTimeout(() => {
+      this.props.onClose();
+    }, 5000);
+  }
+
+  handleMouseOver = () => {
+    this.setState({ isHovered: true });
+  };
+
+  handleMouseOut = () => {
+    this.setState({ isHovered: false });
+  };
+
+  render() {
+    const { isHovered } = this.state;
+    return (
+      <div className="popup" style={popupStyle}>
+       Get the the <strong>Jitsi Meet Pro</strong> to edit your meeting name. <a 
+        className="upgrade-now"
+        style={{ ...proBtnStyle, color: isHovered ? 'rgb(68 39 19)' : proBtnStyle.color }}
+        target="_blank"
+        href="https://go.wppool.dev/Gv5"
+        onMouseOver={this.handleMouseOver}
+        onMouseOut={this.handleMouseOut}
+       >Upgrade to Pro</a>
+      </div>
+    );
+  }
+}
+
+// Define the styling for the popup
+const popupStyle = {
+  backgroundColor: '#cc3300', 
+  borderRadius: '5px',   
+  top: '10px',            
+  right: '10px',         
+  padding: '10px',   
+  color: 'white',
+  textAlign: 'center',
+  marginTop: '10px',
+  boxShadow: '0 0 10px rgba(0, 0, 0, 0.5)',
+};
+
+const proBtnStyle = {
+  color: '#1e1e1e',
+  fontWeight: 'bold',
+  textDecoration: 'none',
+};
+
+
 class EditBlock extends Component {
   constructor(props) {
     super(props);
+    this.state = {
+      showPopup: false,
+    };
   }
 
   componentDidMount() {
@@ -35,7 +98,7 @@ class EditBlock extends Component {
       setAttributes,
       attributes: { name, fromGlobal },
     } = this.props;
-    const _newName = Math.random().toString(36).substring(2, 15);
+    const _newName = 'Sample meeting';
     if (!name) {
       setAttributes({ name: _newName });
     }
@@ -55,6 +118,9 @@ class EditBlock extends Component {
       invite,
     } = attributes;
 
+    // Destructure showPopup from this.state
+    const { showPopup } = this.state;
+
     return (
       <Fragment>
         <InspectorControls>
@@ -62,7 +128,8 @@ class EditBlock extends Component {
             <TextControl
               label={__('Name')}
               value={name}
-              onChange={(val) => setAttributes({ name: val })}
+              readOnly={true}
+              onClick={() => this.setState({ showPopup: true })}
             />
             <CheckboxControl
               label={__('Config from global')}
@@ -138,7 +205,8 @@ class EditBlock extends Component {
           data-videomute={videoMuted}
           data-screen={screenSharing}
           data-invite={invite}
-        >{`https://meet.jit.si/${name}`}</div>
+        >{`${name}`}</div>
+         {showPopup && <Popup onClose={() => this.setState({ showPopup: false })} />}
       </Fragment>
     );
   }

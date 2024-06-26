@@ -52,6 +52,12 @@ jQuery(document).ready(function(){
         $temp.remove();
         venillaSnackbar('Shortcode copied to clipboard');
     });
+    
+    //show pro offer popup
+    jQuery('.jitsi-setting-tabs-wrapper .disabled').on('click', function (e) {
+        e.preventDefault();
+        WPPOOL.Popup("webinar_and_video_conference_with_jitsi_meet").show();
+    })
 
     function venillaSnackbar(msg) {
         if(!jQuery('#floating-snackbar').length){
@@ -60,14 +66,39 @@ jQuery(document).ready(function(){
         jQuery("#floating-snackbar").text(msg).addClass('show'); 
         setTimeout(function(){ jQuery("#floating-snackbar").removeClass('show') }, 3000);
     }
+
+     // initHeadway function
+    headway_init();
     
 });
 
-// @see https://docs.headwayapp.co/widget for more configuration options.
-var HW_config = {
-    selector: ".jitsi-admin-wrap .title", 
-    account:  "xD9jj7"
+
+function headway_init(){
+    // initHeadway       
+    const url = '//cdn.headwayapp.co/widget.js'
+    const headway = document.createElement('script')
+    headway.type = 'text/javascript'
+    headway.async = true
+    headway.src = url
+    document.getElementsByTagName('head')[0].appendChild( headway );
+    // const s = document.getElementsByTagName('script')[0]
+    // s.parentNode.insertBefore(headway, s)
+
+
+    // onload 
+    headway.onload = () => {
+        Headway.init({
+        selector: ".jitsi-admin-wrap .title",
+        account: 'xD9jj7',
+        });
+    }
 }
+
+// @see https://docs.headwayapp.co/widget for more configuration options.
+// var HW_config = {
+//     selector: ".jitsi-admin-wrap .title", 
+//     account:  "xD9jj7"
+// }
 
 ;(function ($) {
     $(document).ready(function () {
@@ -89,21 +120,32 @@ var HW_config = {
             $(this).parents('.jitsi-meet-wp-review-notice').slideUp();
 
             let value = $(this).data('value');
-
+           
             if (!value) {
                 value = 7;
             }
-            
 
-            wp.ajax.send('jitsi_meet_wp_review_notice', {
-                data: {
-                    value,
-                },
-                success: () => {
+            let $post_data = {'action': 'jitsi_meet_wp_review_notice', 'data': value,'nonce': jitsiMeet.nonce, };
+
+            $.ajax({
+                url: jitsiMeet.url,
+                type: "POST",
+                data: $post_data,
+                success: function(res){
                     
-                },
-                error: (error) => console.log(error),
+                }
             });
+
+            // wp.ajax.send('jitsi_meet_wp_review_notice', {
+            //     data: {
+            //         value,
+            //         nonce: jitsiMeet.nonce,
+            //     },
+            //     success: () => {
+                    
+            //     },
+            //     error: (error) => console.log(error),
+            // });
 
         });
 
@@ -130,17 +172,51 @@ var HW_config = {
                 value = 7;
             }
 
+            let $post_data = {'action': 'jitsi_meet_wp_affiliate_notice', 'data': value,'nonce': jitsiMeet.nonce, };
 
-            wp.ajax.send('jitsi_meet_wp_affiliate_notice', {
-                data: {
-                    value,
-                },
-                success: () => {},
-                error: (error) => console.log(error),
+            $.ajax({
+                url: jitsiMeet.url,
+                type: "POST",
+                data: $post_data,
+                success: function(res){
+                    
+                }
             });
+          
+
+            // wp.ajax.send('jitsi_meet_wp_affiliate_notice', {
+            //     data: {
+            //         value,
+            //         nonce: jitsiMeet.nonce,
+            //     },
+            //     success: () => {},
+            //     error: (error) => console.log(error),
+            // });
 
         });
 
+    //Addons js
+    $(".jitsi-add-ons-wrapper .switcher-card").mouseenter(function(){
+       var icon = '<span class="dashicons dashicons-lock"></span>';
+        $(".install").text("Get Ultimate");
+        $(".install").addClass("upgrade");
+        $(".install").prepend(icon);
+
+        //show pro offer popup for addon upgrade button
+        $('.upgrade').on('click', function (e) {
+            e.preventDefault();
+            WPPOOL.Popup("webinar_and_video_conference_with_jitsi_meet").show();
+        })
+      });
+
+    $(".jitsi-add-ons-wrapper .switcher-card").mouseleave(function(){
+        $(".install").removeClass("upgrade");
+        $(".install").text("Install");
+      });
+
+    //   $(".jitsi-admin-field-radio").parents('tr').css({"background-color": "yellow", "padding-top": "300px"});
+
+    
 
     });
 })(jQuery);

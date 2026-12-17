@@ -6,7 +6,7 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+	exit(); // phpcs:ignore
 }
 
 // Make sure the same class is not loaded twice.
@@ -65,7 +65,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 */
 		public function __clone() {
 			// Cloning instances of the class is forbidden.
-			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'jitsi-meet-wp' ), '1.0.0' );
+			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'webinar-and-video-conference-with-jitsi-meet' ), '1.0.0' );
 		}
 
 		/**
@@ -80,7 +80,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 */
 		public function __wakeup() {
 			// Unserializing instances of the class is forbidden.
-			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'jitsi-meet-wp' ), '1.0.0' );
+			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'webinar-and-video-conference-with-jitsi-meet' ), '1.0.0' );
 		}
 
 		/**
@@ -93,13 +93,12 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 * @access public
 		 */
 		public function __construct() {
-			add_action( 'init', [ $this, 'i18n' ] );
-			add_action( 'admin_notices', [ $this, 'print_notices' ], 15 );
-			add_filter( 'clean_url', [ $this, 'add_async_forscript' ], 11, 1 );
-			add_action( 'admin_enqueue_scripts', [ $this, 'jitsi_meet_wp_editor_scripts' ] );
+			add_action( 'admin_notices', array( $this, 'print_notices' ), 15 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'jitsi_meet_wp_editor_scripts' ) );
 			$this->jitsi_meet_wp_admin_files();
-			add_filter( 'plugin_action_links_' . plugin_basename( JITSI_MEET_WP__FILE__ ), [ $this, 'jitsi_meet_add_action_links' ] );
-			add_shortcode( 'jitsi-meet-wp', [ $this, 'jitsi_shortcode_render' ] );
+			add_filter( 'plugin_action_links_' . plugin_basename( JITSI_MEET_WP__FILE__ ), array( $this, 'jitsi_meet_add_action_links' ) );
+			add_shortcode( 'webinar-and-video-conference-with-jitsi-meet', array( $this, 'jitsi_shortcode_render' ) );
+			add_shortcode( 'jitsi-meet-wp', array( $this, 'jitsi_shortcode_render' ) ); // Short alias
 			$this->jitsi_init_elementor();
 		}
 
@@ -134,13 +133,13 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 * @return  void
 		 */
 		public function add_notice( $jm_class, $message ) {
-			$notices = get_option( sanitize_key( 'jitsi_meet_wp_notices' ), [] );
+			$notices = get_option( sanitize_key( 'jitsi_meet_wp_notices' ), array() );
 			if ( is_string( $message ) && is_string( $jm_class )
-				&& ! wp_list_filter( $notices, [ 'message' => $message ] ) ) {
-				$notices[] = [
+				&& ! wp_list_filter( $notices, array( 'message' => $message ) ) ) {
+				$notices[] = array(
 					'message' => $message,
 					'class'   => $jm_class,
-				];
+				);
 
 				update_option( sanitize_key( 'jitsi_meet_wp_notices' ), $notices );
 			}
@@ -152,14 +151,14 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 * @return  void
 		 */
 		public function print_notices() {
-			$notices = get_option( sanitize_key( 'jitsi_meet_wp_notices' ), [] );
+			$notices = get_option( sanitize_key( 'jitsi_meet_wp_notices' ), array() );
 			foreach ( $notices as $notice ) {
 				?>
 				<div class="notice notice-large is-dismissible notice-<?php echo esc_attr( $notice['class'] ); ?>">
 					<?php echo wp_kses_post( $notice['message'] ); ?>
 				</div>
 				<?php
-				update_option( sanitize_key( 'jitsi_meet_wp_notices' ), [] );
+				update_option( sanitize_key( 'jitsi_meet_wp_notices' ), array() );
 			}
 		}
 
@@ -184,74 +183,51 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 		 * @return  mixed
 		 */
 		public function jitsi_meet_add_action_links( $actions ) {
-			$mylinks = [
-				'<a href="' . esc_url( admin_url( 'admin.php?page=jitsi-meet' ) ) . '">' . esc_html( 'Settings' ) . '</a>',
-				'<a class="special-action-link" target="_blank" href="' . esc_url( 'https://go.wppool.dev/Gv5' ) . '">' . esc_html( 'Upgrade to Pro' ) . '</a>',
-			];
+			$mylinks = array(
+				'<a href="' . esc_url( admin_url( 'admin.php?page=jitsi-meet' ) ) . '">' . esc_html__( 'Settings', 'webinar-and-video-conference-with-jitsi-meet' ) . '</a>',
+				'<a class="special-action-link" target="_blank" href="' . esc_url( 'https://lnk.wppool.dev/f2owP6V' ) . '">' . esc_html__( 'Upgrade to Ultimate', 'webinar-and-video-conference-with-jitsi-meet' ) . '</a>',
+			);
 			$actions = array_merge( $actions, $mylinks );
 			return $actions;
-		}
-
-		/**
-		 * Load Textdomain
-		 *
-		 * Load plugin localization files.
-		 *
-		 * @since 1.0.0
-		 *
-		 * @access public
-		 */
-		public function i18n() {
-			load_plugin_textdomain( 'jitsi-meet-wp', false, plugin_basename( __DIR__ ) . '/languages' );
 		}
 
 		/**
 		 * Editor Scripts
 		 */
 		public function jitsi_meet_wp_editor_scripts() {
-			wp_enqueue_script( 'jitsi-admin-script', plugins_url( '/blocks/dist/jitsi.admin.js', __FILE__ ), [ 'jquery' ], filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/jitsi.admin.js' ), true );
-			wp_enqueue_script( 'jquery.syotimer', plugins_url( '/assets/js/jquery.syotimer.min.js', __FILE__ ), [ 'jquery' ], '3.1.1', true );
+			wp_enqueue_script( 'jitsi-admin-script', plugins_url( '/blocks/dist/jitsi.admin.js', __FILE__ ), array( 'jquery' ), filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/jitsi.admin.js' ), true );
+			wp_enqueue_script( 'jquery.syotimer', plugins_url( '/assets/js/jquery.syotimer.min.js', __FILE__ ), array( 'jquery' ), '3.1.1', true );
 
-			wp_localize_script( 'jitsi-admin-script', 'jitsiMeet', [
-				'url'   => esc_url( admin_url( 'admin-ajax.php' ) ),
-				'nonce' => wp_create_nonce( 'jitsi_meet_admin_nonce' ),
-			] );
+			wp_localize_script(
+				'jitsi-admin-script',
+				'jitsiMeet',
+				array(
+					'url'   => esc_url( admin_url( 'admin-ajax.php' ) ),
+					'nonce' => wp_create_nonce( 'jitsi_meet_admin_nonce' ),
+				)
+			);
 		}
-
-		/**
-		 * Add async forscript
-		 *
-		 * @param string $url  forscript url.
-		 *
-		 * @return string
-		 */
-		public function add_async_forscript( $url ) {
-			if ( strpos( $url, '#asyncload' ) === false ) {
-				return $url;
-			} else {
-				return str_replace( '#asyncload', '', $url ) . "' async='async";
-			}
-		}
-
 
 		/**
 		 * Render meet shortcode
 		 *
-		 * @param array $args  [$args description].
+		 * @param array $args [$args description].
 		 *
-		 * @return  array
+		 * @return array
 		 */
 		public function jitsi_shortcode_render( $args ) {
-
-			$params = shortcode_atts( [
-				'name'                => '',
-				'width'               => 1080,
-				'height'              => 720,
-				'startwithaudiomuted' => get_option( 'jitsi_opt_start_local_audio_muted', 0 ) ? '1' : '0',
-				'startwithvideomuted' => get_option( 'jitsi_opt_startWithVideoMuted', 0 ) ? '1' : '0',
-				'startscreensharing'  => get_option( 'jitsi_opt_startScreenSharing', 0 ) ? '1' : '0',
-				'invite'              => get_option( 'jitsi_opt_invite', 1 ) ? '1' : '0',
-			], $args );
+			$params = shortcode_atts(
+				array(
+					'name'                => '',
+					'width'               => 1080,
+					'height'              => 720,
+					'startwithaudiomuted' => get_option( 'jitsi_opt_start_local_audio_muted', 0 ) ? true : false,
+					'startwithvideomuted' => get_option( 'jitsi_opt_startWithVideoMuted', 0 ) ? true : false,
+					'startscreensharing'  => get_option( 'jitsi_opt_startScreenSharing', 0 ) ? true : false,
+					'invite'              => get_option( 'jitsi_opt_invite', 1 ) ? true : false,
+				),
+				$args
+			);
 
 			if ( is_user_logged_in() ) {
 				$current_user          = wp_get_current_user();
@@ -259,22 +235,39 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 				$param_arr['userinfo'] = $user_info;
 			}
 
-			$name                = $params['name'];
-			$width               = $params['width'];
-			$height              = $params['height'];
-			$startwithaudiomuted = $params['startwithaudiomuted'];
-			$startwithvideomuted = $params['startwithvideomuted'];
-			$startscreensharing  = $params['startscreensharing'];
-			$invite              = $params['invite'];
+			// Sanitize all user-provided data.
+			$name                = sanitize_text_field( $params['name'] );
+			$width               = absint( $params['width'] ); // Ensure it's a positive integer
+			$height              = absint( $params['height'] ); // Ensure it's a positive integer
+			$startwithaudiomuted = sanitize_key( $params['startwithaudiomuted'] );
+			$startwithvideomuted = sanitize_key( $params['startwithvideomuted'] );
+			$startscreensharing  = sanitize_key( $params['startscreensharing'] );
+			$invite              = sanitize_key( $params['invite'] );
 
-			if ( '' === $name ) {
-				$x    = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-				$name = substr( str_shuffle( str_repeat( $x, ceil( 10 / strlen( $x ) ) ) ), 1, 10 );
+			if ( 0 === $width ) {
+				$width = 1080;
 			}
-			//phpcs:ignore
-			$output = sprintf( '<div class="jitsi-wrapper" data-name="%1$s" data-width="%2$s" data-height="%3$s" style="width:%2$spx" data-mute="%4$s" data-videomute="%5$s" data-screen="%6$s" data-invite="%7$s"></div>', $name, $width, $height, $startwithaudiomuted, $startwithvideomuted, $startscreensharing, $invite );
+
+			if ( 0 === $height ) {
+				$height = 720;
+			}
+
+			// phpcs:ignore
+			$output = sprintf(
+				'<div class="jitsi-wrapper" data-name="%1$s" data-width="%2$d" data-height="%3$d" style="width:%2$dpx" data-mute="%4$s" data-videomute="%5$s" data-screen="%6$s" data-invite="%7$s" data-domain="%8$s"></div>',
+				esc_attr( $name ),
+				esc_attr( $width ),
+				esc_attr( $height ),
+				esc_attr( $startwithaudiomuted ),
+				esc_attr( $startwithvideomuted ),
+				esc_attr( $startscreensharing ),
+				esc_attr( $invite ),
+				esc_attr( get_option( 'jitsi_opt_free_domain', 'jitsi-01.csn.tu-chemnitz.de' ) )
+			);
+
 			return $output;
 		}
+
 
 		/**
 		 * Elementor
@@ -284,7 +277,7 @@ if ( ! class_exists( 'Jitsi_Meet_WP' ) ) {
 			if ( ! did_action( 'elementor/loaded' ) ) {
 				return;
 			}
-			add_action( 'elementor/widgets/widgets_registered', [ $this, 'jitsi_el_widgets_registered' ] );
+			add_action( 'elementor/widgets/widgets_registered', array( $this, 'jitsi_el_widgets_registered' ) );
 		}
 
 		/**
